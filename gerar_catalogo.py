@@ -11,7 +11,7 @@ Saída, em site/ (o branch gh-pages do repositório, publicado no GitHub Pages):
 - <pasta do acervo>/<id>.webp: os frames de cada filme, 3 vagas de 960x540 empilhadas.
 - <pasta do acervo>/miniaturas.webp: as miniaturas da grade, todas numa só imagem.
 
-Só as imagens de filmes cujos frames mudaram são refeitas (.manifesto.json em cada pasta).
+Só as imagens de filmes cujos frames mudaram são refeitas (manifestos em .catalogo_manifestos/).
 Rode antes os geradores dos livros, que buscam os dados no TMDB e baixam os frames, e, se quiser,
 buscar_frames_extras.py, que completa os frames que faltam no TMDB.
 
@@ -40,6 +40,7 @@ VAGAS = 3
 COLUNAS_MINI = 10
 MODELO = BASE_DIR / "catalogo_modelo.html"
 SITE = BASE_DIR / "site"
+MANIFESTOS = BASE_DIR / ".catalogo_manifestos"
 TITULO_PAGINA = "Filmes Essenciais"
 
 # Um acervo por livro. `prefixo` entra na chave das marcações; `ancora`, no link direto (#f055, #j055).
@@ -169,7 +170,9 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
     livro = data["livro"]
     pasta_img = pasta_saida / conf["pasta"]
     pasta_img.mkdir(parents=True, exist_ok=True)
-    manifesto_path = pasta_img / ".manifesto.json"
+    # Fora do site: o manifesto guarda caminhos locais dos frames, que não precisam ir a público
+    manifesto_path = MANIFESTOS / f"{conf['pasta']}.json"
+    manifesto_path.parent.mkdir(exist_ok=True)
     manifesto = {} if refazer or not manifesto_path.exists() else json.loads(manifesto_path.read_text(encoding="utf-8"))
     novo_manifesto: dict[str, Any] = {}
 

@@ -10,6 +10,7 @@ frames_*/
 dist/
 dist_*/
 revisao_frames/
+.catalogo_manifestos/
 catalogo_mestre_cinema.html
 *.pdf
 
