@@ -20,7 +20,7 @@ gastar outra busca.
     python buscar_frames_extras.py --acervos de,no --tavily    # e também o Tavily
     python buscar_frames_extras.py --tavily --ate 1            # Tavily só para quem tem 0 ou 1 frame
     python buscar_frames_extras.py --folha                     # folhas para conferir as aceitas
-    python buscar_frames_extras.py --recusar de/129-die-praxis-der-liebe-1985/x1-tavily.jpg
+    python buscar_frames_extras.py --recusar de/129/x1-tavily.jpg  # acervo/número (ou slug)/arquivo
     python buscar_frames_extras.py --conferido de,no           # marca as aceitas como conferidas
 """
 
@@ -49,6 +49,17 @@ UA = "FilmesEssenciais/1.0 (catalogo pessoal de filmes)"
 LARGURA_MIN = 500
 LARGURA_MAX = 1280
 NOTA_MIN_TAVILY = 4
+
+# Bancos de imagens que carimbam marca-d'água por cima da foto
+BLOQUEADOS = (
+    "alamy.com", "shutterstock.com", "gettyimages", "dreamstime.com", "depositphotos.com", "istockphoto.com",
+    "123rf.com", "imago-images", "agefotostock", "bridgemanimages",
+)
+# Limiares de cópia, calibrados na revisão de 22/12/2026 (40 cópias e 365 imagens boas): dHash até 16
+# não recusou nenhuma boa; o ORB (pontos que casam por homografia) passa de 100 nas cópias recortadas,
+# recoloridas ou em outra escala, e fica abaixo de 10 em quase todas as imagens diferentes
+DHASH_COPIA = 16
+ORB_COPIA = 120
 
 # Sites que publicam stills de verdade (e não só pôsteres) de cinema de arte
 CONFIAVEIS = (
@@ -98,6 +109,36 @@ def colorido(im) -> float:
     rg = a[..., 0] - a[..., 1]
     yb = 0.5 * (a[..., 0] + a[..., 1]) - a[..., 2]
     return float(math.hypot(rg.std(), yb.std()) + 0.3 * math.hypot(rg.mean(), yb.mean()))
+
+
+def pontos_orb(im):
+    """Pontos característicos ORB de uma imagem (para reconhecer a mesma foto recortada ou recolorida)."""
+    import cv2
+    import numpy as np
+
+    g = np.asarray(im.convert("L"))
+    escala = 640 / max(g.shape)
+    if escala < 1:
+        g = cv2.resize(g, None, fx=escala, fy=escala, interpolation=cv2.INTER_AREA)
+    return cv2.ORB_create(nfeatures=1500).detectAndCompute(cv2.equalizeHist(g), None)
+
+
+def pontos_em_comum(a, b) -> int:
+    """Quantos pontos de `a` e `b` casam sob uma mesma homografia (RANSAC)."""
+    import cv2
+    import numpy as np
+
+    (ka, da), (kb, db) = a, b
+    if da is None or db is None or len(ka) < 8 or len(kb) < 8:
+        return 0
+    pares = cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(da, db, k=2)
+    bons = [m for m, n in (p for p in pares if len(p) == 2) if m.distance < 0.75 * n.distance]
+    if len(bons) < 8:
+        return len(bons)
+    src = np.float32([ka[m.queryIdx].pt for m in bons]).reshape(-1, 1, 2)
+    dst = np.float32([kb[m.trainIdx].pt for m in bons]).reshape(-1, 1, 2)
+    _, mascara = cv2.findHomography(src, dst, cv2.RANSAC, 5.0)
+    return int(mascara.sum()) if mascara is not None else 0
 
 
 def aparar_bordas(im):
@@ -227,6 +268,9 @@ class Fontes:
     def baixar(self, url: str):
         from PIL import Image
 
+        if "wikimedia.org" in urlparse(url).netloc:
+            # O Wikimedia responde 429 a quem baixa em sequência rápida
+            time.sleep(1.5)
         r = self.s.get(url, timeout=30, stream=True)
         if not r.ok:
             raise ValueError(f"HTTP {r.status_code}")
@@ -331,13 +375,18 @@ def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], 
                 conhecidas.add(x["url"])
                 entrada["candidatas"].append({**x, "status": "reserva"})
 
-        hashes = []
-        for p in atuais:
+        # Assinaturas das imagens que o filme já tem, para não aceitar cópias delas, e das que foram
+        # recusadas na revisão, para não aceitar outra versão da mesma imagem ruim
+        recusadas_dir = conf["frames"] / "_recusados" / filme["slug"]
+        recusadas = sorted(recusadas_dir.glob("*.jpg")) if recusadas_dir.exists() else []
+        vistas = []
+        for p in [*atuais, *recusadas]:
             try:
                 from PIL import Image
 
                 with Image.open(p) as im:
-                    hashes.append(dhash(im))
+                    im = im.convert("RGB")
+                    vistas.append((dhash(im), pontos_orb(im)))
             except OSError:
                 pass
         foto = grupo_foto(filme.get("fotografia") or "")
@@ -347,13 +396,21 @@ def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], 
                 break
             if cand["fonte"] == "tavily" and cand["nota"] < NOTA_MIN_TAVILY:
                 continue
+            if any(b in urlparse(cand["url"]).netloc.lower() for b in BLOQUEADOS):
+                cand.update(status="descartada", motivo="banco de imagens com marca-d'água")
+                continue
             try:
                 im = aparar_bordas(fontes.baixar(cand["url"]))
             except Exception as exc:  # noqa: BLE001
+                if "429" in str(exc):
+                    # Limite de requisições: a imagem pode estar boa, fica na reserva para a próxima rodada
+                    cand["motivo"] = "aguardando: HTTP 429"
+                    continue
                 cand.update(status="descartada", motivo=f"download: {exc}"[:120])
                 continue
             w, h = im.size
             motivo = ""
+            assinatura = None
             if w < LARGURA_MIN:
                 motivo = f"pequena ({w}x{h})"
             elif not 1.2 <= w / h <= 2.8:
@@ -361,9 +418,11 @@ def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], 
             elif foto == "P&B" and colorido(im) > 22:
                 motivo = f"colorida num filme P&B ({colorido(im):.0f})"
             else:
-                hd = dhash(im)
-                if any(distancia(hd, o) <= 10 for o in hashes):
-                    motivo = "repetida"
+                assinatura = (dhash(im), pontos_orb(im))
+                for hd, orb in vistas:
+                    if distancia(assinatura[0], hd) <= DHASH_COPIA or pontos_em_comum(assinatura[1], orb) >= ORB_COPIA:
+                        motivo = "cópia de uma imagem que o filme já tem ou que foi recusada"
+                        break
             if motivo:
                 cand.update(status="descartada", motivo=motivo)
                 continue
@@ -375,7 +434,7 @@ def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], 
                 n += 1
             arquivo = f"x{n}-{cand['fonte']}.jpg"
             im.save(pasta / arquivo, "JPEG", quality=90)
-            hashes.append(dhash(im))
+            vistas.append(assinatura)
             cand.update(status="aceita", arquivo=arquivo, conferida=False, tamanho=[im.width, im.height])
             faltam -= 1
             ganhos += 1
@@ -420,7 +479,11 @@ def folhas(acervos: list[str], reg: dict[str, Any]) -> None:
                 d.text((8, y + 66), f.get("pais", "")[:34], font=fonte_p, fill=(160, 160, 160))
                 pasta = conf["frames"] / f["slug"]
                 velhas = [p for p in collect_local_frames(f, conf["frames"]) if not p.name.startswith("x")]
-                itens = [(p, "TMDB", (150, 150, 150)) for p in velhas[:1]] + [(pasta / x["arquivo"], x["arquivo"], (255, 220, 0)) for x in novas]
+                # Todos os frames que o filme já tinha: uma cópia de 02 ou 03 também precisa aparecer
+                itens = [(p, f"TMDB {p.stem}", (150, 150, 150)) for p in velhas] + [
+                    (pasta / x["arquivo"], f"{x['arquivo']} · {x['nota']} · {urlparse(x['url']).netloc.removeprefix('www.')[:24]}", (255, 220, 0))
+                    for x in novas
+                ]
                 for k, (p, rotulo, cor) in enumerate(itens[:3]):
                     x0 = rot_w + k * cel_w
                     try:
@@ -439,6 +502,13 @@ def folhas(acervos: list[str], reg: dict[str, Any]) -> None:
 def recusar(alvos: list[str], reg: dict[str, Any]) -> None:
     for alvo in alvos:
         acervo, slug, arquivo = alvo.strip("/").split("/")
+        if slug.isdigit():
+            # Só o número do filme (de/129/x1-tavily.jpg): procura o slug no registro
+            achados = [k.split("/", 1)[1] for k in reg if k.startswith(f"{acervo}/{int(slug):03d}-")]
+            if len(achados) != 1:
+                print(f"  ! {alvo}: número de filme não encontrado no registro")
+                continue
+            slug = achados[0]
         conf = conf_por_id(acervo)
         entrada = reg.get(f"{acervo}/{slug}") or {}
         cand = next((x for x in entrada.get("candidatas", []) if x.get("arquivo") == arquivo and x["status"] == "aceita"), None)
