@@ -1,0 +1,1117 @@
+<title>__TITULO__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: parede de fichas de cinemateca. Seletor de acervo e barra de busca no topo, fotogramas
+   em grade agrupados pelas seções de cada livro, ficha técnica num painel ao abrir um filme. */
+:root {
+  --papel: #f1f2f5;
+  --folha: #ffffff;
+  --tinta: #131826;
+  --cinza: #566072;
+  --fio: #d8dce4;
+  --rouge: #b3261e;
+  --bleu: #234e9e;
+  --verde: #1f7a48;
+  --ouro: #c99a06;
+  --terracota: #b5532b;
+  --jade: #2a7f6f;
+  --f-titulo: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --f-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-rotulo: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0c101b;
+    --folha: #161b29;
+    --tinta: #ebe8e1;
+    --cinza: #9ba3b4;
+    --fio: #2a3245;
+    --rouge: #e5675c;
+    --bleu: #8eaef2;
+    --verde: #62c08a;
+    --ouro: #e8c14a;
+    --terracota: #e08a5f;
+    --jade: #6cc5b2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #0c101b;
+  --folha: #161b29;
+  --tinta: #ebe8e1;
+  --cinza: #9ba3b4;
+  --fio: #2a3245;
+  --rouge: #e5675c;
+  --bleu: #8eaef2;
+  --verde: #62c08a;
+  --ouro: #e8c14a;
+  --terracota: #e08a5f;
+  --jade: #6cc5b2;
+  color-scheme: dark;
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--papel);
+}
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+.faixa {
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Emblemas dos acervos */
+.tricolor { display: inline-flex; width: 42px; height: 4px; flex: none; }
+.tricolor i { flex: 1; }
+.tricolor i:nth-child(1) { background: var(--bleu); }
+.tricolor i:nth-child(2) { background: var(--fio); }
+.tricolor i:nth-child(3) { background: var(--rouge); }
+.tricolor.it i:nth-child(1) { background: var(--verde); }
+.faixas-de { display: inline-block; width: 18px; height: 12px; flex: none; background: linear-gradient(var(--tinta) 0 33.4%, var(--rouge) 33.4% 66.7%, var(--ouro) 66.7%); }
+.cruz { display: inline-block; width: 18px; height: 12px; flex: none; background: linear-gradient(to right, transparent 28%, var(--papel) 28% 44%, transparent 44%), linear-gradient(transparent 40%, var(--papel) 40% 60%, transparent 60%), var(--bleu); }
+.colecao .faixas-de, .colecao .cruz { width: 15px; height: 10px; }
+.sol { display: inline-block; width: 16px; height: 8px; border-radius: 16px 16px 0 0; background: var(--terracota); flex: none; }
+.colecao .sol { width: 13px; height: 7px; }
+.cunha { display: inline-block; width: 18px; height: 12px; background: var(--rouge); clip-path: polygon(0 50%, 100% 0, 100% 100%); flex: none; }
+.colecao .cunha { width: 14px; height: 10px; }
+.hinomaru { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--rouge); flex: none; }
+/* Ibérico: azulejo azul com cruz em X; Ásia: disco de jade (bi) com furo no centro */
+.azulejo { display: inline-block; width: 13px; height: 13px; flex: none; background: radial-gradient(circle, var(--papel) 0 1.6px, transparent 2px), linear-gradient(45deg, transparent 42%, var(--papel) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--papel) 42% 58%, transparent 58%), var(--bleu); }
+.bi { display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 50%; background: radial-gradient(circle, transparent 0 3px, var(--jade) 3.5px); }
+.colecao .azulejo { width: 11px; height: 11px; }
+.colecao .bi { width: 12px; height: 12px; }
+.colecao .tricolor { width: 24px; height: 3px; }
+.colecao .hinomaru { width: 11px; height: 11px; }
+
+/* Topo */
+.topo { padding-block: 24px 18px; }
+.colecoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.colecao {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 15px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 9px 15px 8px;
+  border: 1px solid var(--fio);
+  border-radius: 999px;
+  background: var(--folha);
+  cursor: pointer;
+}
+.colecao .qtd { font-weight: 500; letter-spacing: 0.04em; color: var(--cinza); font-variant-numeric: tabular-nums; }
+.colecao[aria-selected="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.colecao[aria-selected="true"] .qtd { color: inherit; opacity: 0.7; }
+.colecao[aria-selected="true"] .tricolor i:nth-child(2) { background: var(--papel); }
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--cinza);
+}
+.topo h1 {
+  font: 500 clamp(30px, 5.2vw, 48px)/1.06 var(--f-titulo);
+  letter-spacing: -0.01em;
+  margin: 12px 0 8px;
+  text-wrap: balance;
+}
+.sub {
+  margin: 0;
+  max-width: 64ch;
+  font-style: italic;
+  color: var(--cinza);
+}
+.placar {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 8px 18px;
+  font: 600 15px/1.2 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.placar strong { font-size: 22px; font-weight: 700; }
+.placar .de { color: var(--cinza); }
+.n-vistos strong { color: var(--rouge); }
+.n-quero strong { color: var(--bleu); }
+.barra {
+  display: flex;
+  height: 6px;
+  background: var(--fio);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.barra span { display: block; height: 100%; width: 0; transition: width 0.4s ease; }
+#barraVistos { background: var(--rouge); }
+#barraQuero { background: var(--bleu); }
+.status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 500 14px/1.3 var(--f-rotulo);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--cinza);
+}
+.status.aviso { color: var(--bleu); }
+.status.erro { color: var(--rouge); }
+
+/* Barra de ferramentas fixa */
+.ferramentas {
+  display: block;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--papel);
+  border-block: 1px solid var(--fio);
+}
+/* Exportar / Importar marcações, discretos ao lado do aviso de onde elas ficam */
+.transferir { grid-column: 1 / -1; display: flex; gap: 14px; margin: 0; }
+.transferir button, .transferir label {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 13px/1.3 var(--f-rotulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bleu);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ferr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+}
+.busca { flex: 1 1 240px; min-width: 0; position: relative; display: flex; align-items: center; }
+.busca svg { position: absolute; left: 11px; width: 16px; height: 16px; color: var(--cinza); pointer-events: none; }
+#busca {
+  width: 100%;
+  min-width: 0;
+  font: 500 16px/1.2 var(--f-rotulo);
+  letter-spacing: 0.02em;
+  padding: 9px 12px 9px 34px;
+  border: 1px solid var(--fio);
+  border-radius: 4px;
+  background: var(--folha);
+}
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.filtros select {
+  font: 500 15px/1.2 var(--f-rotulo);
+  letter-spacing: 0.02em;
+  padding: 8px 8px;
+  border: 1px solid var(--fio);
+  border-radius: 4px;
+  background-color: var(--folha);
+  max-width: 100%;
+  min-width: 0;
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  cursor: pointer;
+}
+.botao.claro { background: transparent; color: var(--tinta); border-color: var(--fio); }
+.botao svg { width: 15px; height: 15px; }
+.so-celular { display: none; }
+
+/* Lista */
+.conteudo { padding-block: 18px 56px; }
+.contagem {
+  margin: 0;
+  font: 600 14px/1.3 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cinza);
+  font-variant-numeric: tabular-nums;
+}
+.secao-cab {
+  margin-top: 36px;
+  margin-bottom: 16px;
+  padding-top: 10px;
+  border-top: 2px solid var(--tinta);
+  display: grid;
+  gap: 2px;
+}
+.lista > .secao-cab:first-child { margin-top: 14px; }
+.secao-parte {
+  font: 600 13px/1.3 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rouge);
+}
+.secao-titulo {
+  margin: 0;
+  font: 500 clamp(21px, 2.8vw, 28px)/1.2 var(--f-titulo);
+  text-wrap: balance;
+}
+.secao-qtd {
+  font: 600 14px/1 var(--f-rotulo);
+  letter-spacing: 0.06em;
+  color: var(--cinza);
+  white-space: nowrap;
+}
+.lista > .grade:first-child { margin-top: 14px; }
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 26px 16px;
+}
+@media (min-width: 900px) {
+  .grade { grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 30px 20px; }
+}
+
+.card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card-abrir {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.quadro {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--fio);
+  border-radius: 2px;
+}
+.quadro > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mini { position: absolute; inset: 0; background-repeat: no-repeat; transition: transform 0.35s ease, filter 0.3s ease; }
+.card-abrir:hover .mini { transform: scale(1.035); }
+.chip {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font: 600 11px/1 var(--f-rotulo);
+  letter-spacing: 0.12em;
+  padding: 3px 6px;
+  background: rgba(10, 12, 18, 0.66);
+  color: #f4f2ec;
+  border-radius: 2px;
+}
+.carimbo {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  transform: rotate(-7deg);
+  font: 700 14px/1 var(--f-rotulo);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  border: 2px solid var(--rouge);
+  padding: 4px 7px 3px;
+  background: var(--folha);
+  opacity: 0.94;
+  display: none;
+}
+.fita {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  width: 16px;
+  height: 26px;
+  background: var(--bleu);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  display: none;
+}
+.card.visto .carimbo { display: block; }
+.card.visto .mini { filter: grayscale(0.75) brightness(0.9); }
+.card.quero .fita { display: block; }
+.card-txt { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.card-num {
+  font: 600 13px/1.2 var(--f-rotulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  font-variant-numeric: tabular-nums;
+}
+.card-titulo { font: 500 18px/1.18 var(--f-titulo); text-wrap: balance; }
+.card-orig { font: italic 14px/1.3 var(--f-texto); color: var(--cinza); }
+.card-dir { font: 500 15px/1.25 var(--f-rotulo); letter-spacing: 0.02em; }
+.card-acoes { display: flex; gap: 6px; margin-top: auto; }
+.ac {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 600 12px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 7px 4px;
+  min-height: 32px;
+  border: 1px solid var(--fio);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--cinza);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ac svg { width: 14px; height: 14px; flex: none; }
+.ac:hover { border-color: var(--cinza); color: var(--tinta); }
+.ac-visto[aria-pressed="true"] { background: var(--rouge); border-color: var(--rouge); color: var(--folha); }
+.ac-quero[aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: var(--folha); }
+.somente-leitura .card-acoes, .somente-leitura .ficha-acoes { display: none; }
+
+.vazio { margin-top: 28px; font-size: 17px; color: var(--cinza); }
+.creditos {
+  margin-top: 56px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fio);
+  font: 500 14px/1.4 var(--f-rotulo);
+  letter-spacing: 0.02em;
+  color: var(--cinza);
+}
+
+/* Ficha */
+dialog#ficha {
+  padding: 0;
+  border: 0;
+  width: min(1040px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  background: var(--folha);
+  color: var(--tinta);
+  border-radius: 6px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+}
+dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
+.ficha-barra {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--folha);
+  border-bottom: 1px solid var(--fio);
+}
+.ficha-pos {
+  flex: 1;
+  text-align: center;
+  font: 600 14px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cinza);
+  font-variant-numeric: tabular-nums;
+}
+.icone {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--fio);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.icone svg { width: 18px; height: 18px; }
+.ficha-conteudo { display: grid; gap: 18px; padding: 16px; }
+@media (min-width: 880px) {
+  .ficha-conteudo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 24px; padding: 20px; }
+}
+.ficha-frames { display: grid; gap: 6px; min-width: 0; }
+.ficha-frames .linha { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.quadro > img.sprite {
+  height: auto;
+  object-fit: initial;
+  transform: translateY(calc(var(--k) * -100% / var(--n)));
+}
+.quadro.sem-frame {
+  display: grid;
+  place-items: center;
+  font: 600 13px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cinza);
+}
+.ficha-corpo { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.ficha-secao {
+  margin: 0;
+  font: 600 13px/1.3 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rouge);
+}
+#fichaTitulo { margin: 0; font: 500 clamp(26px, 3.2vw, 36px)/1.1 var(--f-titulo); text-wrap: balance; }
+.ficha-orig { margin: -4px 0 0; font-style: italic; font-size: 18px; color: var(--cinza); }
+.ficha-tecnica {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 14px;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.ficha-tecnica dt {
+  font: 600 13px/1.5 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cinza);
+}
+.ficha-tecnica dd { margin: 0; min-width: 0; }
+.ficha-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.ficha-acoes .ac { flex: 0 1 auto; font-size: 13px; padding: 9px 14px; min-height: 38px; }
+.ficha-resenha {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--rouge);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ficha-sinopse h3 {
+  margin: 0 0 4px;
+  font: 600 13px/1.3 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cinza);
+}
+.ficha-sinopse p { margin: 0; font-size: 15.5px; line-height: 1.62; }
+.ficha-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+.ficha-links a {
+  font: 600 14px/1.4 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bleu);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .so-celular { display: inline-flex; }
+  .filtros { width: 100%; }
+  .filtros:not(.aberto) { display: none; }
+  .filtros select { flex: 1 1 calc(50% - 4px); }
+  .placar { grid-template-columns: 1fr 1fr; }
+  .placar .barra { grid-column: 1 / -1; grid-row: 2; }
+  dialog#ficha { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
+  .ficha-barra { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
+  .ficha-conteudo { padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+<!--CORPO-->
+<header class="topo">
+  <div class="faixa">
+    <div class="colecoes" id="colecoes" role="tablist" aria-label="Acervo"></div>
+    <div class="marca"><span id="emblema" aria-hidden="true"></span>Catálogo</div>
+    <h1 id="titulo">__H1__</h1>
+    <p class="sub" id="subtitulo">__SUBTITULO__</p>
+    <div class="placar">
+      <div class="n-vistos"><strong id="nVistos">0</strong> vistos <span class="de">de <span id="nTotal">0</span></span></div>
+      <div class="barra" aria-hidden="true"><span id="barraVistos"></span><span id="barraQuero"></span></div>
+      <div class="n-quero"><strong id="nQuero">0</strong> quero ver</div>
+      <p class="status" id="status" role="status"></p>
+      <p class="transferir">
+        <button type="button" id="btnExportar">Exportar marcações</button>
+        <label for="arqImportar">Importar</label>
+        <input type="file" id="arqImportar" accept="application/json,.json" hidden>
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="ferramentas">
+  <div class="faixa ferr">
+    <label class="busca" for="busca">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" placeholder="Título, título original ou diretor" autocomplete="off" aria-label="Buscar filmes">
+    </label>
+    <button type="button" id="btnFiltros" class="botao claro so-celular" aria-expanded="false" aria-controls="filtros">Filtros</button>
+    <div class="filtros" id="filtros">
+      <select id="fSecao" aria-label="Seção"></select>
+      <select id="fDecada" aria-label="Década"></select>
+      <select id="fFoto" aria-label="Fotografia"></select>
+      <select id="fPais" aria-label="País"></select>
+      <select id="fMarca" aria-label="Marcação">
+        <option value="">Todos os filmes</option>
+        <option value="nao">Ainda não vistos</option>
+        <option value="quero">Quero ver</option>
+        <option value="visto">Vistos</option>
+      </select>
+      <select id="fOrdem" aria-label="Ordenar">
+        <option value="livro">Ordem do livro</option>
+        <option value="ano">Ano, do mais antigo</option>
+        <option value="ano-desc">Ano, do mais recente</option>
+        <option value="titulo">Título</option>
+        <option value="diretor">Sobrenome do diretor</option>
+      </select>
+    </div>
+    <button type="button" id="btnSortear" class="botao">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="5.5" r="1.1" fill="currentColor"/><circle cx="10.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/></svg>
+      Sortear um filme
+    </button>
+  </div>
+</div>
+
+<main class="conteudo faixa">
+  <p class="contagem" id="contagem" aria-live="polite"></p>
+  <div class="lista" id="lista"></div>
+  <p class="vazio" id="vazio" hidden>Nenhum filme com esses filtros. <button type="button" class="botao claro" id="limpar">Limpar filtros</button></p>
+  <p class="creditos">Sinopses, frames e dados técnicos: The Movie Database (TMDB); os frames que faltavam lá vêm do Wikimedia Commons, da MUBI e de busca de imagens na web. Este catálogo usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+</main>
+
+<dialog id="ficha" aria-labelledby="fichaTitulo">
+  <div class="ficha-barra">
+    <button type="button" class="icone" id="fAnterior" aria-label="Filme anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="ficha-pos" id="fichaPos"></span>
+    <button type="button" class="icone" id="fProximo" aria-label="Próximo filme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="icone" id="fFechar" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="ficha-conteudo">
+    <div class="ficha-frames" id="fichaFrames"></div>
+    <div class="ficha-corpo">
+      <p class="ficha-secao" id="fichaSecao"></p>
+      <h2 id="fichaTitulo"></h2>
+      <p class="ficha-orig" id="fichaOrig"></p>
+      <dl class="ficha-tecnica" id="fichaTecnica"></dl>
+      <div class="ficha-acoes">
+        <button type="button" class="ac ac-visto" id="fVisto" data-marca="visto" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Visto</button>
+        <button type="button" class="ac ac-quero" id="fQuero" data-marca="quero" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Quero ver</button>
+      </div>
+      <p class="ficha-resenha" id="fichaResenha"></p>
+      <section class="ficha-sinopse" id="fichaSinopse"><h3 id="fichaSinopseRotulo">Sinopse</h3><p id="fichaSinopseTexto"></p></section>
+      <p class="ficha-links" id="fichaLinks"></p>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="dados">__DADOS__</script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("dados").textContent);
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const num = (id) => String(id).padStart(3, "0");
+  const decada = (ano) => Math.floor(ano / 10) * 10;
+  const sobrenome = (d) => norm(String(d).split(/\s+e\s+|,|\//)[0].trim().split(/\s+/).pop());
+  const ICONE_VISTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICONE_QUERO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const EMBLEMA = {
+    fr: '<span class="tricolor"><i></i><i></i><i></i></span>',
+    ja: '<span class="hinomaru"></span>',
+    it: '<span class="tricolor it"><i></i><i></i><i></i></span>',
+    le: '<span class="cunha"></span>',
+    de: '<span class="faixas-de"></span>',
+    no: '<span class="cruz"></span>',
+    la: '<span class="sol"></span>',
+    ib: '<span class="azulejo"></span>',
+    as: '<span class="bi"></span>',
+  };
+  const ROTULO_FOTO = { "Cores": "Cores", "P&B": "Preto e branco", "Mista": "Cores e P&B no mesmo filme" };
+  const CHIP_FOTO = { "P&B": "P&amp;B", "Mista": "P&amp;B + cor" };
+  const CAMPOS = [["secao", "#fSecao"], ["decada", "#fDecada"], ["foto", "#fFoto"], ["pais", "#fPais"], ["marca", "#fMarca"], ["ordem", "#fOrdem"]];
+  const novoEstado = () => ({ busca: "", secao: "", decada: "", foto: "", pais: "", marca: "", ordem: "livro" });
+  const grupoPais = (p) => String(p || "").split(" / ")[0].trim();
+
+  // Acervos: cada um com seus filmes, seções, imagens e filtros
+  const colecoes = D.colecoes.map((c) => {
+    c.filmes.forEach((f, i) => {
+      f.ordem = i;
+      f.busca = norm([f.titulo, f.original, f.ingles, f.nativo, f.diretor, f.pais, f.ano].join(" "));
+      f.sobrenome = sobrenome(f.diretor);
+    });
+    return {
+      ...c,
+      secaoPorId: Object.fromEntries(c.secoes.map((s, i) => [s.id, { ...s, ordem: i }])),
+      porId: new Map(c.filmes.map((f) => [f.id, f])),
+      cards: new Map(),
+      estado: novoEstado(),
+    };
+  });
+  const porColecao = Object.fromEntries(colecoes.map((c) => [c.id, c]));
+  const porAncora = Object.fromEntries(colecoes.map((c) => [c.ancora, c]));
+  let col = colecoes[0];
+  const chave = (c, id) => c.prefixo + num(id);
+
+  // Marcações: ficam no navegador; Exportar e Importar levam a outro aparelho
+  const CHAVE_MARCAS = "catalogo-filmes-marcas-v1";
+  const CHAVE_FILTROS = "catalogo-filmes-filtros-v2";
+  const local = {
+    ler(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
+    gravar(k, valor) { try { localStorage.setItem(k, JSON.stringify(valor)); } catch { /* sem armazenamento */ } },
+  };
+  let marcas = {};
+
+  let atual = [];
+  let fichaId = null;
+  const lista = $("#lista");
+  const dlg = $("#ficha");
+
+  function setStatus(texto, tipo) {
+    const el = $("#status");
+    el.textContent = texto;
+    el.className = "status" + (tipo ? " " + tipo : "");
+  }
+
+  // Filtros
+  function salvarFiltros() {
+    const out = { colecao: col.id };
+    for (const c of colecoes) {
+      const { busca, ...resto } = c.estado;
+      out[c.id] = resto;
+    }
+    local.gravar(CHAVE_FILTROS, out);
+  }
+
+  function restaurarFiltros() {
+    let salvo = local.ler(CHAVE_FILTROS);
+    if (!salvo) {
+      const antigo = local.ler("catalogo-filmes-filtros-v1");
+      if (antigo && porColecao.fr) salvo = { colecao: "fr", fr: antigo };
+    }
+    if (!salvo || typeof salvo !== "object") return;
+    for (const c of colecoes) {
+      const s = salvo[c.id];
+      if (!s || typeof s !== "object") continue;
+      for (const [campo] of CAMPOS) if (typeof s[campo] === "string") c.estado[campo] = s[campo];
+    }
+    if (porColecao[salvo.colecao]) col = porColecao[salvo.colecao];
+  }
+
+  function montarFiltros() {
+    const partes = [];
+    for (const s of col.secoes) {
+      if (!col.filmes.some((f) => f.secao === s.id)) continue;
+      let g = partes.find((p) => p.parte === s.parte);
+      if (!g) { g = { parte: s.parte, secoes: [] }; partes.push(g); }
+      g.secoes.push(s);
+    }
+    $("#fSecao").innerHTML = '<option value="">Todas as seções</option>' + partes.map((p) =>
+      `<optgroup label="${esc(p.parte)}">` + p.secoes.map((s) => `<option value="${esc(s.id)}">${esc(s.titulo)}</option>`).join("") + "</optgroup>"
+    ).join("");
+    const decadas = [...new Set(col.filmes.map((f) => decada(f.ano)))].sort((a, b) => a - b);
+    $("#fDecada").innerHTML = '<option value="">Todas as décadas</option>' + decadas.map((d) => `<option value="${d}">Anos ${d}</option>`).join("");
+    const fotos = ["Cores", "P&B", "Mista"].filter((v) => col.filmes.some((f) => f.fotoGrupo === v));
+    $("#fFoto").innerHTML = '<option value="">Qualquer fotografia</option>' + fotos.map((v) => `<option value="${esc(v)}">${esc(ROTULO_FOTO[v])}</option>`).join("");
+    $("#fFoto").hidden = fotos.length < 2;
+    const paises = [...new Set(col.filmes.map((f) => grupoPais(f.pais)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt"));
+    $("#fPais").innerHTML = '<option value="">Todos os países</option>' + paises.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    $("#fPais").hidden = paises.length < 2;
+    for (const [campo, sel] of CAMPOS) {
+      const el = $(sel);
+      const v = col.estado[campo];
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+      else { col.estado[campo] = campo === "ordem" ? "livro" : ""; el.value = col.estado[campo]; }
+    }
+    $("#busca").value = col.estado.busca;
+  }
+
+  function passaMarca(f) {
+    const m = marcas[chave(col, f.id)];
+    if (col.estado.marca === "nao") return m !== "visto";
+    if (col.estado.marca === "quero") return m === "quero";
+    if (col.estado.marca === "visto") return m === "visto";
+    return true;
+  }
+
+  function filtrar() {
+    const e = col.estado;
+    const termos = norm(e.busca).split(/\s+/).filter(Boolean);
+    return col.filmes.filter((f) =>
+      (!e.secao || f.secao === e.secao) &&
+      (!e.decada || decada(f.ano) === Number(e.decada)) &&
+      (!e.foto || f.fotoGrupo === e.foto) &&
+      (!e.pais || grupoPais(f.pais) === e.pais) &&
+      passaMarca(f) &&
+      termos.every((t) => f.busca.includes(t))
+    );
+  }
+
+  function ordenar(arr) {
+    const sp = col.secaoPorId;
+    const porOrdem = (a, b) => a.ordem - b.ordem;
+    const cmp = {
+      livro: (a, b) => (sp[a.secao]?.ordem ?? 999) - (sp[b.secao]?.ordem ?? 999) || porOrdem(a, b),
+      ano: (a, b) => a.ano - b.ano || porOrdem(a, b),
+      "ano-desc": (a, b) => b.ano - a.ano || porOrdem(a, b),
+      titulo: (a, b) => a.titulo.localeCompare(b.titulo, "pt", { sensitivity: "base" }),
+      diretor: (a, b) => a.sobrenome.localeCompare(b.sobrenome, "pt") || a.ano - b.ano,
+    }[col.estado.ordem] || porOrdem;
+    return arr.slice().sort(cmp);
+  }
+
+  // Cartões, criados uma vez por acervo e reaproveitados a cada filtro
+  function criarCard(c, f) {
+    const el = document.createElement("article");
+    el.className = "card";
+    el.dataset.id = f.id;
+    let mini = "";
+    if (f.mini >= 0) {
+      const { colunas, linhas } = c.miniaturas;
+      const x = colunas > 1 ? (f.mini % colunas) / (colunas - 1) * 100 : 0;
+      const y = linhas > 1 ? Math.floor(f.mini / colunas) / (linhas - 1) * 100 : 0;
+      mini = `<span class="mini" style="background-image:url(${c.mini});` +
+        `background-size:${colunas * 100}% ${linhas * 100}%;background-position:${x.toFixed(4)}% ${y.toFixed(4)}%"></span>`;
+    }
+    const orig = norm(f.original) !== norm(f.titulo) ? `<span class="card-orig">${esc(f.original)}</span>` : "";
+    const chip = CHIP_FOTO[f.fotoGrupo] ? `<span class="chip">${CHIP_FOTO[f.fotoGrupo]}</span>` : "";
+    el.innerHTML =
+      `<button type="button" class="card-abrir" aria-label="${esc(f.titulo)}, ${f.ano}: abrir ficha">` +
+        `<span class="quadro">` +
+          mini +
+          chip +
+          `<span class="carimbo">Visto</span><span class="fita"></span>` +
+        `</span>` +
+        `<span class="card-txt">` +
+          `<span class="card-num">Nº ${num(f.id)} · ${f.ano}</span>` +
+          `<span class="card-titulo">${esc(f.titulo)}</span>${orig}` +
+          `<span class="card-dir">${esc(f.diretor)}</span>` +
+        `</span>` +
+      `</button>` +
+      `<div class="card-acoes">` +
+        `<button type="button" class="ac ac-visto" data-marca="visto" aria-pressed="false">${ICONE_VISTO}Visto</button>` +
+        `<button type="button" class="ac ac-quero" data-marca="quero" aria-pressed="false">${ICONE_QUERO}Quero ver</button>` +
+      `</div>`;
+    return el;
+  }
+
+  function pintarCard(id) {
+    const el = col.cards.get(id);
+    if (!el) return;
+    const m = marcas[chave(col, id)];
+    el.classList.toggle("visto", m === "visto");
+    el.classList.toggle("quero", m === "quero");
+    el.querySelector(".ac-visto").setAttribute("aria-pressed", String(m === "visto"));
+    el.querySelector(".ac-quero").setAttribute("aria-pressed", String(m === "quero"));
+  }
+
+  function cabecalhoSecao(s, qtd) {
+    const el = document.createElement("div");
+    el.className = "secao-cab";
+    el.innerHTML = `<span class="secao-parte">${esc(s.parte)}</span>` +
+      `<h2 class="secao-titulo">${esc(s.titulo)} <span class="secao-qtd">${qtd} ${qtd === 1 ? "filme" : "filmes"}</span></h2>`;
+    return el;
+  }
+
+  function render() {
+    atual = ordenar(filtrar());
+    const frag = document.createDocumentFragment();
+    if (col.estado.ordem === "livro") {
+      const qtd = {};
+      for (const f of atual) qtd[f.secao] = (qtd[f.secao] || 0) + 1;
+      let grade = null;
+      let secaoAtual = null;
+      for (const f of atual) {
+        if (f.secao !== secaoAtual) {
+          secaoAtual = f.secao;
+          frag.append(cabecalhoSecao(col.secaoPorId[f.secao] || { titulo: f.secao, parte: "" }, qtd[f.secao]));
+          grade = document.createElement("div");
+          grade.className = "grade";
+          frag.append(grade);
+        }
+        grade.append(col.cards.get(f.id));
+      }
+    } else {
+      const grade = document.createElement("div");
+      grade.className = "grade";
+      for (const f of atual) grade.append(col.cards.get(f.id));
+      frag.append(grade);
+    }
+    lista.replaceChildren(frag);
+    const total = col.filmes.length;
+    $("#contagem").textContent = atual.length === total ? `${total} filmes` : `${atual.length} de ${total} filmes`;
+    $("#vazio").hidden = atual.length > 0;
+  }
+
+  function atualizarPlacar() {
+    let vistos = 0;
+    let quero = 0;
+    for (const f of col.filmes) {
+      const m = marcas[chave(col, f.id)];
+      if (m === "visto") vistos++;
+      else if (m === "quero") quero++;
+    }
+    const total = col.filmes.length;
+    $("#nVistos").textContent = vistos;
+    $("#nQuero").textContent = quero;
+    $("#nTotal").textContent = total;
+    $("#barraVistos").style.width = (100 * vistos / total) + "%";
+    $("#barraQuero").style.width = (100 * quero / total) + "%";
+  }
+
+  function atualizarMarcas() {
+    for (const f of col.filmes) pintarCard(f.id);
+    atualizarPlacar();
+    if (col.estado.marca) render();
+    if (dlg.open) pintarFicha();
+  }
+
+  function definirMarca(id, pedida) {
+    const k = chave(col, id);
+    const m = { ...marcas };
+    if (m[k] === pedida) delete m[k]; else m[k] = pedida;
+    marcas = m;
+    local.gravar(CHAVE_MARCAS, marcas);
+    atualizarMarcas();
+  }
+
+  // Leva as marcações para outro aparelho: um arquivo JSON que o outro navegador importa
+  function exportarMarcas() {
+    const arq = new Blob([JSON.stringify({ catalogo: "filmes-essenciais", versao: 1, marcas }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(arq);
+    a.download = `marcacoes-filmes-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setStatus(`${Object.keys(marcas).length} marcações exportadas.`);
+  }
+
+  async function importarMarcas(arquivo) {
+    try {
+      const dados = JSON.parse(await arquivo.text());
+      const vindas = dados && typeof dados.marcas === "object" ? dados.marcas : dados;
+      const m = { ...marcas };
+      let n = 0;
+      for (const [k, v] of Object.entries(vindas || {})) {
+        if ((v === "visto" || v === "quero") && /^([a-z]{2}-)?\d{3}$/.test(k)) { m[k] = v; n++; }
+      }
+      marcas = m;
+      local.gravar(CHAVE_MARCAS, marcas);
+      atualizarMarcas();
+      setStatus(n ? `${n} marcações importadas e somadas às deste navegador.` : "O arquivo não tinha marcações.", n ? "" : "aviso");
+    } catch {
+      setStatus("Esse arquivo não parece um arquivo de marcações exportado daqui.", "erro");
+    }
+  }
+
+  // Ficha
+  function listaNavegacao() {
+    return atual.some((f) => f.id === fichaId) ? atual : ordenar(col.filmes);
+  }
+
+  function pintarFicha() {
+    const m = marcas[chave(col, fichaId)];
+    $("#fVisto").setAttribute("aria-pressed", String(m === "visto"));
+    $("#fQuero").setAttribute("aria-pressed", String(m === "quero"));
+  }
+
+  function preencherFicha() {
+    const f = col.porId.get(fichaId);
+    if (!f) return;
+    const n = f.frames;
+    const src = `${col.pasta}/${num(f.id)}.webp`;
+    const vagas = col.vagas;
+    const quadro = (k) => `<div class="quadro"><img class="sprite" src="${src}" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}"></div>`;
+    let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span></div>`;
+    if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
+    $("#fichaFrames").innerHTML = html;
+
+    const s = col.secaoPorId[f.secao];
+    $("#fichaSecao").textContent = s ? s.titulo : "";
+    $("#fichaTitulo").textContent = f.titulo;
+    const vistos = new Set([norm(f.titulo)]);
+    const outros = [];
+    for (const t of [f.original, f.nativo, f.ingles]) {
+      if (t && !vistos.has(norm(t))) { vistos.add(norm(t)); outros.push(t); }
+    }
+    $("#fichaOrig").textContent = outros.join(" · ");
+    $("#fichaOrig").hidden = outros.length === 0;
+
+    const linhas = [["Nº", num(f.id)], ["Ano", f.ano], ["Direção", f.diretor]];
+    if (f.pais) linhas.push(["País", f.pais]);
+    if (f.duracao) linhas.push(["Duração", `${f.duracao} min`]);
+    if (f.foto) linhas.push(["Fotografia", f.foto === "P&B" ? "Preto e branco" : f.foto]);
+    if (s) linhas.push(["Parte", s.parte]);
+    $("#fichaTecnica").innerHTML = linhas.map(([dt, dd]) => `<dt>${esc(dt)}</dt><dd>${esc(dd)}</dd>`).join("");
+
+    $("#fichaResenha").textContent = f.resenha;
+    $("#fichaSinopse").hidden = !f.sinopse;
+    $("#fichaSinopseTexto").textContent = f.sinopse || "";
+    const idioma = { fr: " (em francês)", en: " (em inglês)" }[f.sinopseIdioma] || "";
+    $("#fichaSinopseRotulo").textContent = "Sinopse" + idioma;
+
+    const links = [];
+    if (Number.isInteger(f.tmdb)) links.push(`<a href="https://www.themoviedb.org/${f.tmdbTipo === "tv" ? "tv" : "movie"}/${f.tmdb}" target="_blank" rel="noopener">TMDB</a>`);
+    if (/^tt\d+$/.test(f.imdb || "")) links.push(`<a href="https://www.imdb.com/title/${f.imdb}/" target="_blank" rel="noopener">IMDb</a>`);
+    $("#fichaLinks").innerHTML = links.join("");
+    $("#fichaLinks").hidden = links.length === 0;
+
+    const nav = listaNavegacao();
+    const i = nav.findIndex((x) => x.id === f.id);
+    $("#fichaPos").textContent = `${i + 1} de ${nav.length}`;
+    $("#fAnterior").disabled = i <= 0;
+    $("#fProximo").disabled = i >= nav.length - 1;
+    pintarFicha();
+  }
+
+  function abrirFicha(id) {
+    if (!col.porId.has(id)) return;
+    fichaId = id;
+    preencherFicha();
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    try { history.replaceState(null, "", "#" + col.ancora + num(id)); } catch { /* sem histórico */ }
+  }
+
+  function passo(delta) {
+    const nav = listaNavegacao();
+    const i = nav.findIndex((x) => x.id === fichaId);
+    const prox = nav[i + delta];
+    if (prox) abrirFicha(prox.id);
+  }
+
+  // Troca de acervo
+  function mostrarColecao() {
+    document.body.dataset.colecao = col.id;
+    $("#emblema").innerHTML = EMBLEMA[col.id] || EMBLEMA.fr;
+    $("#titulo").textContent = col.titulo;
+    $("#subtitulo").textContent = col.subtitulo;
+    for (const b of document.querySelectorAll(".colecao")) b.setAttribute("aria-selected", String(b.dataset.colecao === col.id));
+    if (!col.cards.size) for (const f of col.filmes) col.cards.set(f.id, criarCard(col, f));
+    montarFiltros();
+    for (const f of col.filmes) pintarCard(f.id);
+    atualizarPlacar();
+    render();
+  }
+
+  function trocarColecao(id) {
+    const c = porColecao[id];
+    if (!c || c === col) return;
+    if (dlg.open) dlg.close();
+    col = c;
+    salvarFiltros();
+    mostrarColecao();
+  }
+
+  // Eventos
+  $("#colecoes").innerHTML = colecoes.map((c) =>
+    `<button type="button" role="tab" class="colecao" data-colecao="${esc(c.id)}" aria-selected="false">` +
+    `${EMBLEMA[c.id] || ""}${esc(c.nome)} <span class="qtd">${c.filmes.length}</span></button>`
+  ).join("");
+  $("#colecoes").hidden = colecoes.length < 2;
+  $("#colecoes").addEventListener("click", (e) => {
+    const b = e.target.closest(".colecao");
+    if (b) trocarColecao(b.dataset.colecao);
+  });
+  lista.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const id = Number(card.dataset.id);
+    const ac = e.target.closest(".ac");
+    if (ac) definirMarca(id, ac.dataset.marca);
+    else if (e.target.closest(".card-abrir")) abrirFicha(id);
+  });
+  $(".ficha-acoes").addEventListener("click", (e) => {
+    const ac = e.target.closest(".ac");
+    if (ac && fichaId != null) definirMarca(fichaId, ac.dataset.marca);
+  });
+  $("#fAnterior").addEventListener("click", () => passo(-1));
+  $("#fProximo").addEventListener("click", () => passo(1));
+  $("#fFechar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); passo(1); }
+  });
+  dlg.addEventListener("close", () => {
+    fichaId = null;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch { /* sem histórico */ }
+  });
+
+  let espera = null;
+  $("#busca").addEventListener("input", (e) => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { col.estado.busca = e.target.value; render(); }, 120);
+  });
+  for (const [campo, sel] of CAMPOS) {
+    $(sel).addEventListener("change", (e) => {
+      col.estado[campo] = e.target.value;
+      salvarFiltros();
+      render();
+    });
+  }
+  $("#btnFiltros").addEventListener("click", (e) => {
+    const aberto = $("#filtros").classList.toggle("aberto");
+    e.currentTarget.setAttribute("aria-expanded", String(aberto));
+  });
+  $("#limpar").addEventListener("click", () => {
+    col.estado = { ...novoEstado(), ordem: col.estado.ordem };
+    montarFiltros();
+    salvarFiltros();
+    render();
+  });
+  $("#btnSortear").addEventListener("click", () => {
+    const naoVistos = atual.filter((f) => marcas[chave(col, f.id)] !== "visto");
+    const pool = naoVistos.length ? naoVistos : atual;
+    if (pool.length) abrirFicha(pool[Math.floor(Math.random() * pool.length)].id);
+  });
+
+  // Início
+  restaurarFiltros();
+  const alvo = /^#([a-z])(\d{3})$/.exec(location.hash);
+  if (alvo && porAncora[alvo[1]]) col = porAncora[alvo[1]];
+  mostrarColecao();
+
+  function lerMarcas() {
+    const salvo = local.ler(CHAVE_MARCAS);
+    marcas = salvo && typeof salvo === "object" ? salvo : {};
+    atualizarMarcas();
+  }
+  lerMarcas();
+  setStatus("Marcações guardadas neste navegador.");
+  // Outra aba do catálogo mudou as marcações
+  window.addEventListener("storage", (e) => { if (e.key === CHAVE_MARCAS) lerMarcas(); });
+  $("#btnExportar").addEventListener("click", exportarMarcas);
+  $("#arqImportar").addEventListener("change", (e) => {
+    const arq = e.target.files && e.target.files[0];
+    if (arq) importarMarcas(arq);
+    e.target.value = "";
+  });
+
+  if (alvo && porAncora[alvo[1]]) abrirFicha(Number(alvo[2]));
+})();
+</script>

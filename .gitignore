@@ -1,0 +1,17 @@
+# Chave do TMDB e caches do Python
+.env
+__pycache__/
+*.pyc
+*.tmp
+
+# Imagens originais (perto de 1 GB) e saídas geradas no computador
+frames/
+frames_*/
+dist/
+dist_*/
+revisao_frames/
+catalogo_mestre_cinema.html
+*.pdf
+
+# O site gerado vive no branch gh-pages (worktree em site/)
+site/
