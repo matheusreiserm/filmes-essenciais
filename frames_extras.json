@@ -17521,5 +17521,818 @@
   "consultas": [
    "gratuitas"
   ]
+ },
+ "us/013-flaming-creatures-1963": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/18266/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 18266",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Flaming_Creatures_%281963%29_poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Flaming Creatures (1963) poster.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Flaming_Creatures_benefit_flyer_%281963%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Flaming Creatures benefit flyer (1963).jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Love_and_Kisses_to_Censors_Film_Society_membership_card%2C_side_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Love and Kisses to Censors Film Society membership card, side 1.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Love_and_Kisses_to_Censors_Film_Society_membership_card%2C_side_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Love and Kisses to Censors Film Society membership card, side 2.jpg",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/017-portrait-of-jason-1967": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/23472/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 23472",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Jason%20%281967%20newspaper%20ad%29.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     562,
+     436
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/021-david-holzman-s-diary-1967": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.screenslate.com/sites/default/files/styles/thumbnail/public/2021-12/Featured-180201-DavidHolzman.jpg?itok=nYqI0dlH",
+    "nota": 2,
+    "desc": "In a cluttered, poster-covered room, David Holzman, the protagonist of David Holzman's Diary, sits in a chair with a microphone, while Jim McBride, likely the director, stands nearby, both surrounded by film equipment and memorabilia in what appears to be a 1960s-era setting.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/cx/h3/mq/y6/david-1200-1200-675-675-crop-000000.jpg?v=e63d4afc42",
+    "nota": 3,
+    "desc": "David Holzman, the protagonist of Jim McBride's 1967 film \"David Holzman's Diary,\" is captured in a black and white still, leaning over a camera with a poster of Cary Grant's \"Suspicion\" visible in the background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/60s_verite/29_DAVID-HOLZMANS-DIARY.jpg",
+    "nota": 4,
+    "desc": "David Holzman reclines in his cluttered room, surrounded by film reels, a projector, and personal photos, embodying the introspective solitude of Jim McBride’s 1967 film.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     796
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTk4MjI1MjUyNl5BMl5BanBnXkFtZTgwNTA1NTM2MTI@._V1_.jpg",
+    "nota": 4,
+    "desc": "The movie poster for David Holzman's Diary, directed by Jim McBride, features a striking red background with a spiral staircase design and a man's face partially visible, creating an intriguing and artistic visual representation of the film's themes.",
+    "status": "descartada",
+    "motivo": "proporção 0.70"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "us/036-stereo-1969": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/24757/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 24757",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/072-therese-and-isabelle-1968": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/25852/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 25852",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/186-le-chat-dans-le-sac-1964": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/189-family-viewing-1987": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/12625/cache-92316-1745491915/image-w1280.jpg",
+    "nota": 9,
+    "desc": "In a dimly lit room, a young man sits beside a woman lying in bed, holding her hand, while another woman rests in a nearby hospital bed and a third woman sits at the foot of the bed, all appearing somber in a moment from Atom Egoyan’s 1987 film *Family Viewing*.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     726
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/8x/32/2u/2j/family-1200-1200-675-675-crop-000000.jpg?v=d3722e5d5f",
+    "nota": 7,
+    "desc": "In a dimly lit room, a man in a patterned robe holds a phone to his ear while sitting beside a woman in a black slip who gazes away, both positioned on a bed covered in plastic under the glow of a studio light, evoking a moment from Atom Egoyan’s 1987 film *Family Viewing*.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjE4Nzg1MDE4Ml5BMl5BanBnXkFtZTcwNDkwMTAzMQ@@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Atom Egoyan’s 1987 film Family Viewing features a woman in a dark, moody setting reaching toward a television screen, with critical praise and festival laurels highlighting its acclaim.",
+    "status": "descartada",
+    "motivo": "pequena (258x475)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thecinemaarchives.com/wp-content/uploads/2020/09/family-viewing-.jpg",
+    "nota": 5,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     512,
+     384
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/4/8/9/7/34897-family-viewing-0-600-0-900-crop.jpg?v=d16cb07bc8",
+    "nota": 3,
+    "desc": "A hand holds a remote control below a black-and-white still from Atom Egoyan’s 1987 film *Family Viewing*, which shows a woman with her arm raised against a dark background, framed by the film’s title.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "us/229-les-ordres-1974": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "us/238-suture-1993": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWJmNGU1YTQtNWQ5MC00MmM3LTlmNmEtNDM5MmE5MTUxMTYzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 3,
+    "desc": "The movie poster for \"Suture\" features two men in white jumpsuits and black hoods, each holding a gun, positioned in opposing corners of a circular room with a blue and white diamond-patterned floor.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/7/3/9/5/9/73959-suture-0-230-0-345-crop.jpg?v=e26ca05ebf",
+    "nota": 3,
+    "desc": "The 1993 film Suture by Scott McGehee and David Siegel is represented by a stark, split-portrait poster featuring the intense, close-up faces of two men—one Black, one white—divided vertically with the title “SUTURE” in bold white letters across the bottom.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjE3MDc5NzcxMF5BMl5BanBnXkFtZTYwNzQ5MzQ5._V1_.jpg",
+    "nota": 8,
+    "desc": "A silhouetted figure of a man holding a gun walks forward beneath a giant, watchful eye, with the title SUTURE and the names Scott McGehee and David Siegel anchoring the stark, suspenseful composition.",
+    "status": "descartada",
+    "motivo": "pequena (329x475)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTgwODc1NTM0OV5BMl5BanBnXkFtZTYwNDUyODE5._V1_.jpg",
+    "nota": 5,
+    "desc": "The movie poster for \"Suture\" (1993) directed by Scott McGehee and David Siegel features a masked man with a monocle and a small man at the bottom, set against a black background with white text and colorful quotes.",
+    "status": "descartada",
+    "motivo": "pequena (279x464)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBy7Zq3czu9oTd0KR5k1FJWMR8VbiA1WI-JgtL4GkCQluUWkJybXECC3aJ4w_9BMFt8dKlmar_cCVnLZMqasX9erxoKn9qfGhOG1mXsktHgEZ-YgKcHGGVvZ2EUkhhPNt1beHWzaRgbV9R/s1600/suture.jpg",
+    "nota": 2,
+    "desc": "The movie poster for \"Suture\" features a striking black and white design with multiple vertical strips, showcasing the profile faces of the two directors, Scott McGehee and David Siegel, against a blurred background.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/041-the-gold-diggers-1983": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/21063/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 21063",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "uk/106-my-childhood-1972": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTMwNDk1N2ItYjNhOS00MWM4LWE3M2EtNWRlY2VkOGMzZTVlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A young boy named Jamie peers cautiously through a gap in a weathered wooden structure, his wide eye conveying quiet observation, with the title \"MY CHILDHOOD\" displayed below, referencing Bill Douglas’s 1972 film.",
+    "status": "descartada",
+    "motivo": "pequena (375x500)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://wondersinthedark.wordpress.com/wp-content/uploads/2015/08/my-childhood.jpg?w=1200",
+    "nota": 5,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://player.bfi.org.uk/sites/default/files/hero-images/5d34fe71dc530d5bf2e4276aa21b71ea.jpg",
+    "nota": 9,
+    "desc": "In a still from Bill Douglas’s 1972 film My Childhood, a young boy sits hunched on stone steps beside a brick wall, his arms wrapped around his knees as he gazes downward, framed by the stark vertical lines of a metal railing.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTU3NzY1MzkxNV5BMl5BanBnXkFtZTcwNjEzOTEyMQ@@._V1_.jpg",
+    "nota": 5,
+    "desc": "A black-and-white promotional poster features a young boy standing on a street with a serious expression, with the title \"My Childhood My Ain Folk\" and the name \"Bill Douglas\" at the top, referencing the 1972 British film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sabzian.be/sites/default/files/mychildhoodfront.jpg",
+    "nota": 7,
+    "desc": "A young boy, the central figure in Bill Douglas’s 1972 film *My Childhood*, stares solemnly ahead, his expression heavy with quiet contemplation against a blurred, grassy backdrop.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     960
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/107-poitin-1978": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "uk/108-maeve-1981": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "uk/109-angel-1982": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/0f/Angel_%281982_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "The movie poster for \"Angel\" (1982), directed by Neil Jordan and produced by John Boorman, features a man with curly hair holding a gun against a fiery orange background.",
+    "status": "descartada",
+    "motivo": "pequena (272x378)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://s3-eu-west-1.amazonaws.com/k8s-filmfour/styles/film_image_large_/s3filesystem/2017-06/Angel_0.jpg?itok=HYSJIeJ5",
+    "nota": 7,
+    "desc": "The 1982 Neil Jordan film Angel features a vibrant 1950s-style musical performance with a band of six members, including two women singers and a saxophonist, entertaining a lively crowd in a dimly lit club.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/9/8/4/5/7/98457-angel-0-230-0-345-crop.jpg?v=2fb41fc23e",
+    "nota": 3,
+    "desc": "The movie poster for \"Angel\" from 1982, directed by Neil Jordan, features a dramatic fire backdrop with a spotlight on a couple in the foreground, likely representing the film's main characters.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/R2XWTX/angel-1982-stephen-rea-neil-jordan-dir-bfimoviestore-collection-ltd-R2XWTX.jpg",
+    "nota": 7,
+    "desc": "In the 1982 film \"Angel,\" a man with curly hair sits on the ground in front of a dilapidated wooden structure, wearing a brown trench coat and red pants, with a serious expression on his face.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1043439354493143",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/139-stone-1974": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/24824/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 24824",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1250,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "uk/146-the-night-the-prowler-1978": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BN2FjMzY3MzgtYzZiZS00MDg0LWE4YjctMzNlODYzOGM2MTE5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A stark black-and-white close-up of a woman’s wide-eyed, alarmed face looms above the bold title “THE NIGHT THE PROWLER,” with a single pink slash beneath, evoking the 1978 Jim Sharman film’s tense atmosphere.",
+    "status": "descartada",
+    "motivo": "pequena (319x425)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.roninfilms.com.au/images/large/17608.jpg",
+    "nota": 3,
+    "desc": "A dark, stylized poster for Jim Sharman’s 1978 film The Night the Prowler features a shadowed woman’s face against a red glow, with bold white lettering and credits naming Patrick White, Ruth Cracknell, and Kerry Walker.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.mauvais-genres.com/44683-large_default/the-night-the-prowler-french-movie-poster-47x63-in-1978-jim-sharman-ruth-cracknell.jpg",
+    "nota": 3,
+    "desc": "A woman in a black leather outfit stands before a row of Victorian houses under the glowing French title \"LA NUIT... UN RÔDEUR\" for Jim Sharman’s 1978 film, with credits for Ruth Cracknell, John Frawley, and Kerry Walker below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i0.wp.com/patrickwhitecatalogue.com/wp-content/uploads/2021/03/Prowler-poster-2.jpg?ssl=1",
+    "nota": -2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/7e/Penguin_1978_PatrickWhite_ScreenplayandShortStory.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 4,
+    "desc": "The cover of the 1978 film \"The Night the Prowler\" features a woman with long brown hair in a black leather jacket, standing against a greenish-blue background with white vertical lines, likely representing a fence.",
+    "status": "descartada",
+    "motivo": "pequena (257x387)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/202-the-ugly-1997": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://jigsawshorrorcorner.com/wp-content/uploads/2021/12/the-uglyy.jpg?w=575",
+    "nota": 5,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     575,
+     320
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.cinema-crazed.com/blog/wp-content/uploads/2026/04/ugly_2.jpg",
+    "nota": 4,
+    "desc": "A close-up of a man with curly hair, likely from the 1997 Scott Reynolds film, bathed in stark blue light with a vertical beam illuminating one side of his face.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     600,
+     314
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTYzNDA1NDAyNV5BMl5BanBnXkFtZTcwMDg2NTYxMQ@@._V1_.jpg",
+    "nota": 9,
+    "desc": "The 1997 Scott Reynolds film still shows a grotesque, blood-splattered face emerging from dark smears above the title “THE UGLY,” with a knife blade piercing the letter “Y” and red splatters dripping across the white background.",
+    "status": "descartada",
+    "motivo": "pequena (326x475)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://kalafudra.com/wp-content/uploads/2014/11/theugly1.png",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.horrordna.com/images/movies/q_u/the-ugly/the-ugly-large.jpg",
+    "nota": 7,
+    "desc": "Scott Reynolds’ 1997 film The Ugly features a bound figure in the foreground with bloodied hands, facing a menacing group of pale, distorted figures under cold blue light, with the central woman’s mouth grotesquely stretched open.",
+    "status": "descartada",
+    "motivo": "pequena (300x363)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/203-topless-women-talk-about-their-lives-1997": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/Topless_Women_Talk_About_Their_Lives.jpg/250px-Topless_Women_Talk_About_Their_Lives.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "nota": 5,
+    "desc": "The 1997 Harry Sinclair film poster for Topless Women Talk About Their Lives features a collage of expressive faces, including the main characters, set against a vibrant yellow background with bold, colorful text highlighting the film’s provocative and humorous tone.",
+    "status": "descartada",
+    "motivo": "pequena (246x351)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.movieposters.com/cdn/shop/products/2d9039a83c43272e26e3fa2ba8e1be08_6de97f8e-89ee-40b1-998a-9e82c0ae9d4c_grande.jpg?v=1759439551",
+    "nota": 0,
+    "desc": "In a black-and-white film still from Harry Sinclair’s 1997 work, topless women are depicted in intimate, candid moments—above, one reclines with a plush toy, while below, another looks thoughtfully off-camera, both conveying personal narratives through quiet expression.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTAwMjA5MzA1ODNeQTJeQWpwZ15BbWU3MDE0NDU2MzY@._V1_.jpg",
+    "nota": 3,
+    "desc": "The movie poster for \"Topless Women Talk About Their Lives\" features a group of young adults, likely in their early 20s, sitting together on a couch and in a circle, with the title prominently displayed in white and yellow text against a red and black background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYWU1YjUxNTYtZDRmOC00NzUwLWFjYTItM2U4ODE0YjI5NWE2XkEyXkFqcGdeQXRyYW5zY29kZS13b3JrZmxvdw@@._V1_.jpg",
+    "nota": 4,
+    "desc": "A woman with curly blonde hair, wearing a patterned top, looks intently at another person in a denim jacket as they stand on a street with a parked car and buildings behind them.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     637,
+     360
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTg3MjQwOTMxNF5BMl5BanBnXkFtZTcwNTAzMjEzMQ@@._V1_.jpg",
+    "nota": 9,
+    "desc": "Three topless women—Vorfhm, The Lounge Bar, and another cast member—clink martini glasses in a lively, chaotic moment from Harry Sinclair’s 1997 film Topless Women Talk About Their Lives.",
+    "status": "descartada",
+    "motivo": "pequena (349x500)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/204-scarfies-1999": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGE1YTMxYzItMjBmNy00Y2Y3LTk5ZjItYzczN2IxMWNhNzdkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A stylized poster for the 1999 Robert Sarkies film Scarfies features a split-face design with yellow and purple halves, bold yellow text declaring “a captive in your basement” and “scarfies what would you do?”, and credits listing stars Willa O’Neill, Neill Rea, Ashleigh Seagar, Taika Cohen, Charlie",
+    "status": "descartada",
+    "motivo": "proporção 0.68"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/dg/nb/lu/nl/scarfies-1200-1200-675-675-crop-000000.jpg?v=0af7278233",
+    "nota": 6,
+    "desc": "A group of young people, including characters from the 1999 film Scarfies, grin at the camera with blue and black face paint, wearing winter hats and casual clothes, gathered closely together outdoors.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.nzfilm.co.nz/assets/transforms/images/_1600xAUTO_crop_center-center_none_ns/20976/scarfies_image.webp",
+    "nota": 5,
+    "desc": "A group of five young people, dressed as Scarfies with blue and yellow face paint and winter hats, grin and pose energetically around a red car in front of a large house.",
+    "status": "descartada",
+    "motivo": "proporção 0.70"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.stuff.co.nz/media/images/9Tzi8ywRz924XE3uHaD6DfGZQfjEdZd7oKlsiR53VLHvSZExpMzuRmKdwHbkL9PkVUk8BNtBcQ+4IUdLRZf3zAxndmjzUIcm9zMmv6mZMke%2FpffcIwkwObJwSwsyq4bvaVa6ksZWgYyRF5mEp1qCd6Jj3ez5yRx4z0s8ypCDZDWLpE8uYlHVKlW8YNLwnAK74NfkLGPkxnA%2FgfSn7piekA==",
+    "nota": 6,
+    "desc": "In a dim, blue-lit tunnel, three characters from the 1999 film Scarfies—two women and a man—stand tense and alert, their faces painted in team colors, one gripping a knife and another holding a bottle, all wearing winter hats and coats.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1240,
+     700
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/B7TN9F/scarfies-scarfies-year-1999-new-zealand-director-robert-sarkies-B7TN9F.jpg",
+    "nota": 7,
+    "desc": "In a dim, blue-toned corridor, the characters from the 1999 film Scarfies—played by Matt Newton, Danielle Cormack, and others—peer forward with expressions of surprise and curiosity, one holding a small object in her hands.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/205-rain-2001": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "uk/235-reefer-and-the-model-1988": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/170752/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 170752",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjUwMGRlNGEtODdiOS00Mzg1LTllYjMtOWVhNTY3Y2NiZmYxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 3,
+    "desc": "The movie poster for Reefer and the Model features a man and woman in a wooden cabin, with the woman holding bars and the man leaning over, surrounded by various smaller images and text, including the film's title and a tagline about being more afraid of love than the law.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/62be047f06ace673788d257d/0b05c0d2-8bd0-429c-8d72-6b4ba47a2929/reefer-23b.jpg",
+    "nota": 7,
+    "desc": "In a tense black-and-white moment from Joe Comerford’s 1988 film Reefer and the Model, three men are captured mid-action: one with a beard and tweed coat lunges forward, another holds a shotgun with a grim expression, and a third, in a dark coat and bolo tie, extends his arm as if to stop or confron",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     896
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/62be047f06ace673788d257d/e613fa4b-3c24-4912-94dc-edb130b101ee/Reefer-2b.jpg",
+    "nota": 4,
+    "desc": "Joe Comerford's 1988 film \"Reefer\" features a bearded man with brown hair and a blue jacket, standing in front of a green door with a silver handle, looking serious and slightly to the side.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     768
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/8/9/8/7/9/389879-reefer-and-the-model-0-230-0-345-crop.jpg?v=385284bc80",
+    "nota": 2,
+    "desc": "The movie poster for \"Reefer and the Model\" features a man and woman behind bars, with the woman's name, Barbara McComiskey, prominently displayed, while Joe Comerford's name appears in smaller text.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://historyireland.com/wp-content/uploads/2025/10/Reefer-the-Model-1024x677.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/238-the-young-poisoner-s-handbook-1995": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/4/1/3/0/6/41306-the-young-poisoner-s-handbook-0-230-0-345-crop.jpg?v=dd833d9747",
+    "nota": 2,
+    "desc": "In this striking movie poster for \"The Young Poisoner's Handbook,\" Benjamin Ross portrays a young scientist with an intense expression, leaning over a table with a beaker containing red liquid and a microphone, set against a dark background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmfestival.cdn.amplifydigital.be/https%3A%2F%2Fwww.filmfestival.be%2Fvolumes%2Ffiona%2F5bacc322-ccce-4975-b438-8dc63c8fd925.jpg%3Fv%3D1708528508?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=598&q=80&w=1282&s=db9f50b94b6de8ff79e438cd3b1b2449",
+    "nota": 6,
+    "desc": "In a still from Benjamin Ross’s 1995 film The Young Poisoner’s Handbook, Graham, portrayed with wide, intense eyes, peers through a row of glass bottles filled with colored liquids, his expression a mix of focus and unease.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     597
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTc0MTc1MTUwMl5BMl5BanBnXkFtZTgwMTg4MDc2NDM@._V1_.jpg",
+    "nota": 5,
+    "desc": "In a dimly lit laboratory, Benjamin Ross crouches intently over two beakers filled with red liquid, one connected by a tube, as he conducts what appears to be a dangerous chemical experiment.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     942,
+     660
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://l450v.alamy.com/450v/2jk9peg/hugh-oconor-film-the-young-poisoners-handbook-1995-characters-graham-young-director-benjamin-ross-20-january-1995-warning-this-photograph-is-for-editorial-use-only-and-is-the-copyright-of-british-screen-andor-the-photographer-assigned-by-the-film-or-production-company-and-can-only-be-reproduced-by-publications-in-conjunction-with-the-promotion-of-the-above-film-a-mandatory-credit-to-british-screen-is-required-the-photographer-should-also-be-credited-when-known-no-commercial-use-can-be-granted-without-written-authority-from-the-film-company-2jk9peg.jpg",
+    "nota": 4,
+    "desc": "In a still from Benjamin Ross’s 1995 film The Young Poisoner’s Handbook, a young man with a solemn expression holds a small amber bottle, dressed in a light coat over a shirt and tie, against a dark, blurred outdoor backdrop.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://moriareviews.com/rongulator/wp-content/uploads/young-poisoners-handbook-1995-poster.jpg",
+    "nota": 0,
+    "desc": "A close-up of Graham, the protagonist of Benjamin Ross’s 1995 film The Young Poisoner’s Handbook, stares intensely from behind a row of colorful poison bottles, with the film’s title and tagline framing his unsettling gaze.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "uk/239-the-boys-1998": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/jg/ww/hl/if/the%20boys-1200-1200-675-675-crop-000000.jpg?v=d0b2a6a3f9",
+    "nota": 7,
+    "desc": "Three men from the 1998 film *The Boys*, directed by Rowan Woods, sit side by side on a woven couch, each with a distinct expression and casual attire, capturing a quiet, tense moment.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/3/19/1395213072034/228f2a13-3afc-4f77-95ec-45353f98cb4f-2060x1236.jpeg?width=700&quality=85&auto=format&fit=max&s=acf4a586d051510a0e734311cce2d9f3",
+    "nota": 6,
+    "desc": "Inside a dimly lit car at night, three men from the 1998 film The Boys—Brett, Steve, and Gary—sit tense and watchful, with Gary smoking in the driver’s seat.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     695,
+     420
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/3/19/1395213536324/32cdb249-b6ff-42b5-86d6-ef056927153d-2060x1236.jpeg?width=700&quality=85&auto=format&fit=max&s=878d58b03eabbdb842aa2596c389d17a",
+    "nota": 7,
+    "desc": "In a tense moment from Rowan Woods’ 1998 film The Boys, a man in a blue sweatshirt leans in close, his hand gripping the other man’s shoulder as they face each other in a dimly lit, emotionally charged confrontation.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     700,
+     420
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.tiktok.com/api/img/?itemId=7633734796421631250&location=0&aid=1988",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/39601/cache-44255-1745490827/image-w1280.jpg",
+    "nota": 4,
+    "desc": "In a dim, rustic interior, a woman with blonde hair in a high ponytail, wearing a purple jacket, speaks animatedly to a man with reddish hair and a beard, dressed in a grey sweatshirt, who stands near a wooden door holding a shotgun.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
  }
 }

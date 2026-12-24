@@ -17,6 +17,8 @@
   --ouro: #c99a06;
   --terracota: #b5532b;
   --jade: #2a7f6f;
+  --neon: #c2185b;
+  --musgo: #5b6b2f;
   --f-titulo: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
   --f-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-rotulo: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -34,6 +36,8 @@
     --ouro: #e8c14a;
     --terracota: #e08a5f;
     --jade: #6cc5b2;
+    --neon: #f06292;
+    --musgo: #a5b56a;
     color-scheme: dark;
   }
 }
@@ -49,6 +53,8 @@
   --ouro: #e8c14a;
   --terracota: #e08a5f;
   --jade: #6cc5b2;
+  --neon: #f06292;
+  --musgo: #a5b56a;
   color-scheme: dark;
 }
 
@@ -99,6 +105,11 @@ button, input, select { font: inherit; color: inherit; }
 /* Ibérico: azulejo azul com cruz em X; Ásia: disco de jade (bi) com furo no centro */
 .azulejo { display: inline-block; width: 13px; height: 13px; flex: none; background: radial-gradient(circle, var(--papel) 0 1.6px, transparent 2px), linear-gradient(45deg, transparent 42%, var(--papel) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--papel) 42% 58%, transparent 58%), var(--bleu); }
 .bi { display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 50%; background: radial-gradient(circle, transparent 0 3px, var(--jade) 3.5px); }
+/* EUA & Canadá: estrela neon; Britânico & Antípodas: trílito de Stonehenge (dois pilares e a laje) */
+.estrela { display: inline-block; width: 14px; height: 14px; flex: none; background: var(--neon); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.trilito { display: inline-block; width: 16px; height: 12px; flex: none; background: linear-gradient(var(--musgo) 0 26%, transparent 26%), linear-gradient(to right, transparent 8%, var(--musgo) 8% 34%, transparent 34% 66%, var(--musgo) 66% 92%, transparent 92%); }
+.colecao .estrela { width: 12px; height: 12px; }
+.colecao .trilito { width: 14px; height: 10px; }
 .colecao .azulejo { width: 11px; height: 11px; }
 .colecao .bi { width: 12px; height: 12px; }
 .colecao .tricolor { width: 24px; height: 3px; }
@@ -648,6 +659,8 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
     la: '<span class="sol"></span>',
     ib: '<span class="azulejo"></span>',
     as: '<span class="bi"></span>',
+    us: '<span class="estrela"></span>',
+    uk: '<span class="trilito"></span>',
   };
   const ROTULO_FOTO = { "Cores": "Cores", "P&B": "Preto e branco", "Mista": "Cores e P&B no mesmo filme" };
   const CHIP_FOTO = { "P&B": "P&amp;B", "Mista": "P&amp;B + cor" };

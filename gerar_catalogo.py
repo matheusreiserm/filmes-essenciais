@@ -2,7 +2,8 @@
 """
 Gera o catálogo interativo dos filmes, a partir dos mesmos JSONs, caches e frames dos livros.
 Cada acervo (França, Japão, Itália, Leste Europeu, Língua Alemã, Nórdico, América Latina, Ibérico &
-Mediterrâneo, Ásia) vira uma coleção da mesma página, com troca no topo.
+Mediterrâneo, Ásia, EUA & Canadá, Britânico & Antípodas) vira uma coleção da mesma página, com
+troca no topo.
 
 Saída, em site/ (o branch gh-pages do repositório, publicado no GitHub Pages):
 - index.html: a página inteira. Abre também direto do disco e funciona sem internet (as fontes
@@ -99,6 +100,18 @@ COLECOES = [
         "input": BASE_DIR / "filmes_asia_250.json",
         "cache": BASE_DIR / "cache_tmdb_asia.json",
         "frames": BASE_DIR / "frames_asia",
+    },
+    {
+        "id": "us", "nome": "EUA & Canadá", "pasta": "u", "prefixo": "us-", "ancora": "u",
+        "input": BASE_DIR / "filmes_eua_250.json",
+        "cache": BASE_DIR / "cache_tmdb_eua.json",
+        "frames": BASE_DIR / "frames_eua",
+    },
+    {
+        "id": "uk", "nome": "Britânico & Antípodas", "pasta": "k", "prefixo": "uk-", "ancora": "k",
+        "input": BASE_DIR / "filmes_britanico_antipodas_250.json",
+        "cache": BASE_DIR / "cache_tmdb_britanico_antipodas.json",
+        "frames": BASE_DIR / "frames_britanico_antipodas",
     },
 ]
 

@@ -59,8 +59,10 @@ VOLUME_HINTS: dict[str, dict[str, str]] = {
     "latam": {"label": "Vol. VII — América Latina Radical", "default_country": "América Latina", "frames_dir": "frames_latam", "dist_dir": "dist_latam"},
     "iberico": {"label": "Vol. VIII — Ibérico & Mediterrâneo", "default_country": "Ibérico / Mediterrâneo", "frames_dir": "frames_iberico", "dist_dir": "dist_iberico"},
     "asia": {"label": "Vol. IX — Cinema Asiático (Além do Japão)", "default_country": "Ásia", "frames_dir": "frames_asia", "dist_dir": "dist_asia"},
-    "eua": {"label": "EUA & Canadá Subterrâneo", "default_country": "EUA", "frames_dir": "frames_eua", "dist_dir": "dist_eua"},
-    "britanico": {"label": "Ilhas Britânicas & Antípodas", "default_country": "Reino Unido", "frames_dir": "frames_britanico", "dist_dir": "dist_britanico"},
+    "eua": {"label": "Vol. X — EUA & Canadá Subterrâneo", "default_country": "EUA", "frames_dir": "frames_eua", "dist_dir": "dist_eua"},
+    "britanico": {"label": "Vol. XI — Ilhas Britânicas & Antípodas", "default_country": "Reino Unido", "frames_dir": "frames_britanico", "dist_dir": "dist_britanico"},
+    # Nome real do JSON (filmes_britanico_antipodas_250.json) e das pastas do script
+    "britanico_antipodas": {"label": "Vol. XI — Ilhas Britânicas & Antípodas", "default_country": "Reino Unido", "frames_dir": "frames_britanico_antipodas", "dist_dir": "dist_britanico_antipodas"},
     "africa": {"label": "Oriente Médio & África Radical", "default_country": "África / Oriente Médio", "frames_dir": "frames_africa", "dist_dir": "dist_africa"},
 }
 
@@ -197,7 +199,7 @@ def load_catalog(json_paths: list[Path], base_dir: Path, out_html_dir: Path) -> 
     order_priority = [
         "frances", "franceses", "franca", "japones", "japoneses", "japao", "italiano", "italianos", "italia",
         "leste", "leste_europeu", "sovietico", "alemao", "nordico", "latam", "iberico",
-        "asia", "eua", "britanico", "africa",
+        "asia", "eua", "britanico", "britanico_antipodas", "africa",
     ]
 
     def sort_key(p: Path) -> tuple[int, str]:
