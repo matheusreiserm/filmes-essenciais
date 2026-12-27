@@ -19,6 +19,7 @@
   --jade: #2a7f6f;
   --neon: #c2185b;
   --musgo: #5b6b2f;
+  --acafrao: #c26a0a;
   --f-titulo: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
   --f-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-rotulo: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -38,6 +39,7 @@
     --jade: #6cc5b2;
     --neon: #f06292;
     --musgo: #a5b56a;
+    --acafrao: #f2a14a;
     color-scheme: dark;
   }
 }
@@ -55,6 +57,7 @@
   --jade: #6cc5b2;
   --neon: #f06292;
   --musgo: #a5b56a;
+  --acafrao: #f2a14a;
   color-scheme: dark;
 }
 
@@ -108,6 +111,9 @@ button, input, select { font: inherit; color: inherit; }
 /* EUA & Canadá: estrela neon; Britânico & Antípodas: trílito de Stonehenge (dois pilares e a laje) */
 .estrela { display: inline-block; width: 14px; height: 14px; flex: none; background: var(--neon); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .trilito { display: inline-block; width: 16px; height: 12px; flex: none; background: linear-gradient(var(--musgo) 0 26%, transparent 26%), linear-gradient(to right, transparent 8%, var(--musgo) 8% 34%, transparent 34% 66%, var(--musgo) 66% 92%, transparent 92%); }
+/* Oriente Médio & África: losango vazado de kilim, cor de açafrão */
+.kilim { display: inline-block; width: 10px; height: 10px; margin: 2px; flex: none; transform: rotate(45deg); box-shadow: inset 0 0 0 3px var(--acafrao); }
+.colecao .kilim { width: 8px; height: 8px; box-shadow: inset 0 0 0 2.5px var(--acafrao); }
 .colecao .estrela { width: 12px; height: 12px; }
 .colecao .trilito { width: 14px; height: 10px; }
 .colecao .azulejo { width: 11px; height: 11px; }
@@ -661,6 +667,7 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
     as: '<span class="bi"></span>',
     us: '<span class="estrela"></span>',
     uk: '<span class="trilito"></span>',
+    oa: '<span class="kilim"></span>',
   };
   const ROTULO_FOTO = { "Cores": "Cores", "P&B": "Preto e branco", "Mista": "Cores e P&B no mesmo filme" };
   const CHIP_FOTO = { "P&B": "P&amp;B", "Mista": "P&amp;B + cor" };

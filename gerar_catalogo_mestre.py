@@ -63,6 +63,8 @@ VOLUME_HINTS: dict[str, dict[str, str]] = {
     "britanico": {"label": "Vol. XI — Ilhas Britânicas & Antípodas", "default_country": "Reino Unido", "frames_dir": "frames_britanico", "dist_dir": "dist_britanico"},
     # Nome real do JSON (filmes_britanico_antipodas_250.json) e das pastas do script
     "britanico_antipodas": {"label": "Vol. XI — Ilhas Britânicas & Antípodas", "default_country": "Reino Unido", "frames_dir": "frames_britanico_antipodas", "dist_dir": "dist_britanico_antipodas"},
+    # Nome real do JSON (filmes_oriente_africa_250.json) e das pastas do script
+    "oriente_africa": {"label": "Vol. XII — Oriente Médio, Cáucaso & África", "default_country": "África / Oriente Médio", "frames_dir": "frames_oriente_africa", "dist_dir": "dist_oriente_africa"},
     "africa": {"label": "Oriente Médio & África Radical", "default_country": "África / Oriente Médio", "frames_dir": "frames_africa", "dist_dir": "dist_africa"},
 }
 
@@ -199,7 +201,7 @@ def load_catalog(json_paths: list[Path], base_dir: Path, out_html_dir: Path) -> 
     order_priority = [
         "frances", "franceses", "franca", "japones", "japoneses", "japao", "italiano", "italianos", "italia",
         "leste", "leste_europeu", "sovietico", "alemao", "nordico", "latam", "iberico",
-        "asia", "eua", "britanico", "britanico_antipodas", "africa",
+        "asia", "eua", "britanico", "britanico_antipodas", "oriente_africa", "africa",
     ]
 
     def sort_key(p: Path) -> tuple[int, str]:

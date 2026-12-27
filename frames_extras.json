@@ -18334,5 +18334,3304 @@
    "gratuitas",
    "tavily"
   ]
+ },
+ "oa/004-qeysar-1969": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D9%82%DB%8C%D8%B5%D8%B1%20%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1%20%DB%B2%29.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (47)"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/005-aramesh-dar-hozour-e-digaran-1970": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/hEPrmh0hoCjVgHIYridFsGNJWy6.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "aceita",
+    "arquivo": "x1-tmdb.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/006-cheshmeh-1972": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/96003/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 96003",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/007-postchi-1972": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/93675/cache-49283-1745491018/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a still from Dariush Mehrjui’s 1972 film Postchi, a man with glasses and a mustache, dressed in a suit and shirt, holds a shotgun with both hands, aiming it forward with a focused expression.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.istanbulmodern.org/contents/piclib/bigsize/content/4075/02-postchi-courtesy-ek-36456-1229969.jpg",
+    "nota": 7,
+    "desc": "In a 1972 Dariush Mehrjui film still, two men are seen working on a large urn-like object on a concrete balcony with a wooden roof, one wearing glasses and the other a white shirt.",
+    "status": "descartada",
+    "motivo": "proporção 0.80"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Postchi_%28film%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "nota": 9,
+    "desc": "On a grassy outdoor set for the 1972 film Postchi, director Dariush Mehrjui, wearing a headband and dark shirt, gestures emphatically while standing beside a camera on a tripod, surrounded by crew members observing the shoot.",
+    "status": "descartada",
+    "motivo": "proporção 0.72"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDc3MjBhMGUtY2FlZS00YTFjLTgzOGMtMWM5NTg1ZTI3ZDQ5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "proporção 0.72"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images-prod.anothermag.com/1050/azure/another-prod/430/9/439904.jpg",
+    "nota": 7,
+    "desc": "A man with dark, tousled hair and a thick mustache, wearing a striped shirt, gazes intently off-camera in a still from Dariush Mehrjui’s 1972 film Postchi.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1050,
+     591
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/009-yek-ettefagh-e-sadeh-1973": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/ppxlI3SAXRQBVdK2CyXBjI1l5RB.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado zu",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMjMvMDkvMjUvNzIzdWxzbTQwdF8xMF9BX1NpbXBsZV9FdmVudF9Tb2hyYWJfU2hhaGlkX1NhbGVzc18yXzFfU0VMRUNULmpwZyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDc3NXg1MjVeIC1ncmF2aXR5IENlbnRlciAtY3JvcCA3NzV4NTI1KzArMCJdXQ/10_A%20Simple%20Event%20%28Sohrab%20Shahid%20Saless%29%20%282%29%281%29-SELECT.jpg?sha=e44155735e7c29aa",
+    "nota": 7,
+    "desc": "In a still from Sohrab Shahid-Saless’s 1973 film Yek ettefagh-e sadeh, a young boy in a dark jacket and white-collared shirt stands solemnly before a weathered blue wooden door, his expression heavy with quiet contemplation.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     775,
+     525
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWE1Y2ZlODUtMTYzZS00Yjc0LTgxZjgtNTE3MGE4ZWNmZjk1XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A stark black-and-white poster for Sohrab Shahid-Saless’s 1973 film Yek Ettefagh-e Sadeh features a small, centered portrait of a man beneath a large, explosive inkblot, with Persian text listing the cast and crew against a textured, high-contrast background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://theotheriran.com/wp-content/uploads/2015/07/saless-sohrab-shahid-1973-a-simple-event-yek-ettefagh-e-sadeh.jpg?w=800",
+    "nota": 6,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     532
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/30193/image-w856.jpg?1745490172",
+    "nota": 9,
+    "desc": "In a dim, textured alleyway from Sohrab Shahid-Saless’s 1973 film Yek ettefagh-e sadeh, a young boy in dark clothing leans against a weathered wall beside a partially open blue door, his posture suggesting quiet contemplation or weariness.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://pics.filmaffinity.com/A_Simple_Event-774271031-large.jpg",
+    "nota": 9,
+    "desc": "A stark, high-contrast black-and-white portrait of a young boy, identified as the central figure from Sohrab Shahid-Saless’s 1973 film *Yek ettefagh-e sadeh*, stares directly forward with a solemn expression, framed by torn paper and overlaid with the film’s title and director’s name in Persian scri",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/010-mogholha-1973": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.sabzian.be/sites/default/files/kimiavi_mongols.jpg",
+    "nota": 7,
+    "desc": "A group of men in earth-toned robes and caps rush through a large open metal gate into a vast, barren desert landscape, evoking a moment from Parviz Kimiavi’s 1973 film Mogholha.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     500,
+     346
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNWQxMzM5MGYtYjlkNS00ZTY5LWExZDAtZDJlMmMwZjgzMzNlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 7,
+    "desc": "In the vast, sun-bleached desert of Mogholha, a bald man with a dark beard stands in the foreground, eyes closed in contemplation, while in the distance, a group of figures rests on the sand under the harsh light.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYzU5YzI3OGYtYjI1Yy00ODdhLWE0YmMtMDRhMTJjMThmZmMxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The 1973 film poster for Mogholha by Parviz Kimiavi features a stark black-and-white portrait of a man’s face overlaid with diagonal slashes, a red abstract shape at his chest, and silhouettes of running figures above the title.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/3/8/1/8/183818-the-mongols-0-230-0-345-crop.jpg?v=16d3167bd7",
+    "nota": 3,
+    "desc": "A stark black-and-white poster for Parviz Kimiavi’s 1973 film Mogholha features a close-up of a man’s face overlaid with diagonal slashes, a red abstract shape below his chest, and silhouetted figures running across the top.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTlmZjExM2MtMTFmZS00OGEzLWIzMTctYTczYzUwZjhiNjQyXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a still from Parviz Kimiavi’s 1973 film Mogholha, a man in a white shirt lies prone on sun-bleached earth, his hand tracing a line in the dust as he gazes upward with a faint, knowing smile.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1050,
+     708
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/011-tabiat-e-bijan-1974": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/012-shazdeh-ehtejab-1974": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMjMvMDkvMjgvMWh4amE3b3Jrdl9QcmluY2VfRWh0ZWphYl9TaGF6ZGVoX0VodGVqYWIuanBnIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgMjAwMHgyMDAwXHUwMDNlIl1d/Prince%20Ehtejab_Shazdeh%20Ehtejab.jpg?sha=abcefcf9cb5eb65a",
+    "nota": 7,
+    "desc": "In a starkly lit room, a man with a mustache and a woman in a patterned headscarf face each other in tense silence, with a mounted ram’s head and a grandfather clock looming behind them in this still from Bahman Farmanara’s 1974 film Shazdeh Ehtejab.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     860
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://quarterly.politicsslashletters.org/wp-content/uploads/2018/09/13Dabashi.jpg",
+    "nota": 7,
+    "desc": "In a somber, ornate room, Shazdeh Ehtejab sits regally on a carved throne, surrounded by mournful figures in black chadors and a woman in white, while a man in uniform stands nearby and a child looks on, capturing a moment of gravity from Bahman Farmanara’s 1974 film.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1024,
+     640
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYzg3ZDk5NzUtYmU5ZS00YzhkLTg2YTEtNDBlMjE3MjYzMjUzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In this still from Bahman Farmanara’s 1974 film Shazdeh Ehtejab, a man with a thick mustache wears a dark, ornate military uniform with epaulets and a sash, holding a small object while gazing intently forward.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     921,
+     708
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTY3MzIxMzgtMGI2My00YWMwLWIxYTItNmE1NTkyZWNiNzA4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A stark black-and-white poster for Bahman Farmanara’s 1974 film Shazdeh Ehtejab features a silhouetted figure in ornate, high-collared regalia, with bold Persian typography listing the cast including Fakhri Khorvash and Jamshid Mashayekhi against a dark background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZDEyYmExZWEtOTUzMy00NGEzLWIxZjEtNjQyOTVkYzY3ZmI5XkEyXkFqcGc@._V1_QL75_UX271_.jpg",
+    "nota": 9,
+    "desc": "In a poignant moment from Shazdeh Ehtejab (1974), Bahman Farmanara’s film, a man lies on the ground embracing a woman, both appearing emotionally spent, their faces close in an intimate, sorrowful embrace.",
+    "status": "descartada",
+    "motivo": "pequena (271x219)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/013-gavaznha-1974": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/014-dayereh-ye-mina-1975": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/92587/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 92587",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Atash_Khayyer_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Atash Khayyer 02.jpg",
+    "status": "aceita",
+    "arquivo": "x2-commons.jpg",
+    "conferida": true,
+    "tamanho": [
+     704,
+     427
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Dayereh_mina01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Dayereh mina01.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Dayereh_mina02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Dayereh mina02.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Dayereh_mina03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Dayereh mina03.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Dayereh_mina04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Dayereh mina04.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Dayereh_mina05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Dayereh mina05.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Woman_playing_Dayereh-zangi_%28%D8%AF%D8%A7%DB%8C%D8%B1%D9%87%E2%80%8C%D8%B2%D9%86%DA%AF%DB%8C%29_or_tambourine%2C_ca_1820.jpg/1280px-Woman_playing_Dayereh-zangi_%28%D8%AF%D8%A7%DB%8C%D8%B1%D9%87%E2%80%8C%D8%B2%D9%86%DA%AF%DB%8C%29_or_tambourine%2C_ca_1820.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Woman playing Dayereh-zangi (دایره‌زنگی) or tambourine, ca 1820.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 01.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 02.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 03.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 04.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 05.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 06.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/%D9%81%DB%8C%D9%84%D9%85_%D8%AF%D8%A7%DB%8C%D8%B1%D9%87_%D9%85%DB%8C%D9%86%D8%A7_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:فیلم دایره مینا 07.jpg",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/016-bagh-e-sangi-1976": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.sabzian.be/sites/default/files/kimiavi_0.jpg",
+    "nota": 7,
+    "desc": "In the 1976 Iranian film \"Bagh-e sangi\", Parviz Kimiavi stands on a barren tree in a desolate desert landscape, his hand shielding his eyes from the sun while gazing into the distance.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     500,
+     375
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTYzYzZiOGEtYTFlNy00YTQxLWE0YzItMDIxNjcyM2MyYTdlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "The black and white photograph from the 1976 Iranian film \"Bagh-e sangi\" by Parviz Kimiavi shows soldiers in military uniforms and helmets standing in a desolate, war-torn landscape with scattered debris and a cloudy sky.",
+    "status": "descartada",
+    "motivo": "pequena (330x466)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://app.dokufest.com/assets/uploads/resampled/film-still-14ccb5a5.jpg",
+    "nota": 5,
+    "desc": "In the arid expanse of Bagh-e sangi, a bearded man in traditional robes sits solemnly on a rock, cradling a small dog while extending one arm outward, as if gesturing toward the distant mountains under a vast, open sky.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     855
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/7/2/1/3/187213-the-garden-of-stones-0-600-0-900-crop.jpg?v=ca85e5785e",
+    "nota": 2,
+    "desc": "A stark, arid landscape under a pale blue sky features gnarled, leafless trees and scattered rocks, with text identifying the film as \"Bagh-e Sangi\" by Parviz Kimiavi, starring Darviche Khan and his family.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://archive.org/services/img/BaghSangui-TheGardenOfStones1976/full/pct:200/0/default.jpg",
+    "nota": 7,
+    "desc": "In the arid landscape of Bagh-e Sangi, a figure identified as Parviz Kimiavi stands beside a gnarled, leafless tree adorned with hanging objects, evoking the stark, symbolic atmosphere of his 1976 film.",
+    "status": "descartada",
+    "motivo": "pequena (350x239)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/017-sayeh-haye-boland-e-bad-1978": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/022-bicycleran-1987": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A8%D8%A7%DB%8C%20%D8%B3%DB%8C%DA%A9%D9%84%20%D8%B1%D8%A7%D9%86%20%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1%20%DB%B1-%DB%B2%29.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.filmfestival.be/volumes/fiona/_800x800_crop_center-center_82_none/39315ef5-74c8-46e9-bce5-9b55616ea19f.jpeg?v=1792599055",
+    "nota": 4,
+    "desc": "In a bustling street, an older man with a beard, wearing a grey robe and scarf, pedals a bicycle with a small flower attached to the front wheel, while a crowd of onlookers in traditional attire watches from the background.",
+    "status": "descartada",
+    "motivo": "proporção 1.00"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmVmZDBjYTItMzcwOS00MTMyLTllMDAtNjFjYzI4MzE1YzA2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The Cyclist, a 1987 Iranian film directed by Mohsen Makhmalbaf, features a striking poster with a woman in a red headscarf and a bearded man in a white robe, set against a backdrop of bicycles and buildings, capturing the essence of the movie's themes.",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/1130/image-w856.jpg?1745489519",
+    "nota": 6,
+    "desc": "Mohsen Makhmalbaf's 1987 film still shows a man in traditional Middle Eastern attire riding a bicycle through a bustling bazaar, surrounded by onlookers and colorful buildings.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/%D8%A8%D8%A7%DB%8C_%D8%B3%DB%8C%DA%A9%D9%84_%D8%B1%D8%A7%D9%86_%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1_%DB%B1-%DB%B2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.makhmalbaf.com/sites/makhmalbaf/files/styles/large/public/THE%20CYCLIST%20by%20Mohsen%20Makhmalbaf.jpg?itok=9fCTk6xO",
+    "nota": 7,
+    "desc": "In a dramatic nighttime moment from Mohsen Makhmalbaf’s 1987 film *Bicycleran*, a young boy in a blue jacket confronts an older man with wild white hair, their faces inches apart as steam or smoke billows between them, while onlookers in white shirts watch intently from the shadows.",
+    "status": "descartada",
+    "motivo": "pequena (472x319)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/023-arousi-ye-khouban-1989": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/025-shab-haye-zayandeh-rud-1990": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.makhmalbaf.com/sites/makhmalbaf/files/styles/large/public/The%20Nights%20Of%20Zayandeh-Rood%20by%20Mohsen%20Makhmalbaf_1.jpg?itok=MGOckcW8",
+    "nota": 3,
+    "desc": "In a quiet moment by the Zayandeh-Rud, a woman in dark traditional dress sits on a green bench while Mohsen Makhmalbaf, seated in a wheelchair and holding flowers, extends a single stem toward her.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmUxOTZhYjAtOGQ1My00Y2FjLWEzYjctZjhmNzZjODM4NjNmXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "Mohsen Makhmalbaf sits in a wheelchair in the foreground, surrounded by people gathered on steps and grass in a park-like setting, with the film’s title “THE NIGHTS OF ZAYANDEH-ROOD” displayed at the bottom.",
+    "status": "descartada",
+    "motivo": "pequena (375x500)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/2/6/2/1/7/9/262179-the-nights-of-zayandeh-rood-0-600-0-900-crop.jpg?v=bc3fb85ad1",
+    "nota": 2,
+    "desc": "A film poster for *The Nights of Zayandeh-Rood* by Mohsen Makhmalbaf features a circular frame with a man and a woman in contemplative poses, surrounded by smaller vignettes of characters, all set against a teal background with dotted concentric circles.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10240528438011630",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/93548/cache-48879-1745491003/image-w1280.jpg?size=800x",
+    "nota": 7,
+    "desc": "In a quiet outdoor setting from Shab-haye Zayandeh-Rud, a man in a wheelchair and a woman in a black chador sit side by side on a low wall, surrounded by people lounging on steps and walking along a tree-lined path.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/028-salaam-cinema-1995": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/033-five-dedicated-to-ozu-2003": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/media/W1siZiIsIjExMzA4MCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=3454c337f19d17a2",
+    "nota": 7,
+    "desc": "A serene beach photograph captures ducks strolling along the shoreline under a partly cloudy sky, with the title \"Five\" and the name Abbas Kiarostami visible, suggesting it's a still from the 2003 film \"Five Dedicated to Ozu.\"",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://ids.si.edu/ids/deliveryService?id=https://www.si.edu/sites/default/files/exhibitions/sga-fivededicatedtoozo.jpg&max_w=800",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZDc1ZjA0ZmItNzdhZC00ZjllLTg1NjgtZjFiMjkwNjE3N2M3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 4,
+    "desc": "This film poster for Abbas Kiarostami's \"Five Dedicated to Ozu\" features a series of beach scenes with people, a boat, and a moon, arranged vertically against a black background with white text.",
+    "status": "descartada",
+    "motivo": "proporção 0.72"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thecinematheque.ca/assets/images/films/_large169/Five_web1.jpg",
+    "nota": 9,
+    "desc": "On a vast, quiet beach under a pale sky, several dogs wander near the water’s edge in a still from Abbas Kiarostami’s 2003 film Five Dedicated to Ozu.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://inreviewonline.com/wp-content/uploads/2016/07/Five-Dedicated-to-Ozu.jpg",
+    "nota": 7,
+    "desc": "A group of ducks, some white and some dark, stand on a sandy shore before a vast, calm sea under a pale, streaked sky, evoking the quiet, contemplative mood of Abbas Kiarostami’s 2003 film *Five Dedicated to Ozu*.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/036-ejareh-neshinha-1986": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/db/Thelodgersposter.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "In this 1986 film still from Dariush Mehrjui’s Ejareh-neshinha, a man in a purple suit holds a screaming figure emerging from a miniature building, while another man’s face looms above and a small child stands atop the structure, all beneath the film’s bold Persian title.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.kqed.org/wp-content/uploads/sites/2/2026/03/1200_Mehrjui_Postman.jpg",
+    "nota": 7,
+    "desc": "In a quiet, intimate moment from Dariush Mehrjui’s 1986 film Ejareh-neshinha, a woman sits pensively beside a man in glasses and a tank top who is focused on writing, both surrounded by the soft textures of a modest bedroom.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1200,
+     775
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%D8%A7%D8%AC%D8%A7%D8%B1%D9%87_%D9%86%D8%B4%DB%8C%D9%86_%D9%87%D8%A7_%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1_%DB%B2-%DB%B5%29.jpg/250px-%D8%A7%D8%AC%D8%A7%D8%B1%D9%87_%D9%86%D8%B4%DB%8C%D9%86_%D9%87%D8%A7_%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1_%DB%B2-%DB%B5%29.jpg?utm_source=www.wikidata.org&utm_campaign=index&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://offscreen.com/images/articles/_resized/Pari-big.jpg",
+    "nota": 7,
+    "desc": "In a dimly lit room from Dariush Mehrjui’s 1986 film Ejareh-neshinha, a woman in a black chador stares intently forward while another raises her hand, ring visible, amidst a group of similarly veiled women.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1000,
+     620
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/%D8%A7%D8%AC%D8%A7%D8%B1%D9%87%E2%80%8C%D9%86%D8%B4%DB%8C%D9%86%E2%80%8C%D9%87%D8%A7_%28%D9%84%D9%88%DA%AF%D9%88%29.jpg/1280px-%D8%A7%D8%AC%D8%A7%D8%B1%D9%87%E2%80%8C%D9%86%D8%B4%DB%8C%D9%86%E2%80%8C%D9%87%D8%A7_%28%D9%84%D9%88%DA%AF%D9%88%29.jpg?utm_source=www.wikidata.org&utm_campaign=index&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/037-shayad-vaghti-digar-1988": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDk0ZWYyNTMtZmJiNS00OTkyLThjODItZjNhZGVjMmU0NmIxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A woman with wide, startled eyes covers her mouth with her hand, set against a dark background with bold Persian text announcing Bahram Beyzaie’s 1988 film “Shayad vaghti digar” and its cast including Susan Taslimi and Dariush Farhang.",
+    "status": "descartada",
+    "motivo": "pequena (450x560)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTExMzMzZTktOTlmMC00MDNlLWFkYmItYjM0OGMyNjVkMTg4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A haunting black-and-white film poster for Bahram Beyzaie’s 1988 movie “Shayad vaghti digar” features a woman with wide, intense eyes and a lace veil against a textured brick wall, with Persian text identifying the director and cast.",
+    "status": "descartada",
+    "motivo": "pequena (491x712)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/media/f8f714be91331d82338c4cff771fe8ed803ac563/29_0_2801_2241/master/2801.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=898a27a60336666a931476e3546dd432",
+    "nota": 7,
+    "desc": "Bahram Beyzaie, focused and intent, peers through the viewfinder of an ARRI camera while directing his 1988 film Shayad vaghti digar.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1200,
+     900
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.americancinematheque.com/wp-content/uploads/2024/09/26094900/series_bahram-beyzais-the-stranger-and-the-fog-limited-engagement.jpg",
+    "nota": 9,
+    "desc": "A woman in a vibrant red headscarf adorned with intricate silver and turquoise jewelry gazes thoughtfully to her right, her expression solemn, in a still from Bahram Beyzaie’s 1988 film Shayad vaghti digar.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     862
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/038-hamoun-1990": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://hammer.ucla.edu/sites/default/files/styles/hero_r_small/public/2025-04/hamoun.jpg?h=c89129ae&itok=DZ9yJ3DA",
+    "nota": 6,
+    "desc": "Dariush Mehrjui, wearing glasses and a blue shirt under a beige jacket, is surrounded by crew members on the set of Hamoun, with one man holding a microphone and another gesturing toward him.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYWFhM2RhYTEtYzg1Mi00ZWJmLTk3MTAtODc5YzRkZjhjODllXkEyXkFqcGc@._V1_.jpg",
+    "nota": 2,
+    "desc": "A stylized poster for Dariush Mehrjui’s 1990 film Hamoon features a central figure in blue with a patterned headdress, overlaid with vibrant vertical drips of color and a large, textured face above, all set against an intricate gray and white background with credits for the cast and crew.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/27267/image-w856.jpg?1745489880",
+    "nota": 9,
+    "desc": "A large outdoor screen displays a still from Dariush Mehrjui’s 1990 film Hamoun, showing a group of women in white veils and headscarves gathered with several men, one of whom stands prominently in the background.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     856,
+     482
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFbCNkaflF0_XTnNDhaoH2KgOZFpF-hAqpYa0MfIxGO_MS4UmGuYxGsWJoMZwEegfHX5kXH9U6Av1DJdH5BhdCDv9PUe_EKajepw8siR3fJrgrVNoGWCQM5hFA6ypNrpeRCsDFBEL0r3wy/s280/Hamoun_004.jpg",
+    "nota": 6,
+    "desc": "In a dimly lit kitchen, a woman in a black chador smiles warmly as she sits across from Dariush Mehrjui, who is focused on eating, surrounded by glass bottles and simple tableware.",
+    "status": "descartada",
+    "motivo": "pequena (280x168)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ebayimg.com/00/s/NTAwWDM4Mg==/z/tLIAAOSwRPJghuS3/$_57.JPG",
+    "nota": 7,
+    "desc": "A woman in a black chador gazes thoughtfully while holding a small object near her lips, with the title \"Hamoun\" and credits for Dariush Mehrjui’s 1990 film displayed around her.",
+    "status": "descartada",
+    "motivo": "pequena (379x499)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/041-sagkoshi-2001": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/044-offside-2006": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/045-niwemang-2006": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/047-kasi-az-gorbehaye-irani-khabar-nadareh-2009": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/048-frontier-blues-2009": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/049-tehran-bedoune-mojavvez-2009": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://d1nslcd7m2225b.cloudfront.net/Pictures/480xAny/4/7/7/1105477_MY_TEHRAN_FOR_SALE_33.jpg",
+    "nota": 7,
+    "desc": "In a desolate outdoor setting, Granaz Moussavi, wearing a vibrant patterned headscarf, gazes intently forward while another woman in black, holding a cigarette, looks away in the background, evoking the mood of the 2009 film Tehran Bedoune Mojavez.",
+    "status": "descartada",
+    "motivo": "pequena (480x319)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIMb3drkkK_j1cs-K6Sdg7AXKih4D7KGjqizwshjm0D-q5vngFw8aLvPnm7V8LCnUdTIBpHcpZ0RYDlAXj5jv7Uj6vqWwjQadfiEt4HDaAxFUNihX1ZyAX-JHwk1rjPhyi-1eBVxbj1W4/s400/My+Tehran+for+Sale+9.jpg",
+    "nota": 5,
+    "desc": "A woman with dark hair and red lipstick lies on the floor, her head resting on a book, while another woman leans over her, embracing her in a moment of quiet intimacy.",
+    "status": "descartada",
+    "motivo": "pequena (400x252)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/6/4/0/1/4/64014-my-tehran-for-sale-0-230-0-345-crop.jpg?v=aaf02d212f",
+    "nota": 3,
+    "desc": "A woman identified as Granaz Moussavi holds a phone to her ear against a warm, blurred backdrop of city lights, with Persian text overlaying the frame that reads “تهران من حراج” and “حرّاج,” referencing the 2009 film Tehran Without Permission.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTBmNDhhOGEtOTBiOS00ZTQ1LWE1MDQtMGQwMWJhMTQwNDE4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 7,
+    "desc": "A woman wearing large, colorful sunglasses and a headscarf looks confidently into the distance, with the title \"My Tehran for Sale\" and the subtitle \"A Generation Searching for Freedom\" visible below her face.",
+    "status": "descartada",
+    "motivo": "pequena (424x600)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVY4tHLne_Phyphenhyphen1k-3RYslzBJCXgV_G6oqM22o0uvPv1lVsWYjN9X3pvQbWZnAeXQuSe5sxK32nRRSLHylPOhGT5xbyj1fZMOuNHMjI8JZraJa46CvBnkfLmi2C8CsbIiuHcChp3T9sb6c/s1600/My+Tehran+for+Sale+10.jpg",
+    "nota": 7,
+    "desc": "In a dimly lit room, two women, one in a vibrant red headscarf and the other in black, sit among a group of onlookers, their expressions tense and focused, capturing a moment from Granaz Moussavi’s 2009 film Tehran Bedoune Mojavez.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     929,
+     567
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/095-kosmos-2009": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/24006/image-w1280.jpg?1745489787",
+    "nota": 9,
+    "desc": "In a desolate, snow-covered landscape, a disheveled man with wild hair and a look of shock or awe stares upward, his breath visible in the cold air, evoking a moment from Reha Erdem’s film Kosmos 2009.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BM2QwODdiODgtZjIxYy00ZTJkLWJkYjMtODlhYzA5OWYzMzc2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "A man with an intense expression yells at a woman lying beneath him, both appearing emotionally engaged.",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://d1nslcd7m2225b.cloudfront.net/Pictures/480xAny/5/3/5/1117535_Kosmos.jpg",
+    "nota": 7,
+    "desc": "In a tense moment from Kosmos 2009, Reha Erdem’s film, a woman with long dark hair and a blue scarf screams directly at a disheveled man who screams back at her, their faces inches apart in a dim, confined space.",
+    "status": "descartada",
+    "motivo": "pequena (480x269)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNzk0MDhjZWQtN2JiZS00OTdmLWE0YTYtZGI0YjhkMzkyMjFkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "In a dimly lit room, a man with dark, tousled hair and a weary expression sits at a table covered with a red cloth, looking intently toward someone off-screen, while another older man in a cap sits beside him, and Turkish subtitles at the bottom read, “Allah insanı doğru yarattı fakat onlar çok düze",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     701,
+     366
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDJlNzNlYzktZTcwMC00NDcyLWExNzYtMjEyY2FjZWY4N2Q3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "A man with wild hair and a stunned expression stands in a snowy, desolate landscape, framed by the icy title \"KOSMOS\" and credits for Reha Erdem’s film, including its selection for the Berlinale Panorama.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/101-kelebekler-2018": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/102-bina-2019": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.hollywoodreporter.com/wp-content/uploads/2019/08/antenna_0hero.jpg",
+    "nota": 7,
+    "desc": "A man in a dark suit, seen from behind, stands before a wall of monitors, each displaying a close-up of a human eye, evoking a moment from Orçun Behram’s 2019 film Bina.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://film.iksv.org/i/content/13145_1__0020_still_bina8.jpg",
+    "nota": 6,
+    "desc": "In a dimly lit bathroom, Orçun Behram, appearing exhausted with dark circles under his eyes, is seen in a mirror, applying cream to his face while gazing intently at his reflection.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     515
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i0.wp.com/moviesandmania.com/wp-content/uploads/2019/09/The-Antenna-Bina-Turkish-horror-movie-film-2019-Orcun-Behram.jpg?resize=369%2C523&ssl=1",
+    "nota": 6,
+    "desc": "A man in a dark suit stands with his back to the viewer, facing a wall of glowing screens each displaying a different human eye, beneath the stylized title “BİNA” and credits including director Orçun Behram and actors like İhsan Önal and Gül Arıcı.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://366weirdmovies.com/wp-content/uploads/2020/10/the_antenna_bina.jpeg",
+    "nota": 7,
+    "desc": "Orçun Behram stands in silhouette before a wall of monitors, each displaying a close-up of a human eye, evoking the atmosphere of the 2019 film Bina.",
+    "status": "descartada",
+    "motivo": "pequena (450x160)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/242213/image-w1504_overlaid.jpg?1750168695",
+    "nota": 9,
+    "desc": "In a still from the 2019 film Bina by Orçun Behram, a man with damp hair gazes intently at a glowing screen while his hand rests against another, with a woman’s face faintly visible on a monitor behind him.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/106-alaverdoba-1962": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/fbZsvpxJ7uiadxSnS9KHbK6ray1.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado ru",
+    "status": "aceita",
+    "arquivo": "x1-tmdb.jpg",
+    "conferida": true,
+    "tamanho": [
+     1278,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/107-kortsili-1964": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/108-giorgobistve-1966": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://eefb.org/wp-content/uploads/2018/01/OCT15-FallingLeaves.jpg",
+    "nota": 7,
+    "desc": "At an outdoor gathering, Fidel Castro stands beside Nikita Khrushchev, who raises a horn to drink, surrounded by smiling onlookers at what appears to be a festive meal during the 1966 filming of Otar Iosseliani’s Giorgobistve.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     760,
+     510
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.eyefilm.nl/images/production/_1280x720_crop_center-center_none/falling-leaves-1.jpg",
+    "nota": 7,
+    "desc": "In a bustling street from Otar Iosseliani’s 1966 film Giorgobistve, a woman holding a small object speaks intently to a man beside her, while a child watches nearby and pedestrians move through the background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/23632/cache-15653-1745489776/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a still from Otar Iosseliani’s 1966 film Giorgobistve, one woman laughs while holding a phone receiver to her ear as another applies makeup with a hand mirror, both seated against a patterned textile backdrop.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://eefb.org/wp-content/uploads/2018/01/OCT15-Featured1.jpg",
+    "nota": 7,
+    "desc": "In a lively 1966 film still from Otar Iosseliani’s Giorgobistve, men gather around long tables laden with food and wine, engaged in animated conversation and toasts, capturing the spirited conviviality of a communal feast.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://eefb.org/wp-content/uploads/2018/01/OCT15-FoodIssue-345x230.jpg",
+    "nota": 7,
+    "desc": "A group of men, including Otar Iosseliani, gather around a table in a dimly lit room, sharing drinks and food in a moment from the 1966 film Giorgobistve.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/117-tsisperi-mtebi-anu-daujerebeli-ambavi-1983": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/88147/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 88147",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/118-akhalgazrda-kompozitoris-mogzauroba-1984": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGFiM2IxNjgtZTJmNi00OTJmLTk2ZWQtZTY1ZjRhZGIyMmViXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a dimly lit, wood-paneled room, several men, including one in a patterned papakha and another in a denim jacket, sit attentively in tiered rows, their expressions ranging from contemplative to intense, capturing a moment from Giorgi Shengelaia’s 1984 film “Akhalgazrda kompozitoris mogzauroba.”",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     700,
+     466
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/2/2/8/9/112289-voyage-of-the-young-composer-0-230-0-345-crop.jpg?v=2ec3da04cd",
+    "nota": 3,
+    "desc": "Giorgi Shengelaia, wearing a dark coat and straw hat, leans intently against a stone wall in a dramatic pose from his 1984 film Akhalgazrda kompozitoris mogzauroba.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://image.tmdb.org/t/p/w500/k5T61diWH1DaDOzBupchSp4XrTa.jpg",
+    "nota": 9,
+    "desc": "A black-and-white portrait shows a man with dark, neatly combed hair and a prominent mustache, identified as Giorgi Shengelaia, the director of the 1984 film \"Akhalgazrda kompozitoris mogzauroba.\"",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://gtarchive.georgiatoday.ge/uploads/news/2020/02/17/3034aac621aeeec404453a43c0b14874.jpg",
+    "nota": 4,
+    "desc": "Giorgi Shengelaia, the composer and director of the 1984 film Akhalgazrda mogzauroba, is shown in a close-up with a mustache, looking directly at the camera.",
+    "status": "descartada",
+    "motivo": "pequena (320x240)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/102112/image-w856.jpg?1778498443",
+    "nota": 4,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     843,
+     482
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/120-robinzoniada-anu-chemi-ingliseli-papa-1986": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/123-yaramaz-1988": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/zkfAy7DUT3o/maxresdefault.jpg",
+    "nota": 1,
+    "desc": "The promotional poster for the 1988 Azerbaijani film \"Yaramaz\" features a bearded man with messy hair looking downward, set against a background with red and white geometric shapes.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.new-east-archive.org/images/uploads/features/2021/Independence_Project/Azerbaijan/Yaramaz_TheScoundrel_VagifMustafayev.jpg",
+    "nota": 7,
+    "desc": "In a black-and-white still from the 1988 film Yaramaz by Vagif Mustafayev, a man in a plaid fedora and light suit stands between two others, one in a white hat turned away and another with a beard smiling toward him.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BY2U1NTVkMzItYTVlYy00NjRmLTkxOTEtNzIxOTMwNWQwYjE4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A cartoonish, rotund man with a beard and a hat, identified as the character Yaramaz from Vagif Mustafayev’s 1988 film, is depicted mid-motion with a dynamic yellow streak slicing across his body, wearing a blue jacket over a red shirt with the number 2.",
+    "status": "descartada",
+    "motivo": "proporção 0.64"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=631706137488533&get_thumbnail=1",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDBmODE4N2EtZjI5Zi00Y2JiLTg0NzEtYjIxODgzNjk3YjU1XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A poster for the 1988 Azerbaijani film Yaramaz by Vagif Mustafayev features a cartoonish bearded man in a black hat emerging from a red brick wall, with the title \"YARAMAZ\" in large yellow letters and the director's name \"МЕРЗАБЕК\" below.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/125-konechnaya-ostanovka-1989": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10809116/499a1141-7642-4361-8198-c7a18d8c4531/600x900",
+    "nota": 6,
+    "desc": "A vintage yellow bus is parked on a dirt road under an overcast sky, with the title \"КОНЕЧНАЯ ОСТАНОВКА\" overlaid in yellow text, referencing the 1989 film by Serik Aprymov.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BN2RjODBkOGYtYzc2OS00MjlkLWI3MDItMjgwYWVhNmE2MmQ0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a dim, cluttered room from the 1989 film Konechnaya ostanovka, Serik Aprymov stands leaning over a shirtless man seated at a table littered with a bottle, bowls, and scattered items, his hand resting on the other’s shoulder in a moment of quiet intensity.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/2/1/6/6/5/0/216650-the-last-stop-1990-0-230-0-345-crop.jpg?v=6c3ab3da33",
+    "nota": 3,
+    "desc": "Two men, one in dark clothing and the other in a tan jacket, sit side by side on the ground with bowed heads, beneath the Cyrillic title \"КОНЕЧНАЯ ОСТАНОВКА\" — a still from Serik Aprymov’s 1989 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://avatars.mds.yandex.net/get-ott/1648503/2a0000018beb8783182d17c68fa9a8ffbbe8/672x378",
+    "nota": 9,
+    "desc": "A yellow and white bus is parked on a dusty, unpaved lot near a low, beige building, with a lone figure sitting on a motorcycle in the background under an overcast sky, evoking the desolate atmosphere of Serik Aprymov’s 1989 film Konechnaya ostanovka.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     672,
+     378
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn-ec-assets.garagemca.org/_next/image?url=https%3A%2F%2Fcdn-ec-static.garagemca.org%2Fstorage%2Fevent%2F4%2F8%2F4894%2Fcover_cover_image-ef4189bb-b6ec-482c-803e-0035671817e7.jpg&w=2560&q=90",
+    "nota": 3,
+    "desc": "On a desolate, snow-dusted road in the film *Konechnaya ostanovka* (1989), Serik Aprymov stands beside a seated figure holding a child, watching a vintage military-style truck approach under a bleak, overcast sky.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/126-kosh-ba-kosh-1993": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/22072/cache-14540-1745489737/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a quiet moment from Kosh ba kosh, Bakhtyar Khudojnazarov’s 1993 film, a man and woman sit close, smiling warmly at each other as they hold pomegranates over a glass bowl, their hands nearly touching.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTgyNmVmNTQtZGFmMS00NmVkLWE2ODAtMzFhZGJlNGQzNDA4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "Bakhtyar Khudojnazarov’s 1993 film Kosh ba kosh features Bachtiaar Chudoy nasarow in a quiet, intimate moment with a woman, both holding pomegranates over a glass bowl, their expressions tender and engaged.",
+    "status": "descartada",
+    "motivo": "pequena (418x598)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.new-east-archive.org/images/uploads/features/2021/Independence_Project/Tajikistan/Still-from-Ba-Kosh-1993.jpg",
+    "nota": 7,
+    "desc": "In a 1993 Kosh ba kosh film still, Bakhtyar Khudojnazarov captures a joyful moment of two couples on a wooden sled, with the men in blue jeans and the women in white sweatshirts, all smiling and laughing as they descend a hillside.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     805
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCfMpNC7UdpniPkba5Wje60J65CUkEw9DS_ANFtJ67mr3vg3ArVwRtaXqAbJ7eaMG_0eRGTE0PXzrR-rbRJhQkh6W12IHPQNvNVY_8WxQDAEaVq8oghXH9aSbJV1N7TOukhpXv1KZQ7BFh/s775/kb.jpg",
+    "nota": 7,
+    "desc": "A young woman with dark curly hair, identified as Bakhtyar Khudojnazarov’s lead actress, leans out of a yellow cable car cabin, smiling gently as she grips the railing, with the film’s title “Kosh ba Kosh” and its 1993 Venice Silver Lion award prominently displayed above her.",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://history.sffs.org/i/films/1994/Kosh_Ba_Kosh.jpg",
+    "nota": 7,
+    "desc": "In a quiet, intimate moment from Kosh ba kosh (1993), Bakhtyar Khudojnazarov’s film, a woman with dark curls gently touches a man’s face as he leans into her, their expressions tender and close.",
+    "status": "descartada",
+    "motivo": "pequena (477x238)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/128-killer-1998": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/2/7/7/18277-killer-0-230-0-345-crop.jpg?v=cf1bf4a4c8",
+    "nota": 3,
+    "desc": "A man in a dark leather jacket stands in a dimly lit interior, his expression somber, with the word “KILLER” emblazoned across the lower frame, evoking the 1998 Darezhan Omirbayev film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/1251/cache-8709-1745489523/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "A man in a dark leather jacket, identified as the protagonist from Darezhan Omirbayev’s 1998 film Killer, turns his head over his shoulder with a tense, focused expression.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTEwZTdmZDEtNWY0MC00MWUzLWFlOTQtNGZkNzRjYWUwOGRlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "A man in a dark jacket stands in a dimly lit interior with a staircase behind him, under the French title \"tueur à gages\" and the credit \"un film de Darezhan Omirbaev.\"",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmref.com/wp-content/uploads/2017/12/killer.gif",
+    "nota": 7,
+    "desc": "In a dimly lit, blue-hued room, the character from Darezhan Omirbayev’s 1998 film Killer sits at a table, gazing thoughtfully to the side while holding a glass of red liquid.",
+    "status": "descartada",
+    "motivo": "pequena (200x131)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://static1.squarespace.com/static/60aec937afc9b55c27976c29/t/64c01bfe1f64762a5ddc19db/1690311680893/2.jpg?format=1500w",
+    "nota": 7,
+    "desc": "In a still from Darezhan Omirbayev’s 1998 film Killer, a man in a dark jacket stands by a concrete water channel, aiming a handgun with a focused expression.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     639,
+     386
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/129-luna-papa-1999": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTM0MThiNGQtYmNmMC00ODA5LWFmNzEtOGQzMWM2YTU4ZDRlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A biplane flies over a makeshift wooden pier and raft where horses stand, under a vast sky, promoting Bakhtiar Khudojnazarov’s 1999 film Luna Papa starring Chulpan Khamatova, Moritz Bleibtreu, and Ato Mukhamedshandov.",
+    "status": "descartada",
+    "motivo": "proporção 0.76"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/1823/image-w1280.jpg?1745492321",
+    "nota": 8,
+    "desc": "In a tense moment from the 1999 film *Luna Papa*, a young woman sits wide-eyed in a medical chair as a doctor in a white coat leans over her, while another woman in a patterned headscarf stands beside them, all three with arms raised in a gesture of alarm or surrender.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTkyNjg4NDM3NF5BMl5BanBnXkFtZTcwMzQ2NTYxMQ@@._V1_.jpg",
+    "nota": 9,
+    "desc": "In the 1999 film Luna Papa by Bakhtyar Khudojnazarov, a young man in a beanie and jacket stands before a car while a woman in a flowing yellow dress dances joyfully against a giant full moon, with a small airplane flying overhead.",
+    "status": "descartada",
+    "motivo": "pequena (334x475)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://home-of-films.com/wp-content/uploads/2016/07/090-1999.jpg",
+    "nota": 7,
+    "desc": "Inside a car, Mamlakat sits in the back between her father and brother, all three looking tense as the father grips the steering wheel and the brother glares forward, capturing a moment of urgency from Bakhtyar Khudojnazarov’s 1999 film Luna Papa.",
+    "status": "descartada",
+    "motivo": "pequena (432x284)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://iffr.com/en/wp-content/uploads/sites/2/2024/05/713470c4-9543-4785-9cc4-2e8e0f9bd105.jpg?image-crop-positioner-ts=1715888938",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/130-shiza-2004": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/132-svet-ake-2010": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMTUvMTAvMTQvNjdqem5uMHJib196b29tXzE0MjU1ODM4NzNfVGhlX0xpZ2h0X1RoaWVmXzJ4LmpwZyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDc3NXg1MjVeIC1ncmF2aXR5IENlbnRlciAtY3JvcCA3NzV4NTI1KzArMCJdXQ/zoom_1425583873_The%20Light%20Thief@2x.jpg?sha=fccd39e0222d0045",
+    "nota": 2,
+    "desc": "In a vast grassy field, two groups of men on horseback confront each other, with the riders in black suits and the opponents in black pants and white shirts, while a central figure in a light blue shirt and gray pants observes the standoff.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/7/4/6/4/7464-the-light-thief-0-230-0-345-crop.jpg?v=bb1c4546ef",
+    "nota": 3,
+    "desc": "The Light Thief, a 2010 film by Aktan Arym Kubat, features a man in a white shirt and gray pants climbing wooden telephone poles against a blue sky, with the movie title displayed diagonally across the image.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjE4ODQ4MjM0M15BMl5BanBnXkFtZTgwMDI3NDA2MDE@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "The Light Thief, a 2010 film starring Svet-ake and Aktan Arym Kubat, features two men in white shirts and hats climbing wooden poles against a blue background with black text.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.quinzaine-cineastes.fr/storage/medias/film_banner_import_62011773ada28.jpg",
+    "nota": 6,
+    "desc": "In a dramatic moment from the 2010 film \"Svet-ake,\" two men on horseback confront each other in a grassy field, while a third man stands between them, all seemingly engaged in a tense standoff.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     637
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmfestivalcottbus.de/media/pages/program/archiv/2010/der-dieb-des-lichts/5e76d7f584-1787145449/cover-1500x-q80.webp",
+    "nota": 4,
+    "desc": "In the 2010 film \"Svet-ake,\" three men on horseback ride through a desert landscape, with the lead actor wearing a distinctive white hat and sunglasses atop his cap.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     854
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/133-shemtxveviti-paemnebi-2013": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.hollywoodreporter.com/wp-content/uploads/2014/02/BlindDates.jpg",
+    "nota": 7,
+    "desc": "A woman in a yellow dress sits pensively on a weathered blue bench, holding a yellow leaf, in a still from Levan Koguashvili’s 2013 film Shemtxveviti paemnebi.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     721
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://eefb.org/wp-content/uploads/2018/01/FEB14-BlindDates.jpg",
+    "nota": 3,
+    "desc": "In a dimly lit room with teal walls, a woman wearing dark sunglasses and holding a black purse sits beside Levan Koguashvili, both perched on a bed near a window with patterned blue curtains and a windowsill holding two lemons.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.berlinale.de/media/filmstills/2014/forum/20141148_1_RWD_1380.jpg",
+    "nota": 9,
+    "desc": "On a bleak, rain-swept pier, two men from the 2013 film *Shemtxveviti paemnebi* by Levan Koguashvili huddle under a single transparent plastic sheet, their somber expressions mirroring the gray, churning sea behind them.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     853
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://variety.com/wp-content/uploads/2013/11/blind_dates_main.jpg",
+    "nota": 5,
+    "desc": "Inside a car, a man with a beard and receding hairline sits in the driver’s seat looking pensive, while in the backseat, another man leans toward a woman, their faces close in an intimate moment.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/134-khozyaeva-2014": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://klassiki.online/wp-content/uploads/2025/01/MV5BMjlhOWNhNjktZmZmNy00YzI0LWE5ZjYtMTY0MjMxOWVhYjEwXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "In a sun-bleached, open landscape, Khozyaeva and a uniformed officer shake hands while others, including a man in a checkered cap and two seated on a bench, look on or are absorbed in their phones near a simple building and a red bicycle.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     536
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://iffr.com/en/wp-content/uploads/sites/2/2024/05/2c9b5d1c-2187-40b5-a073-d0f8842b372e-832x468.jpg?image-crop-positioner-ts=1715884465",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://iffr.com/en/wp-content/uploads/sites/2/2024/06/5f6f12e3-749e-4b80-bfb8-70d314ad24a5.jpg?image-crop-positioner-ts=1717315355",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2015/8/13/1439462645972/d3017c7d-60d8-4d5b-ab24-086f83a701e7-620x372.jpeg?width=465&dpr=1&s=none&crop=none",
+    "nota": 6,
+    "desc": "Adilkhan Yerzhanov, in a brown jacket with a red mark on his forehead, smiles while pointing a revolver directly at the viewer, with Khozyaeva visible in the background near a house.",
+    "status": "descartada",
+    "motivo": "pequena (465x279)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://d17389e216ygm.cloudfront.net/wp-content/uploads/CE_YellowCat-2.jpg",
+    "nota": 2,
+    "desc": "In a vast, dry field under a grey sky, a man in a patterned shirt and shorts stands before a makeshift wooden screen, laughing with his arms outstretched, one hand holding a hat and the other a curved object, with distant mountains behind him.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/143-wechma-1970": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.berlinale.de/media/filmstills/2017/forum/201703124_1_RWD_1380.jpg",
+    "nota": 9,
+    "desc": "In the 1970 Wechma film, Hamid Bennani captures a young boy engrossed in reading a book while sitting on a shag rug in front of an intricately patterned tiled wall.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     897
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjMzMmYxNTQtMDVkNy00MDBhLTg0ODYtOWQ1NTE1NDcwNjViXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A film poster for Hamid Bennani’s 1970 movie Wechma features a stark silhouette of a man standing within an arched doorway, framed by filmstrip borders and event details for a screening in Rabat.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDkxZDcwNjEtZTY2NC00YWMzLTg0MDAtMGVlODk5ZGQ1YjVmXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a dimly lit room from Hamid Bennani’s 1970 film Wechma, a child sits barefoot on a rug looking up at an adult holding a book, their faces caught in a moment of quiet intensity.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     930
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thevintagent.com/dev/wp-content/uploads/2024/02/Vintagent-wechma.jpg",
+    "nota": 7,
+    "desc": "In this still from Hamid Bennani’s 1970 film Wechma, a man in a leather jacket and helmet sits astride a motorcycle on a raised platform beneath large megaphones, while a group of onlookers climbs a nearby staircase.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thevintagent.com/dev/wp-content/uploads/2024/02/Vintagent-wechma-1.jpg",
+    "nota": 7,
+    "desc": "In a stark, high-contrast black-and-white frame from Hamid Bennani’s 1970 film Wechma, a man sits astride a motorcycle with arms outstretched, his expression intense against a backdrop of rough wooden beams and shadows.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/144-al-ikhtiyar-1971": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjM0YTM0NjQtM2ZmZC00NjI5LWE0NGUtNmNiZjQ5ZjE5NjI5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "In a tense gathering from Youssef Chahine’s Al-Ikhtiyar, characters including a woman laughing while leaning on a man with a mustache, another man in a suit looking on with a stern expression, and a standing woman in a patterned dress engaged in conversation, all contribute to the charged atmosphere",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     855
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYjE5MTlhMzAtZjg3OC00OTlkLTgxYjUtNmM5NDYwZWRlMjM2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a still from Youssef Chahine’s Al-Ikhtiyar 1971, a man in a pink shirt and knitted vest holds a small object with intense focus, his face half-lit against a dark background.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     900,
+     636
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjU2ODUwY2ItMjcxZS00OGIyLTkwNDItNDA1MzU3MzI2NTYzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A dramatic poster for Youssef Chahine’s 1971 film Al-Ikhtiyar features a large, somber portrait of a woman’s face alongside a running man holding a pistol, both fractured by jagged red lines, with Arabic text listing stars like Soad Hosny and Salah Zulfikar and crediting Chahine as director.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZDEwNjY1MzEtMzNjZC00NmFhLWE1YmMtMzc0NzRjYzk5NjQ3XkEyXkFqcGc@._V1_QL75_UX332_.jpg",
+    "nota": 9,
+    "desc": "In a tense moment from Youssef Chahine’s Al-Ikhtiyar 1971, a man in a white shirt leans against a wall with his hand on his head while another man in a dark suit stares intently at him, fingers clasped.",
+    "status": "descartada",
+    "motivo": "pequena (332x218)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDliODg0MDEtMzYzOC00YzExLThlYzItOGYxMTZhYjEzNGUwXkEyXkFqcGc@._V1_QL75_UX293_.jpg",
+    "nota": 9,
+    "desc": "In a tense black-and-white moment from Al-Ikhtiyar 1971, Youssef Chahine’s film, one man grips another’s collar with intensity as the second man looks down, his expression strained and vulnerable.",
+    "status": "descartada",
+    "motivo": "pequena (293x218)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/149-mawed-ala-al-ashaa-1981": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZjA4NTRiZTEtMmZlNC00NzU0LTg0ZTYtODVmOTY5NjVjMWVlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a still from Mohamed Khan’s 1981 film Mawed ala al-Ashaa, a man stands behind a seated woman, carefully styling her hair with a comb while she gently touches her face, both framed by the intimate clutter of a salon counter.",
+    "status": "descartada",
+    "motivo": "proporção 0.98"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://media0110.elcinema.com/uploads/_315x420_1772ea722475ab5c2b7602bd533d14eb1c0852dd8ea834c0cb14ea4668a40bde.jpg",
+    "nota": 3,
+    "desc": "A dramatic film poster for Mawed ala al-Ashaa (1981) by Mohamed Khan features a close-up of a woman gazing upward, flanked by portraits of actors Soaad Hosny, Hussein Fahmy, and Ahmed Zaki, with Arabic text listing the cast and crew.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.mashriqmovieprints.com/cdn/shop/files/10399538409023471063_2048.jpg?v=1750372148&width=1946",
+    "nota": 3,
+    "desc": "A vintage poster for Mohamed Khan’s 1981 film Mawed ala al-Ashaa hangs on a textured wall, featuring painted portraits of actors Soaad Hosny, Hussein Fahmy, and Ahmed Zaki above the title, with potted plants and books arranged below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.mashriqmovieprints.com/cdn/shop/files/11257184621345629580_2048.jpg?v=1750372148&width=1946",
+    "nota": 3,
+    "desc": "The poster for the 1981 Egyptian film \"Mawed ala al-Ashaa\" featuring Mohamed Khan and Amina Wadud, with Arabic text and a blue background, is displayed above a white desk adorned with various decorative items including lamps, books, and vases containing white flowers.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=28684490534536085&get_thumbnail=1",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/151-al-bidayah-1986": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/152-zawgat-ragol-mohem-1988": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/154-al-kit-kat-1991": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/aw6FB3kVowJnI8GzwfLEGgkK021.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/156-leila-sakhina-1995": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://media0110.elcinema.com/uploads/_315x420_5ec6b18ad28f36b92eeb3b01bcee9e839ffbb98f58f26bedd366e52c92939553.jpg",
+    "nota": 7,
+    "desc": "Leila Sakhina gazes upward in a dramatic close-up beside a man with a bandaged head, while Atef El Tayeb appears below them in a blue shirt, all framed by bold Arabic text and smaller inset portraits from the 1995 film.",
+    "status": "descartada",
+    "motivo": "pequena (295x419)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BM2ZjOWYzZDItNmM1MC00YTYxLWE2NjItNmZjMjc1MzU5YmJlXkEyXkFqcGc@._V1_QL75_UX140_CR0,1,140,207_.jpg",
+    "nota": 9,
+    "desc": "Leila Sakhina and a male co-star share an intimate, close-up moment in a still from Atef El Tayeb’s 1995 film “The Bus Driver,” with her hand gently touching his face against a softly blurred background.",
+    "status": "descartada",
+    "motivo": "pequena (140x207)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZmUwNjczNWEtZmNlZS00NTJiLTg3N2EtYzM3NWM0NGY0N2E5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A film poster for the 1995 Atef El Tayeb movie \"Hilf Fi Al-Adab\" features a painted portrait of Leila Sakhina with five fingerprint graphics above her, surrounded by Arabic text listing the cast and crew.",
+    "status": "descartada",
+    "motivo": "proporção 0.68"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTdjMmYyMGItYzhjMy00OThkLTgyNzYtMTgxMDJjOGRiZWI3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A man in a suit and glasses, identified as Boulos, stands with arms outstretched against a black background, while a smaller inset shows Leila Sakhina and another figure, all promoting the 1995 Atef El Tayeb film “Afr al-Rijal al-Mutaharibin.”",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://image.tmdb.org/t/p/original/j1n145Mmjd6wXs6BkkwZrzFGaMO.jpg",
+    "nota": 9,
+    "desc": "Leila Sakhina, with dramatic white and red face paint, is shown in a close, intense moment with another character, both wearing dark, theatrical costumes in a dimly lit setting from Atef El Tayeb’s 1995 film.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/160-el-medina-1999": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/163-satin-rouge-2002": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTkxNTU0NzExOF5BMl5BanBnXkFtZTcwMzkzMzUxMQ@@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "The poster for Raja Amari’s 2002 film Satin Rouge features a close-up of a smiling woman above a vibrant nightclub scene where two dancers in flowing costumes perform before an audience and live band.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/35402/image-w856.jpg?1745490112",
+    "nota": 9,
+    "desc": "In a vibrant, intimate moment from the 2002 film Satin Rouge, Raja Amari’s central character, adorned in a shimmering gold sequined top, is gently attended to by two other women—one in a dark polka-dot dress and another in a sparkling blue belly-dancing costume—amid a softly lit, bustling backstage ",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     856,
+     482
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/8/0/2/4/4/80244-satin-rouge-0-230-0-345-crop.jpg?v=282926d237",
+    "nota": 3,
+    "desc": "A woman in a shimmering gold top and flowing red skirt dances passionately in front of an audience, with the title “Satin rouge” overlaid, evoking the 2002 film by Raja Amari.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.3continents.com/wp-content/uploads/thumbs/fullscreen/s/satin-rouge-750x500.jpg",
+    "nota": 7,
+    "desc": "In a still from Raja Amari’s 2002 film Satin Rouge, a woman in a shimmering green sequined belly-dancing costume performs with arms raised, while an audience of men watches intently from the dimly lit background.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://trigon-film.s3.amazonaws.com/production/media/films/satin-rouge/pictures/satin_00.jpeg",
+    "nota": 7,
+    "desc": "In a vibrant 2002 Raja Amari film, four women in colorful dresses dance energetically on a stage, surrounded by an enthusiastic audience and a band playing traditional instruments.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     857
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/167-kandisha-2008": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/4/1/7/9/8/141798-kandisha-0-600-0-900-crop.jpg?v=939bfcd0eb",
+    "nota": 1,
+    "desc": "A ghostly, translucent figure of Kandisha, with dark hair and a flowing white garment, hovers against a black background, her face partially obscured and ethereal, above the film’s title and the tagline “UNE LEGENDE NE MEURT JAMAIS.”",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://resizing.flixster.com/z-qo5lig3Xm0_-W6btaEi1YprjQ=/375x210/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p11563453_i_h10_aa.jpg",
+    "nota": 5,
+    "desc": "Kandisha, cloaked in dark blue and adorned with ornate silver jewelry, stands menacingly against a graffiti-covered wall, her face obscured by a metallic mask.",
+    "status": "descartada",
+    "motivo": "pequena (307x210)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjllZTFhM2MtNTI1YS00MTNiLTk1OTgtMWIwMTQzODYwMWU2XkEyXkFqcGc@._V1_QL75_UX154_.jpg",
+    "nota": 7,
+    "desc": "A ghostly, translucent figure of Kandisha looms over a sleeping woman’s face, her dark hair and haunting expression emerging from shadowy darkness beneath the film’s title.",
+    "status": "descartada",
+    "motivo": "pequena (146x202)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lamostradevalencia.com/wp-content/uploads/2021/08/Kandisha-2008.png",
+    "nota": 5,
+    "desc": "A woman stands before a green wall marked with a large, intricate pentagram inscribed with Arabic script, her expression tense as she gazes off-camera, with a tattered animal pelt hanging beside her.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1163,
+     860
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p11563453_v_v12_aa.jpg",
+    "nota": 7,
+    "desc": "A close-up of Kandisha from the 2008 film by Jérôme Cohen-Olivar, her face partially veiled, eyes intense and glowing, adorned with an ornate headpiece and cracked skin, with the title \"KANDISHA\" emblazoned below.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/169-microphone-2010": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/182-badou-boy-1970": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMjEvMTIvMTYvN2pleWVyZTU0cF9US0RfQkFET1VfQk9ZX1NUSUxMMS5qcGciXSxbInAiLCJjb252ZXJ0IiwiLXF1YWxpdHkgOTAgLXJlc2l6ZSAyMDAweDIwMDBcdTAwM2UiXV0/TKD_BADOU_BOY_STILL1.jpg?sha=f48cc3ac89fb47ee",
+    "nota": 5,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     934
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNWY3MTdmOTAtYWM3Zi00MGUzLWJjOTEtZjk1M2E0ZDI0MGFlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Djibril Diop Mambéty’s 1970 film “Badou Boy” features a central still of the titular character leaning thoughtfully against a curved structure, with three smaller stills below depicting balloons, a chase, and a group gathering, all framed by text describing the film’s mischievous spir",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/23830/image-w1280.jpg?1745489782",
+    "nota": 9,
+    "desc": "In a still from Djibril Diop Mambéty’s 1970 film Badou Boy, a young boy with a bare torso and a thin necklace looks upward, surrounded by floating pink and blue balloons, one hand raised as if reaching for them.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4041925097416291998",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/55ec82afe4b0311fd77f8beb/1448160567317-4XKZ1KF6I95R46ZJDAAU/image-asset.png",
+    "nota": 7,
+    "desc": "In a sun-drenched field, Badou Boy from Djibril Diop Mambéty’s 1970 film strikes a defiant pose with arms outstretched beneath a wire fence.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1167,
+     865
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/186-finye-1982": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/2990/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 2990",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/187-visages-de-femmes-1985": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDJkOTgyOGMtZmM1ZS00NDYxLWE4NDMtYjU5YjI0YWIzYzM4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A black-and-white film poster for Désiré Ecaré’s 1985 “Visages de Femmes” features a joyful group of women dancing in the background and a solemn close-up of a woman’s profile in the foreground, beneath the Cannes 85 International Critics’ Prize award.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/56a269b7d8af10a5072cc0c2/1558419207829-H549RR2TQDCVCOUV7YUT/VISAGES+DE+FEMMES.jpg",
+    "nota": 7,
+    "desc": "In a quiet, shaded moment from Désiré Ecaré’s 1985 film *Visages de femmes*, a man in a brown shirt leans close to a woman in a white top, his hand resting gently against a wooden post beside her face as she looks down with a somber expression.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/9/4/9/9/8/194998-faces-of-women-0-600-0-900-crop.jpg?v=6e22e1633d",
+    "nota": 2,
+    "desc": "A woman’s face, eyes closed and mouth slightly open, floats serenely in water, with the title “visages de femmes” and “un film de Désiré Écaré” overlaid above her.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTNmMmU1NzYtMDc0MS00NmYyLWJhNjMtMmFmNjE1ZDE4OGE3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In this black-and-white still from Désiré Ecaré’s 1985 film Visages de femmes, a man and a woman are captured in profile, their faces close together as they gaze intently in the same direction, the woman’s soft smile contrasting with the man’s more serious expression.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     906
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://africultures.com/wp-content/uploads/2022/02/Visages-de-femmes_18.jpg",
+    "nota": 6,
+    "desc": "In the 1985 film \"Désiré,\" a group of women, including the main character, stand together in a stadium-like setting, their expressions ranging from smiles to serious looks as they face the camera.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     709,
+     515
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/191-bal-poussiere-1989": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMzlkZDNlYjYtMGNlZS00NWNmLTllMWMtYjYzNjhhOTlhNzA0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "A film poster for Bal Poussière, directed by Henri Duparc, features a central portrait of a man in a black cap, a translucent image of a woman behind him, a rooster perched nearby, and five smaller portraits of women below the bold title, all set against a radiant yellow-to-blue gradient with logos ",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107565218_74079A/posters/b2c0ec5ad2e21ddfc00c3db81df8bdd8/b2c0ec5ad2e21ddfc00c3db81df8bdd8.jpg",
+    "nota": 3,
+    "desc": "A woman in a pink shirt gazes thoughtfully to the side, with the title \"BAL POUSSIÈRE\" overlaid, evoking a moment from Henri Duparc’s 1989 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3506408362265258062",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjFcLzA3XC9CYWxfcG91c3NpZXJlX1Bob3RvX0ZpbG0uanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDI4LCJmaXQiOiJjb3ZlciJ9fX0=",
+    "nota": 9,
+    "desc": "In a warmly lit room from the 1989 film Bal Poussière by Henri Duparc, a man in a lavender robe stands addressing a seated group of women adorned in vibrant, patterned attire and headwraps.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1028,
+     651
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3506408362231672705",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/194-quartier-mozart-1992": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BODliYjc1MTItNmIwNy00MDE5LWE4YmMtNTM5YzgzMzk2OWZhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "The poster for Jean-Pierre Bekolo’s 1992 film Quartier Mozart features intense close-ups of its characters, including a man holding a golden, textured object, set against a warm, shadowy backdrop with bold yellow lettering and festival accolades.",
+    "status": "descartada",
+    "motivo": "proporção 0.73"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/4/1/4/4/4/141444-quartier-mozart-0-600-0-900-crop.jpg?v=abc0ca3ff8",
+    "nota": 3,
+    "desc": "The film poster for Jean-Pierre Bekolo’s 1992 Quartier Mozart features a collage of characters including Cuien Mechant on the phone, Capo in sunglasses, and a man in a bejeweled jacket mid-stride, alongside text bubbles and a woman labeled “SAMEDI” near train tracks, all under the bold red title.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/34994/cache-158183-1745493109/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a dimly lit night setting from Jean-Pierre Bekolo’s 1992 film Quartier Mozart, a woman in a yellow top stands near a soccer goalpost while a man in a patterned jacket watches from the shadows behind her.",
+    "status": "descartada",
+    "motivo": "proporção 1.14"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://harvardfilmarchive.org/public/upload/events/medium_wide/6582213157c07.jpg",
+    "nota": 9,
+    "desc": "In a stark black-and-white frame from Jean-Pierre Bekolo’s 1992 film Quartier Mozart, a man in a sequined jacket rests his chin on his hand while gazing upward, seated beside a woman in a white dress who looks away with a contemplative expression.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     970,
+     545
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://hammer.ucla.edu/sites/default/files/styles/hero_r_small/public/2024-04/aristotles-plot.jpg?h=02ac8b6a&itok=zgFsXsHy",
+    "nota": 7,
+    "desc": "Five men, including the central figure in a hat and patterned shirt, stand together in a sunlit, gritty urban setting from the 1992 film Quartier Mozart by Jean-Pierre Bekolo.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     640,
+     360
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/196-living-in-bondage-1992": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/0/1/1/0/1/301101-living-in-bondage-0-600-0-900-crop.jpg?v=ff7b55f5bb",
+    "nota": 3,
+    "desc": "The 1992 film still from *Living in Bondage* features Chris Obi and Rapu alongside other cast members, including Nnenna Nwabueze, in a dramatic group pose with bold text announcing the Igbo version, Part 1, and an “18” rating.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/de/Living_in_Bondage_1992.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "The 1992 film still from Living in Bondage features Chris Obi and Rapu among other characters, with bold text announcing “NBO VERSION! PART 1” and a “18” rating symbol, set against a vintage VHS-style poster design.",
+    "status": "descartada",
+    "motivo": "pequena (140x268)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=740906168044594",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=859225240122260",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTM2MDk4N2YtMjAwMS00ODQzLTljOTUtNzE2YjcxYjUwOWU0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The movie poster for \"Living in Bondage\" (1992) features Chris Obi and Rapu, with a collage of African American individuals, including a woman with curly hair and a pink headband, set against a black background.",
+    "status": "descartada",
+    "motivo": "proporção 0.66"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/197-le-franc-1994": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/198-guimba-un-tyran-une-epoque-1995": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/22409/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 22409",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/199-le-complot-d-aristote-1996": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/35675/cache-25761-1745490127/image-w1280.jpg?size=800x",
+    "nota": 4,
+    "desc": "A man in a fedora and stained shirt, seen from behind, reaches up to adjust the letters of a large, weathered “NEW AFRICA” sign under a clear blue sky, surrounded by discarded suitcases and debris.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/9/4/7/5/0/194750-aristotles-plot-0-600-0-900-crop.jpg?v=a3061be96d",
+    "nota": -2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://harvardfilmarchive.org/public/upload/events/medium_wide/65833fa1530dc.jpg",
+    "nota": 6,
+    "desc": "In a still from Jean-Pierre Bekolo’s 1996 film Le Complot d’Aristote, three men stand close together—one in traditional regalia, one in a military-style uniform with a rifle, and one in a blood-splattered shirt—gathered around a vintage film camera as if caught mid-production or confrontation.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     969,
+     546
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://sinematranstopia.com/storage/medialibraryitem/2023/06/428/conversions/Complot-dAristotle_03-frontend-ogimage.jpg",
+    "nota": 4,
+    "desc": "In a still from Jean-Pierre Bekolo’s 1996 film Le Complot d’Aristote, three men stand before a vintage film camera: one draped in a striped shawl and gold chains, another in a tan uniform with face paint looking upward, and a third in a colorful patterned shirt, all positioned near a red “Coke” sign",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1199,
+     630
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://sinematranstopia.com/storage/medialibraryitem/2023/06/431/conversions/Complot-dAristotle_06-frontend-16x9.jpg",
+    "nota": 4,
+    "desc": "In a still from Jean-Pierre Bekolo’s 1996 film Le Complot d’Aristote, a man sits astride a motorcycle with a large clear windshield, gripping the handlebars while holding a rifle, against a backdrop of a blue wall adorned with posters including one for “Sarrouma.”",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/200-karishika-1998": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/3/8/0/5/7/9/1380579-karishika-2-0-230-0-345-crop.jpg?v=a3b917fc86",
+    "nota": 2,
+    "desc": "The poster for the 1998 Christian film \"Karishika\" features a central figure resembling a king or religious leader holding a blue scepter and a scythe, with angelic figures and a fire background, all set against a black backdrop.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=514846162545459",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://austinfilm.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/03154654/karishika_23-1024x576.webp",
+    "nota": 6,
+    "desc": "In this still from the 1998 Christian Onu film Karishika, a character’s face is shown in close-up, glistening with moisture and bathed in a cool blue light as they look upward with an expression of awe or contemplation.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     765,
+     576
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=671688122387812",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/9/5/7/4/4/395744-karishika-0-230-0-345-crop.jpg?v=98cf50e1e5",
+    "nota": 2,
+    "desc": "The poster for the 1998 film \"Karishika\" by Christian Onu features a menacing woman with dark skin and black hair, her eyes emitting beams of light that transform into a person's head emerging from a bucket of blood, set against a stormy background with lightning.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/204-the-figurine-2009": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/8nKjW2x7mQBBrq7kglITFhnFhmk.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado fr",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1259,
+     720
+    ]
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/aFM8TAMNECca8K6nWTAczGOukq6.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/1e3kK5NjMtQLNO8Z8O2dtS0ANcO.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/vyC8KXTlp2szd4dVJE9U1ojtjLZ.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/206-viva-riva-2010": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/hGQuFHF6bzziSprkpY1PPfjfttq.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/33305/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 33305",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1185,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/207-nairobi-half-life-2012": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/uQQLEmII8UKhutDr6THkSpIb9Al.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     712
+    ]
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/7WF4NI6HMcpgA7zP2imqfAnSCWD.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/8IxW4ncEFHUPftLoxVuDtIB39jR.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/6r1ZqXPXItV8G9xzfAgEzBu2ueR.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NHL%20poster%20A1print.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "proporção 0.72"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/208-of-good-report-2013": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/static/sys-images/Arts/Arts_/Pictures/2013/10/14/1381745586504/Of-Good-Report-directed-b-009.jpg?width=465&dpr=1&s=none&crop=none",
+    "nota": 7,
+    "desc": "In a stark black-and-white frame from Jahmil X.T. Qubeka’s 2013 film Of Good Report, a man in a tank top is captured in profile, his face shadowed and contemplative against a dark background.",
+    "status": "descartada",
+    "motivo": "pequena (338x276)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://variety.com/wp-content/uploads/2013/07/of-good-report.jpg",
+    "nota": 7,
+    "desc": "In a sun-dappled outdoor setting, a man with glasses beams with a wide smile as he looks at a woman beside him, who is turned toward him with her hand gently resting on his chest, both captured in a moment of intimate connection from Jahmil X.T. Qubeka’s 2013 film Of Good Report.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     724
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://africainwords.com/wp-content/uploads/2013/11/of-good-report-city-press.jpg",
+    "nota": 5,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.guim.co.uk/img/static/sys-images/Arts/Arts_/Pictures/2013/10/14/1381745586504/Of-Good-Report-directed-b-009.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctYWdlLTIwMTMucG5n&s=053f3923b3bf5bcc55d0603e405faf3a",
+    "nota": 5,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/S/pv-target-images/98e70743c835d2ae94e68ef0bab91ceb5f8c963b819afb911cf08dcf44286295._SX1080_FMpng_.png",
+    "nota": 9,
+    "desc": "A woman with voluminous curly hair, likely from Jahmil X.T. Qubeka’s 2013 film Of Good Report, gazes intently off-camera in a stark black-and-white close-up.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1080,
+     608
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/221-shab-neshini-dar-jahannam-1956": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/%D8%B4%D8%A8_%D9%86%D8%B4%DB%8C%D9%86%DB%8C_%D8%AF%D8%B1_%D8%AC%D9%87%D9%86%D9%85.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDEyN2UyMDktOGRhMi00YTRiLTgyZmEtMDcwYTNjMmNlZjBlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "In a fiery, hellish landscape, Samuel Khachikian and Moushegh Sarvari appear tormented among demonic figures and flames, with a woman holding a glass standing nearby, all beneath the title \"Shab-neshini dar jahannam\" and credits for actors like Rofia, Ebrahim Sadr, and Vahid.",
+    "status": "descartada",
+    "motivo": "pequena (399x605)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTU5YTllZjMtMDJiYy00OGY4LTgyZTktYmZlOGRkYWM3MTFjXkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     750,
+     603
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTIxMWJiOTAtODg3Ny00N2ZlLTk0NDctNWU2YWFlMDllYmVmXkEyXkFqcGc@._V1_QL75_UX300_.jpg",
+    "nota": 9,
+    "desc": "Samuel Khachikian portrays a menacing, bearded figure with wild hair and a skeletal shoulder piece, embodying a demonic presence in the 1956 film Shab-neshini dar jahannam, with Moushegh Sarvari also featured in the production.",
+    "status": "descartada",
+    "motivo": "pequena (300x218)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTFjYTU5ODQtMGE1ZC00MTQyLWJhYjQtY2QyMWUyYmFiZmI1XkEyXkFqcGc@._V1_QL75_UY207_CR4,0,140,207_.jpg",
+    "nota": 9,
+    "desc": "The 1956 film still from “Shab-neshini dar jahannam” features intense close-ups of Samuel Khachikian and Moushegh Sarvari alongside other characters, their expressions conveying drama and tension against a dark, layered backdrop with Persian text below.",
+    "status": "descartada",
+    "motivo": "pequena (140x207)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/222-le-retour-d-un-aventurier-1966": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.adkdw.org/images/13_Le_retour_dun_aventurier.jpg?w=1800&h=1100",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107565203_74079A/posters/2cd5569e317e1f76f569515e0f69bf49/2cd5569e317e1f76f569515e0f69bf49.jpg?w=1273",
+    "nota": 0,
+    "desc": "A silhouetted figure from Moustapha Alassane’s 1966 film *Le Retour d’un aventurier* stands in profile against a vast, gradient sky, wearing a distinctive hat and traditional attire.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTgxYjA4YzMtZjZhMy00ZDk1LWEyYmYtODg5MmY1MjYxMmRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 2,
+    "desc": "A stylized poster for Moustapha Alassane’s 1966 film Le Retour d’un Aventurier features a man in a wide-brimmed hat against a black background, framed by a vibrant orange and blue patterned border with the film’s title and credits.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/92768/cache-46349-1745490902/image-w1280.jpg",
+    "nota": 6,
+    "desc": "In a sun-bleached field under a pale sky, five men in cowboy hats and Western attire stand tense, with three of them aiming pistols, capturing a moment from Moustapha Alassane’s 1966 film Le Retour d’un aventurier.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/9/4/7/2/3/194723-return-of-an-adventurer-0-230-0-345-crop.jpg?v=c2a56e4598",
+    "nota": 3,
+    "desc": "A close-up of Moustapha Alassane in Le Retour d'un aventurier (1966), wearing a wide-brimmed orange hat against a bright blue background, with the film’s English title “RETURN OF AN ADVENTURER” visible at the bottom.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/226-kandoo-1975": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZGFlNTJiOTYtMDVjMC00YWRkLWFmNDYtOGRiY2QzZjQ4MmZlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The 1975 film poster for Kandoo, directed by Fereydoun Gole, features a stylized, fragmented portrait of a man’s face in warm tones, with bold Persian typography and a filmstrip border framing the design.",
+    "status": "descartada",
+    "motivo": "pequena (324x399)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/3/5/2/7/5/335275-beehive-0-230-0-345-crop.jpg?v=f733c89959",
+    "nota": 3,
+    "desc": "Fereydoun Gole’s 1975 film Kandoo is represented by a stylized poster featuring a fragmented, expressive portrait of a man’s face overlaid with geometric shapes and a smaller figure in motion, set against a warm, earthy backdrop with the title “کندو” in Persian script below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/89211/cache-66894-1745491389/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In this still from Fereydoun Gole’s 1975 film Kandoo, three men are captured in a tense, close-up moment: one with wild hair and a beard shouts, another in the center appears battered and dazed, and the third, in a suit, leans in with a grimace, suggesting a confrontation or moment of crisis.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/b3/5p/7r/zu/5845igYu9nEASQzc7qxPK4qfCXI-1200-1200-675-675-crop-000000.jpg?v=bbec1e67e9",
+    "nota": 7,
+    "desc": "In this still from Fereydoun Gole’s 1975 film Kandoo, one man stands with a jacket slung over his arm while another, seated and holding a worn trunk, gazes downward with a cigarette in his mouth, both framed against large painted canvases.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%DA%A9%D9%86%D8%AF%D9%88_2_%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1%29.jpg/960px-%DA%A9%D9%86%D8%AF%D9%88_2_%28%D9%BE%D9%88%D8%B3%D8%AA%D8%B1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/227-otobus-1975": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjVkNzRhZDAtZDAxMi00YzFjLTkyNWUtYjViMDBiNmYxMzcyXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A vintage bus from the 1975 film \"Otobüs\" directed by Tunç Okan sits parked on a large, geometrically patterned plaza surrounded by pedestrians and a modern building facade.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYzZhMTE5YzQtZjM2My00Zjg1LTgyOGYtMDU0YWM1NmU0YTBkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A vintage movie poster for the 1975 Turkish film \"Otobüs\" starring Tunç Okan, featuring a front-facing bus with glowing headlights against a textured, sepia-toned background, with bold typography announcing the title and cast.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjRiNzU1Y2MtNzQ1MS00YmM1LWE1MGQtYTc5NTllNzY2NDBhXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A vintage movie poster for Tunç Okan’s 1975 film “Otobüs” features a glowing bus headlights emerging from darkness, with bold typography announcing the title and accolades including awards from Taormina, Karlovy Vary, and Strasbourg film festivals.",
+    "status": "descartada",
+    "motivo": "pequena (356x500)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/103760/cache-1171380-1797344928/image-w1280.jpg?size=800x",
+    "nota": 6,
+    "desc": "A group of men, including Tunç Okan, pose together in front of a weathered 1975 bus, dressed in suits and hats with serious expressions against a backdrop of bare trees and dirt ground.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i1.sndcdn.com/artworks-f0wfntJe9kmB1Mdw-7zbUkQ-t500x500.jpg",
+    "nota": 7,
+    "desc": "A weathered blue bus sits on a black-and-white checkered pavement beneath bold text crediting Tunç Okan’s 1975 film “The Bus,” with silhouetted figures walking nearby.",
+    "status": "descartada",
+    "motivo": "proporção 1.00"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/229-malakout-1976": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmNjNGFhNGQtNDUzNS00MzE2LWFkY2EtNmI1YjE2ZTBiMThmXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a desolate, sun-bleached landscape from the 1976 film Malakout, Khosrow Haritash stands over a fallen figure while another man in a dark robe looks on, capturing a tense moment of confrontation.",
+    "status": "descartada",
+    "motivo": "proporção 1.01"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWU4OWQ3MDItZDIwMC00NDU5LWI1OTctMDQzNGY0NjMyMzEwXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a dimly lit, ornate room, Behrouz Vossoughi stands holding a small object while Khosrow Haritash reclines in a chair, both captured in a still from the 1976 film Malakout.",
+    "status": "descartada",
+    "motivo": "proporção 0.80"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOWUwN2Y4YTctOTc2YS00MWQ3LTg3YWQtMzI3OWE1ODg2ZDY1XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a still from the 1976 film Malakout, Khosrow Haritash stands between two other men, one with a beard smiling down and the other with a mustache smiling back, as they appear to shake hands near a patterned curtain and stained-glass window.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1057,
+     748
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/2/6/0/5/5/9/260559-the-divine-one-0-600-0-900-crop.jpg?v=98d01f6604",
+    "nota": 3,
+    "desc": "A bold, graphic poster for the 1976 film Malakout by Khosrow Haritash features a large green figure looming over a black-and-white portrait of Behrouz Vossoughi, with stylized Persian text listing the cast and crew against a deep purple and black background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BODJjZTllNmMtNGQ2NS00ZGFhLWFkNzctZGMzYjUwYzY5NjdlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "Khosrow Haritash, in a still from the 1976 film Malakout, sits pensively in an ornate chair, arms crossed, against a backdrop of patterned fabric.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     960,
+     623
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/230-motsurave-1981": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/93750/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 93750",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1114,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMTUvMTAvMTQvM2libzByOHd1Nl96b29tXzE0MTg3NjkwMTlfdGhlX3N3aW1tZXJfMnguanBnIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgNzc1eDUyNV4gLWdyYXZpdHkgQ2VudGVyIC1jcm9wIDc3NXg1MjUrMCswIl1d/zoom_1418769019_the_swimmer@2x.jpg?sha=2e3a7748f4c5bd20",
+    "nota": 7,
+    "desc": "In the 1981 Irakli Kvirikadze film \"Motsurave,\" a diver in a large, round helmet is being assisted by two men in white long-sleeved shirts, one wearing a striped shirt underneath, as they prepare him for an underwater expedition.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     775,
+     525
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/93750/cache-49579-1745491030/image-w1280.jpg",
+    "nota": 9,
+    "desc": "In a still from the 1981 film Motsurave by Irakli Kvirikadze, a bearded, bare-chested man with a headband and a cross necklace sits beside a large, weathered amphora, gazing intently forward.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/5/1/7/4/185174-the-swimmer-1981-0-600-0-900-crop.jpg?v=b29385caf8",
+    "nota": 3,
+    "desc": "The 1981 film poster for Motsurave, directed by Irakli Kvirikadze, features a stylized target with a central figure surrounded by abstract forms and Georgian text, including the title in large blue letters and credits at the bottom.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTg0NTE4ZDEtOTVjYy00YTY3LWI4ODctMWM4NzMwOTAwNWIwXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a still from the 1981 film Motsurave, Irakli Kvirikadze is shown with a mustache, looking upward with a concerned expression against a plain, tiled wall.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     502,
+     343
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTY1OTFjNGEtMTBiZi00YzUzLWI2ZGEtODg4ZjEzYmEwODBkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 2,
+    "desc": "A bearded man in a headband and shorts sits beside a large, weathered amphora, featured on a black-and-white poster for Irakli Kvirikadze’s 1981 film “Пловец” from the “Грузинское кино” collection.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/232-el-haimoune-1984": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/235-abdullajon-1991": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/bbWl6s0JTgy3GwXWFPRfWxBYtU9.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado ru",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/236-saworoide-1999": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZWFmZjVmZWUtZjQzMi00ZDQ4LWJiYWEtYzkyOTM3M2I4OGNlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Tunde Kelani’s 1999 film Saworoide features Kola Oyewo, Lere Paimo, and Bukky Wright in traditional and military attire, with a large ceremonial bell looming behind them against a bright blue sky.",
+    "status": "descartada",
+    "motivo": "proporção 0.74"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/4/0/6/3/1/140631-saworoide-0-230-0-345-crop.jpg?v=3e84b7a70d",
+    "nota": 3,
+    "desc": "Saworoide, the 1999 Tunde Kelani film, is represented by a poster featuring a central figure in white regalia holding a drum, flanked by three other characters in vibrant traditional attire against a radiant backdrop.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10167757182320473",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.researchgate.net/publication/346975050/figure/fig5/AS:968554119692292@1607932705797/Baba-Opalaba-with-one-of-the-chiefs-in-Saworoide-1999-dir-Tunde-Kelani.ppm",
+    "nota": 6,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3114858963655693930",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/237-vodka-lemon-2003": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "oa/238-chand-kilo-khorma-baraye-marasem-e-tadfin-2006": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/23363/cache-15432-1745489768/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a stark black-and-white frame from Saman Salur’s 2006 film, a man in a fur hat gazes downward as a woman’s inverted face and outstretched hand loom above him, evoking the somber tone of Chand Kilo Khorma Baraye Marasem-e Tadfin.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjUxNjA3ZGYtM2E3ZS00NzcxLWE3YzYtMGI5MDA0NzY2ODFjXkEyXkFqcGc@._V1_QL75_UY207_CR11,0,140,207_.jpg",
+    "nota": 0,
+    "desc": "The movie poster for \"Chand Kilo Khorma\" features a bald man in a black and white checkered shirt standing prominently, with smaller images of other characters and a fiery background, all set against a white backdrop with text in what appears to be Arabic.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZWE3YTMzZWUtNzM0OC00MTQ1LTgzMGUtYTljNTkzNGQxNWUwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A solitary figure stands beside a bicycle on a desolate, snow-dusted road, evoking the somber atmosphere of Saman Salur’s 2006 film “Chand Kilo Khorma Baraye Marasem-e Tadfin.”",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1000,
+     758
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTIzZjNlMDUtMDUyOC00NmY0LThkY2EtN2Q5MjM0NTQxZTA2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 7,
+    "desc": "Two men, one of them Mohsen Namjou, ride a motorcycle through a barren landscape while carrying a bundle of dates, promoting Saman Salour’s film “A Few Kilos of Dates for a Funeral,” which was screened at Stanford University in 2011.",
+    "status": "descartada",
+    "motivo": "pequena (499x639)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDQ3ZmI3MmYtM2NlNy00NzRiLWE1ZjMtNTQyNzIwNThiZDhkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "Saman Salur’s 2006 film still for “Chand Kilo Khorma Baraye Marasem-e Tadfin” features three solemn figures—Niki Karimi, Mehdi Pakdel, and Samira Hasanpour—framed against a pastoral backdrop with horses, while bold red script and credits overlay the composition.",
+    "status": "descartada",
+    "motivo": "pequena (444x650)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/239-africa-paradis-2006": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMGYxMGQzZjQtMzExYi00NGU4LWI5ZWUtMDhkMGM5Zjg3YmQ2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "A close-up of Sylvestre Amoussou’s intense gaze dominates the poster for his 2006 film Africa Paradis, with hands below clutching European passports against a backdrop of a faded American flag, underscoring the film’s provocative tagline about immigration reversed.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTUyMzg3YmEtNTgxMi00ZjFlLWFlZDItZTJhNzZiYmM2MTg0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The film poster for *L'Orage Africain* features Sylvestre Amoussou at the center in traditional attire, flanked by Eriq Ebouaney and Sandrine Bulteau, with a stormy sky and scenes of conflict below, promoting the 2006 film by the director of *Africa Paradis*.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/38943/cache-31228-1745490325/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a formal office setting from the 2006 film Africa Paradis, Sylvestre Amoussou stands beside a desk where another man in uniform sits, with a national flag and a lion statue visible in the background.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://gbaike-image.cdn.bcebos.com/4a36acaf2edda3cc7cd9d1b802b52e01213fb90e34ad/4a36acaf2edda3cc7cd9d1b802b52e01213fb90e34ad_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1",
+    "nota": 7,
+    "desc": "In a tense moment from the 2006 film Africa Paradis, Sylvestre Amoussou stands in uniform, facing two other officers, with a national flag bearing green, yellow, and red stripes visible behind them.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     772,
+     410
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://archiv.hkw.de/i/kJK_JdOr8KHRiNR4V1beId8C9_Yrzl9FLWMfPf16oIA/rs:fit:640:480/bG9jYWw6Ly8vbWVkaWEvYmlsZGVyLzIwMDhfMS9uZXVlc19raW5vX2F1c19hZnJpa2EvYWZyaWthbWVyYS9hZnJpY2FfcGFyYWRpcy5qcGc=.jpg",
+    "nota": 7,
+    "desc": "In a sunlit office adorned with the flag of Benin, Sylvestre Amoussou, seated behind a desk, exchanges a document with a woman in a denim jacket carrying a brown shoulder bag, capturing a moment from the 2006 film Africa Paradis.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     500,
+     332
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/241-uroki-garmonii-2013": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWJmZjY5NWEtNjBkNS00ODIyLTg3MzMtNTQ1OGFiMTJkOTk2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "In a stark, dimly lit room, one boy in a white shirt holds a stack of heavy books while another boy, also in a white shirt, stands behind him with his hands bound above his head against a rough wall, under the title \"HARMONY LESSONS\" and the credit \"A FILM BY EMIR BAIGAZIN\".",
+    "status": "descartada",
+    "motivo": "proporção 0.77"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/103295/image-w1280.jpg?1745491489",
+    "nota": 9,
+    "desc": "In a still from Emir Baigazin’s 2013 film Uroki garmonii, a young man in a dark blazer stands before a weathered mud-brick wall with a wooden window frame, gazing sideways as a barren landscape stretches behind him.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/2/2/1/119221-harmony-lessons-0-230-0-345-crop.jpg?v=a8b482981b",
+    "nota": 3,
+    "desc": "A shirtless young boy with a solemn expression stands against a plain wall beneath the title \"HARMONY LESSONS,\" evoking the mood of Emir Baigazin’s 2013 film Uroki garmonii.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.berlinale.de/media/filmstills/2013/wettbewerb/20131573_1_ORG.jpg",
+    "nota": 9,
+    "desc": "In a stark, concrete room from the 2013 film *Uroki garmonii* by Emir Baigazin, a man in a blue shirt hands a book to a young boy holding a stack, while another boy stands bound against the wall behind them.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     733
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.asiapacificscreenawards.com/wp-content/uploads/2017/09/harmonylessons04-1280x720.jpg",
+    "nota": 7,
+    "desc": "In a still from Emir Baigazin’s 2013 film Uroki garmonii, a young man in a brown sweater stands by a window, his eyes closed and one hand raised to his face, framed within an oval mirror that reflects a dimly lit room with stacked textiles behind him.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/244-confusion-na-wa-2013": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/pmm48al8DF0JoZK3J4FnNmmGg2e.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1241,
+     657
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://npr-brightspot.s3.amazonaws.com/legacy/sites/kgou/files/201507/ConfusionNawaStill.png",
+    "nota": 7,
+    "desc": "In a still from the 2013 film Confusion Na Wa, Kenneth Gyang stands on a dusty road, dressed in a dark suit and light shirt, looking off-camera with a serious expression as figures walk away in the blurred background.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     659,
+     457
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://media.africasacountry.com/images/2019/9/217266856413.jpg",
+    "nota": 7,
+    "desc": "In a still from the 2013 Kenneth Gyang film Confusion Na Wa, a man with a beard and flat cap smokes a cigarette while standing beside another person whose back is turned.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1150,
+     647
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTQ3MDE3NDkyOV5BMl5BanBnXkFtZTgwMzIyODk4NjE@._V1_.jpg",
+    "nota": 9,
+    "desc": "The 2013 Kenneth Gyang film still for Confusion Na Wa displays a grid of nine character portraits beneath the tagline “THINGS DON’T HAPPEN FOR A REASON THINGS JUST HAPPEN,” with the title “CONFUSION NA WA” boldly printed below.",
+    "status": "descartada",
+    "motivo": "pequena (375x482)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.filmlinc.org/cdn-cgi/image/width=1200%2Cformat=auto%2Cquality=85/https://wp.filmlinc.org/wp-content/uploads/2015/07/Confusion1.jpg",
+    "nota": 7,
+    "desc": "In a sun-drenched, grassy outdoor setting, a man in a brown suit, identified as a character from Kenneth Gyang’s 2013 film Confusion Na Wa, strikes a dynamic, expressive pose with his arms outstretched and a wide, intense grin on his face.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://whatkeptmeup.files.wordpress.com/2021/06/faf19f1c929f531ec7df43f31a6df9f966b934f5.jpg?w=853",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/246-joue-kelbek-2015": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/jn7OORiOpHCy5UmYUcxDTOFRKhZ.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado ar",
+    "status": "aceita",
+    "arquivo": "x1-tmdb.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZjIzNDY4NjYtMmE5Zi00Njg0LWE3ZDQtN2QxZmJmNzYxZGUwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 6,
+    "desc": "A yellow plastic doll floats face down in the blue, tiled water of a swimming pool, beneath the title \"JAHILYA\" and credits for Hicham Lasri’s 2015 film.",
+    "status": "descartada",
+    "motivo": "proporção 0.70"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYjdjNzc1YzgtZDJhMS00M2ExLTkzNjctMzVhNWMyMTQ4ZWUxXkEyXkFqcGc@._V1_QL75_UY281_CR4,0,190,281_.jpg",
+    "nota": 9,
+    "desc": "Joue’ Kelbek, wearing a pink shirt and patterned headscarf, raises her hand in a gesture of warning or refusal while staring intensely forward in a still from Hisham Lasri’s 2015 film *Starve Your Dog*.",
+    "status": "descartada",
+    "motivo": "pequena (188x272)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Hicham_Image.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 7,
+    "desc": "Joue' Kelbek, in a formal black suit and vest with a light tie, stands against a deep blue backdrop, holding a book titled \"Leo Ferre La Solitude,\" his long dark hair framing a serious expression as he looks directly forward.",
+    "status": "descartada",
+    "motivo": "proporção 0.84"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/91508/cache-44646-1745490841/image-w1280.jpg?size=400x",
+    "nota": 7,
+    "desc": "A close-up black and white portrait of Joue' Kelbek, showing his intense gaze and stubble, with a blurred background that emphasizes his serious expression.",
+    "status": "descartada",
+    "motivo": "pequena (400x225)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/3/7/4/3/9/9/374399-headbang-lullaby-0-150-0-225-crop.jpg?v=3f11f8372e",
+    "nota": 2,
+    "desc": "The movie poster for Joue' Kelbek 2015 features a man in a black suit and white shirt, upside down, with a beard and mustache, looking directly at the viewer against a grayish sky background, with Arabic text at the bottom.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "oa/249-fried-barry-2020": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/2YhiTguhKzmPukkxVqT6EFxNT6v.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1251,
+     703
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
  }
 }

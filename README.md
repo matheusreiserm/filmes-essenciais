@@ -1,8 +1,8 @@
 # Filmes Essenciais
 
-Catálogo interativo de onze acervos de 250 filmes cada (França, Japão, Itália, Leste Europeu,
-Língua Alemã, Nórdico, América Latina, Ibérico & Mediterrâneo, Ásia, EUA & Canadá e Britânico &
-Antípodas), com busca, filtros, sorteio e marcações de "visto" e "quero ver".
+Catálogo interativo de doze acervos de 250 filmes cada (França, Japão, Itália, Leste Europeu,
+Língua Alemã, Nórdico, América Latina, Ibérico & Mediterrâneo, Ásia, EUA & Canadá, Britânico &
+Antípodas e Oriente Médio & África), com busca, filtros, sorteio e marcações de "visto" e "quero ver".
 
 Site: https://matheusreiserm.github.io/filmes-essenciais/
 
