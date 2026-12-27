@@ -66,6 +66,7 @@ VOLUME_HINTS: dict[str, dict[str, str]] = {
     # Nome real do JSON (filmes_oriente_africa_250.json) e das pastas do script
     "oriente_africa": {"label": "Vol. XII — Oriente Médio, Cáucaso & África", "default_country": "África / Oriente Médio", "frames_dir": "frames_oriente_africa", "dist_dir": "dist_oriente_africa"},
     "africa": {"label": "Oriente Médio & África Radical", "default_country": "África / Oriente Médio", "frames_dir": "frames_africa", "dist_dir": "dist_africa"},
+    "vanguarda_europeia": {"label": "Vol. XIII — Vanguardas Históricas & Europeias", "default_country": "Europa", "frames_dir": "frames_vanguarda_europeia", "dist_dir": "dist_vanguarda_europeia"},
 }
 
 
@@ -201,7 +202,7 @@ def load_catalog(json_paths: list[Path], base_dir: Path, out_html_dir: Path) -> 
     order_priority = [
         "frances", "franceses", "franca", "japones", "japoneses", "japao", "italiano", "italianos", "italia",
         "leste", "leste_europeu", "sovietico", "alemao", "nordico", "latam", "iberico",
-        "asia", "eua", "britanico", "britanico_antipodas", "oriente_africa", "africa",
+        "asia", "eua", "britanico", "britanico_antipodas", "oriente_africa", "africa", "vanguarda_europeia",
     ]
 
     def sort_key(p: Path) -> tuple[int, str]:

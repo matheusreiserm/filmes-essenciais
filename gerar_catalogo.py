@@ -119,6 +119,12 @@ COLECOES = [
         "cache": BASE_DIR / "cache_tmdb_oriente_africa.json",
         "frames": BASE_DIR / "frames_oriente_africa",
     },
+    {
+        "id": "vg", "nome": "Vanguardas Europeias", "pasta": "v", "prefixo": "vg-", "ancora": "v",
+        "input": BASE_DIR / "filmes_vanguarda_europeia_250.json",
+        "cache": BASE_DIR / "cache_tmdb_vanguarda_europeia.json",
+        "frames": BASE_DIR / "frames_vanguarda_europeia",
+    },
 ]
 
 CJK_CIRILICO = re.compile(r"[Ѐ-ӿႠ-ჿ԰-֏぀-ヿ㐀-鿿가-힯]")

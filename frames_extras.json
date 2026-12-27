@@ -21633,5 +21633,3964 @@
   "consultas": [
    "gratuitas"
   ]
+ },
+ "vg/050-zemlya-1930": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1996.%20%D0%9A%D0%B0%D0%B4%D1%80%20%D0%B8%D0%B7%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%20%D0%97%D0%B5%D0%BC%D0%BB%D1%8F.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "pequena (308x223)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/1996._%D0%9A%D0%B0%D0%B4%D1%80_%D0%B8%D0%B7_%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0_%D0%97%D0%B5%D0%BC%D0%BB%D1%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:1996. Кадр из фильма Земля.jpg",
+    "status": "descartada",
+    "motivo": "pequena (308x223)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Earth_Dovzhenko_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Earth Dovzhenko 1.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Earth_Dovzhenko_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Earth Dovzhenko 2.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/S105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:S105.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/media/W1siZiIsIjExMzAwMSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=5a7fcb75ce38a070",
+    "nota": 7,
+    "desc": "In this still from Aleksandr Dovzhenko’s 1930 film Zemlya, a woman gazes upward with a solemn expression beside a towering sunflower under a vast, cloud-streaked sky.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     866,
+     622
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://silentfilm.org/wp-content/uploads/2020/01/Earth.jpg",
+    "nota": 5,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     719
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogs.iu.edu/establishingshot/files/2022/10/zemlya-1024x744.jpg",
+    "nota": 7,
+    "desc": "In the 1930 Soviet film \"Zemlya\" by Aleksandr Dovzhenko, an elderly man with a white beard lies on his back among a pile of what appear to be apples, his arms crossed over his chest, wearing a white robe and gazing upward with a contemplative expression.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1024,
+     739
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/f4/Zemlya_1930_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 4,
+    "desc": "A man in a blue shirt and hat, identified as Aleksandr Dovzhenko, raises his arm triumphantly against a bright yellow background, with bold red Cyrillic letters spelling “ЗЕМЛЯ” below him.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTRlODJkMzYtZGZiOC00OWI1LTg2ZDUtOGRlMWZiMTExMGY4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A bold Soviet poster for Aleksandr Dovzhenko’s 1930 film Zemlya features a large, intense portrait of a bearded man above a peasant standing beside a white bull, set against stark red and purple fields with Cyrillic text naming Dovzhenko as author-director.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/066-las-hurdes-1933": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/3781/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 3781",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1262,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/I/71rOaAfwBoL._UF1000,1000_QL80_.jpg",
+    "nota": 9,
+    "desc": "A weathered stone shrine from Luis Buñuel’s 1933 film Las Hurdes features a cross atop its roof and a wire-mesh window revealing small religious figures inside, set against a rough, textured wall.",
+    "status": "descartada",
+    "motivo": "proporção 0.79"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmNmNjc4ZmUtMWZkMC00MTUyLThkYjctMGIwOTc4NTBjNmQwXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A stylized poster for Luis Buñuel’s 1933 film Las Hurdes features bold black text against a bright yellow sky, above a rugged, rocky landscape rendered in stark black, ochre, and pink tones.",
+    "status": "descartada",
+    "motivo": "proporção 0.70"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://live.staticflickr.com/74/171899479_1f8caa9aeb.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/5/9/51959-land-without-bread-0-230-0-345-crop.jpg?v=bc3e49cf68",
+    "nota": 3,
+    "desc": "A close-up of a weathered face, partially obscured by the large, textured title \"LAS HURDES\" and the subtitle \"LAND WITHOUT BREAD,\" evokes the stark reality depicted in Luis Buñuel’s 1933 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNWU4NDZjOTEtN2ZmNC00MmJlLTk0ZDctYWY3NGQ1YmQxMjNjXkEyXkFqcGc@._V1_.jpg",
+    "nota": 1,
+    "desc": "An ornate, black-and-white cover for the 1933 Catholic magazine \"HURDES\" features portraits of a woman and a man in a hat, a crown above a dove, and intricate Art Nouveau-style borders.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/093-chronique-d-un-ete-1961": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/2124/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 2124",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1217,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/142-verifica-incerta-1964": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/3/8/7/1/113871-verifica-incerta-disperse-exclamatory-phase-0-230-0-345-crop.jpg?v=99328bee32",
+    "nota": 3,
+    "desc": "A grid of black-and-white film stills from Verifica Incerta (1964–1965) by Gianfranco Baruchello and Alberto Grifi, featuring fragmented scenes with figures in contemplative, dramatic, or surreal poses, interspersed with text such as “DISPERSE EXCLAMATORY PHASE.”",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://socks-studio.com/img/blog/verifica-baruchello-00-c.jpg",
+    "nota": 7,
+    "desc": "A grid of film stills from Verifica incerta (1965) by Alberto Grifi and Gianfranco Baruchello displays fragmented moments including a pink title card dated Rome October 1964 and Paris May 1965, a man in a top hat, a nurse, a train, a car interior, a desert shootout, a restaurant menu, and costumed f",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     800,
+     444
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://quinlan.it/upload/images/2019/12/verifica-incerta-1965-gianfranco-baruchello-alberto-grifi-02.jpg",
+    "nota": 7,
+    "desc": "The black and white photograph captures a moment from the 1965 Italian film \"Verifica incerta,\" featuring Gianfranco Baruchello and Alberto Grifi, with several men in suits gathered in a room that appears to be a police station, surrounded by maps and posters on the walls.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     1055
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://quinlan.it/upload/images/2019/12/verifica-incerta-1965-gianfranco-baruchello-alberto-grifi-01.jpg",
+    "nota": 6,
+    "desc": "In a 1960s Italian film, a stern-looking man in a suit faces a woman with short hair, both standing in a hallway with mirrors and pictures on the walls, capturing a moment of tension between the characters.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     1056
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://socks-studio.com/img/blog/verifica-baruchello-01.jpg",
+    "nota": 4,
+    "desc": "A pink-toned film still from 1965 displays bold, dark text reading “BARUCHELLO E GRIFI” above “VERIFICA IN CERTA,” identifying the creators and title of the work.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     774,
+     599
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/159-anna-1975": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGJlZWVkNDgtMDUzOC00YWI0LTkyODktODY3MWJlNzQ1ZTFiXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a candid black-and-white moment from the 1975 film *Anna* by Alberto Grifi and Massimo Sarchielli, Anna sits smiling between two men, one with a mustache and the other wearing glasses, while another man with curly hair looks on and someone off-frame holds a camera.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     921,
+     460
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZGQxZjdhYzMtZDAyZC00YzliLTk5ZTctMzVhMzM5NzFlZWM3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "A grainy, high-contrast black-and-white close-up shows Anna’s face, partially obscured by dark fabric, with the film’s title and directors Alberto Grifi and Massimo Sarchielli credited below.",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2012/10/article03_large-5.jpg",
+    "nota": 7,
+    "desc": "In this 1975 film still from Anna by Alberto Grifi and Massimo Sarchielli, a man with curly hair and a patterned shirt smiles while embracing a woman who rests her chin on her hand, looking off-camera with a thoughtful expression.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     700,
+     529
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/8/0/7/2/4/80724-anna-1975-0-230-0-345-crop.jpg?v=a1c8771c61",
+    "nota": 3,
+    "desc": "Anna, the central figure in the 1975 film by Alberto Grifi and Massimo Sarchielli, is shown in a grainy, close-up portrait with her name overlaid in stark white letters.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://my.idfa.nl/image-transforms/7dc2008a-051d-4aff-bf9a-a7615060d491/2500.jpeg",
+    "nota": 7,
+    "desc": "In this black-and-white still from the 1975 film *Anna* by Alberto Grifi and Massimo Sarchielli, two individuals with long, curly hair are captured in close proximity, their expressions somber and direct.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     985
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/165-die-artisten-in-der-zirkuskuppel-ratlos-1968": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWE0ZjA4YzYtNjkxMi00MzU0LTlmYTUtY2ZlM2ZmZWY0YTU5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A collage of black-and-white film stills from Alexander Kluge’s 1968 film Die Artisten in der Zirkuskuppel: ratlos features fragmented faces, a circus elephant, and a glowing carousel, evoking a surreal, fragmented narrative.",
+    "status": "descartada",
+    "motivo": "pequena (356x458)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/24820/image-w1280.jpg?1745491922",
+    "nota": 9,
+    "desc": "A woman walks beside a massive elephant, its trunk lowered, in a stark, open space that evokes the unsettling atmosphere of Alexander Kluge’s 1968 film *Die Artisten in der Zirkuskuppel: ratlos*.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZWIyYmE1OGItYzM4ZC00NDdlLWFhYWUtMTljMzQyYTYwMWM3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "A striking film poster for Alexander Kluge’s 1968 “Die Artisten in der Zirkuskuppel: ratlos” features a large, shadowy top hat filled with fragmented, colorful images of performers and faces, looming over a stark black-and-white close-up of a woman’s eye and cheek, with bold red text announcing the ",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.fondazioneprada.org/wp-content/uploads/1-14.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTcwOTc1MTUtMGM1Yi00Y2VjLWI4NDQtNTE1MDQ3MmQzOWU2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 4,
+    "desc": "Inside the vast, dimly lit Zirkuskuppel, the empty seats and draped, ornate ceiling loom over a silent, deserted ring where no performers stand, leaving the space to echo with the quiet absence of the Artisten, as if they too are ratlos beneath the grand, hollow dome.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     544,
+     415
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/176-schatten-der-engel-1976": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/189-rani-radovi-1969": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/FEs0bx6uAHEF3PrdqgtEILmDqj.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado sh",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (78)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.viennale.at/assets/styles/is_archive_landscape_big/public/2020-08/V20raniradovi02.jpg?itok=uD1kvOmA",
+    "nota": 7,
+    "desc": "In a stark black-and-white frame from Želimir Žilnik’s 1969 film Rani radovi, a man with mud-streaked face and damp hair kisses a woman with a braided ponytail, their expressions intimate against a blurred background.",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/7b/Early_Works_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "A shirtless man identified as Rani Radovi from Želimir Žilnik’s 1969 film points a pistol forward, with bold white lettering and a black star above him against a textured, aged background.",
+    "status": "descartada",
+    "motivo": "pequena (230x345)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://harvardfilmarchive.org/public/upload/events/medium/5cf03cf43b4d0.jpg",
+    "nota": 9,
+    "desc": "In a tense outdoor standoff from Želimir Žilnik’s 1969 film Rani radovi, three armed men aim their rifles at a fourth man who kneels with his hands raised in surrender.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     728,
+     546
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.viennale.at/assets/styles/is_landscape_big/public/2020-08/V20raniradovi01.jpg?itok=swW5kSxw",
+    "nota": 7,
+    "desc": "In 1969, a film still from Želimir Žilnik's \"Rani radovi\" captures a dramatic moment with two men standing amidst the flames of a burning car, set against a backdrop of houses and leafless trees.",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.stadtkinobasel.ch/media/pages/film/early-works-rani-radovi/2b25b01411-1789977758/earlyworks_s-295x166-crop.jpg",
+    "nota": 7,
+    "desc": "In a black-and-white still from Želimir Žilnik’s 1969 film Rani radovi, a shirtless man leans close to a woman with tousled hair, their expressions conveying quiet intensity.",
+    "status": "descartada",
+    "motivo": "pequena (295x166)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/202-sult-1966": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/207-jag-ar-nyfiken-en-film-i-gult-1967": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/728/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 728",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/216-o-passado-e-o-presente-1972": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNTM3MTZlNTYtM2U5OC00N2ExLTliYzctMjBkZjQ3ODE3YTYwXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "A close-up of a human eye dominates the frame, with the title \"O Passado e o Presente\" and credit to filmmaker Manoel de Oliveira displayed below on an orange band.",
+    "status": "descartada",
+    "motivo": "pequena (242x400)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://www.ocec.eu/cinemacomparativecinema/images/ccc06/cintra/5.1%20pasado%20y%20presente.jpg",
+    "nota": 7,
+    "desc": "In a warmly lit room filled with ornate furniture and paintings, a woman in a red top and dark skirt stands near a candelabra while a man in a suit watches her from a doorway, capturing a quiet moment from Manoel de Oliveira’s 1972 film O Passado e o Presente.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     770,
+     469
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDhmYTNlMzMtYzA1Ni00YTk4LWFhNDYtZThiMjIzMGQyMWFkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A vibrant yellow rose with a bee perched on its petals is featured below the title \"O Passado e o Presente\" and credits for Manoel de Oliveira’s 1972 film, presented by the Centro Português de Cinema.",
+    "status": "descartada",
+    "motivo": "pequena (450x665)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://harvardfilmarchive.org/public/upload/events/medium_wide/5cf0308005723.jpg",
+    "nota": 8,
+    "desc": "The film still from Oliveira's \"O Passado e o Presente\" features a man in a black suit with glasses and a mustache, flanked by two other individuals - a woman with dark hair and another man with longer hair and glasses - all set against a blurred background with a yellowish tint.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     870,
+     545
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://deeperintomovies.net/journal/image12/pastpresent1.jpg",
+    "nota": 7,
+    "desc": "In a sunlit garden abundant with orange blossoms and fruit-laden trees, a man in a light blue shirt, identified as a character from Manoel de Oliveira’s 1972 film *O Passado e o Presente*, stands holding a plant, his gaze lifted thoughtfully toward the sky.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/233-slnko-v-sieti-1963": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/iZLpyOTYyQf0dcpRty3GjcLQuhs.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado es",
+    "status": "aceita",
+    "arquivo": "x1-tmdb.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/236-konec-srpna-v-hotelu-ozon-1967": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/240-kierion-1968": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/245-les-stances-a-sophie-1971": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/26790/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 26790",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/246-plasticni-isus-1971": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/001-la-folie-du-docteur-tube-1915": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BODQzN2RiMmItYzQxNy00MGZhLTk2NjUtODBiNTk5ZTFlNGU4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A 1915 promotional collage for Abel Gance’s La Folie du Docteur Tube features four stark black-and-white stills: a stern Doctor Tube at his cluttered lab bench, a woman in a metallic helmet laughing maniacally, a figure in dark robes bent over a table, and a person trapped behind vertical bars.",
+    "status": "descartada",
+    "motivo": "proporção 0.81"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/111036/image-w856.jpg?1745491747",
+    "nota": 4,
+    "desc": "",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     841,
+     482
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/9/4/127594-the-madness-of-dr-tube-0-230-0-345-crop.jpg?v=0a6f9abbcd",
+    "nota": 3,
+    "desc": "Dr. Tube, in a white robe and cap, stares wildly with his mouth agape, embodying the manic energy of Abel Gance’s 1915 film *The Madness of Dr. Tube*.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/Jw5g9yh8_TY/maxresdefault.jpg",
+    "nota": 3,
+    "desc": "Doctor Tube, from Abel Gance’s 1915 film, stares wildly with a grotesque grin, his bald head and wrinkled face contorted in maniacal glee as he sits amid ornate, cluttered surroundings.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=2040353834024838",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/002-thais-1917": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thais%20Bragaglia%201917%2004.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "pequena (394x261)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Thais_Bragaglia_1917_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 01.jpg",
+    "status": "descartada",
+    "motivo": "pequena (200x266)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Thais_Bragaglia_1917_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 02.jpg",
+    "status": "descartada",
+    "motivo": "pequena (247x320)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Thais_Bragaglia_1917_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 03.jpg",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Thais_Bragaglia_1917_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 04.jpg",
+    "status": "descartada",
+    "motivo": "pequena (394x261)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Thais_Bragaglia_1917_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 05.jpg",
+    "status": "aceita",
+    "arquivo": "x1-commons.jpg",
+    "conferida": true,
+    "tamanho": [
+     709,
+     528
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Thais_Bragaglia_1917_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais Bragaglia 1917 06.jpg",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Thais1917Italy_02.jpg/1280px-Thais1917Italy_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 02.jpg",
+    "status": "aceita",
+    "arquivo": "x2-commons.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     911
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Thais1917Italy_03.jpg/1280px-Thais1917Italy_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 03.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Thais1917Italy_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 04.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Thais1917Italy_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 05.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Thais1917Italy_06.jpg/1280px-Thais1917Italy_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 06.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Thais1917Italy_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 07.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Thais1917Italy_08.jpg/1280px-Thais1917Italy_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 08.jpg",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Thais1917Italy_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Thais1917Italy 09.jpg",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/003-el-dorado-1921": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.gaumont.com/sites/com/files/styles/width_480/public/2023-02/AFF_969_ElDorado.jpg.webp?itok=tEiV_nYt",
+    "nota": 5,
+    "desc": "A woman with elaborate headwear and traditional clothing leans over a sleeping child, with a background featuring a horse and riders amid a reddish sky, evoking a sense of adventure and mystery associated with the legend of El Dorado.",
+    "status": "descartada",
+    "motivo": "pequena (449x610)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/39085/image-w1280.jpg?1745490239",
+    "nota": 9,
+    "desc": "In this still from Marcel L'Herbier’s 1921 film El Dorado, a man in a light suit stands between two women—one veiled and holding a bouquet, the other peering from behind a pillar with heavy makeup and a dark, patterned gown—against a backdrop of ornate, Arabic-inscribed architecture.",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (48)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/F9gjQDGjh3Q/sddefault.jpg",
+    "nota": 6,
+    "desc": "A woman with dramatic, swirling makeup and large earrings, likely from Marcel L'Herbier’s 1921 film El Dorado, leans forward against a dark background, her expression intense and stylized.",
+    "status": "descartada",
+    "motivo": "pequena (459x436)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMTU5MTk4NzIyNV5BMl5BanBnXkFtZTgwMzYzNTYwMjE@._V1_.jpg",
+    "nota": 5,
+    "desc": "A stylized poster for Marcel L’Herbier’s 1921 film El Dorado features a woman in an ornate black-and-white floral gown and green hat, posed dramatically against a bold red background with the film’s title above and the Gaumont logo below.",
+    "status": "descartada",
+    "motivo": "pequena (331x475)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://medias.unifrance.org/medias/105/79/85865/format_page/el-dorado.jpg",
+    "nota": 5,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/009-ballet-mecanique-1924": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYzNhMjQ2MWItYzdiYi00ZjU0LThmMjYtNDUzZGRkMGFiZTk5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "A vintage black-and-white photograph of two women with styled hair and expressive faces, overlaid with bold text referencing Fernand Léger's \"Ballet Mécanique\" and related musical analysis by George Antheil.",
+    "status": "descartada",
+    "motivo": "proporção 0.73"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/2063/image-w1280.jpg?1745491879",
+    "nota": 9,
+    "desc": "A stark, grainy close-up from Fernand Léger and Dudley Murphy’s 1924 Ballet mécanique features a woman’s face with heavy, stylized makeup, her expression fixed and intense, while another face and a hand with a tattoo intrude from the edges, creating a fragmented, mechanical composition.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.nypl.org/scout/_next/image?url=https%3A%2F%2Fdrupal.nypl.org%2Fsites-drupal%2Fdefault%2Ffiles%2Fstyles%2Fmax_width_960%2Fpublic%2F2023-02%2Funnamed%2520%25287%2529_0.jpg%3Fitok%3DA1plzmPJ&w=3840&q=90",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/FMZxu9l0E3E/maxresdefault.jpg",
+    "nota": 6,
+    "desc": "A distorted, overlapping montage of a woman’s face with wide, staring eyes and a grin, characteristic of the avant-garde visual style in Fernand Léger and Dudley Murphy’s 1924 film Ballet mécanique.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmcolors.org/wp-content/uploads/2017/08/EYE_FLM11274_KOP26907_BalletMecanique_FernandLeger_DudleyMurphy_1924_HandTinting_OS_IMG_0159.jpg",
+    "nota": 4,
+    "desc": "The film strip shows a 1924 abstract animation featuring two men in bowler hats and mustaches, one with a curly black hairdo, dancing in front of a house with a picket fence, while a dog barks in the background.",
+    "status": "descartada",
+    "motivo": "proporção 0.92"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/012-emak-bakia-1926": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/30032/image-w1280.jpg?1745489962",
+    "nota": 8,
+    "desc": "In this still from Man Ray’s 1926 film Emak-Bakia, a person peers through a mechanical device whose lens is overlaid with a surreal, disembodied eye.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/0/4/1/2/1/104121-emak-bakia-0-230-0-345-crop.jpg?v=25791e16e7",
+    "nota": 2,
+    "desc": "A triptych film strip from Man Ray’s 1926 experimental film Emak-Bakia features three sequential close-ups of a woman with dark curls and bold makeup, her expression shifting subtly across the frames, with the film’s title handwritten in cursive over the middle panel.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZDg0MTlmNzctZmIwYi00OTMzLTk0NzQtYWMyN2Q2YzYzZjNkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "In this still from Man Ray’s 1926 film Emak-Bakia, a woman sits at a table applying lipstick while gazing into a mirror, her patterned robe and the lace-covered surface adding texture to the quiet, intimate moment.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     766,
+     576
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://ww2.kqed.org/app/uploads/sites/2/2020/01/ManRay_EMAK_web.jpg",
+    "nota": 6,
+    "desc": "A stark, high-contrast still from Man Ray’s 1926 film Emak-Bakia features the dark, sweeping scroll of a string instrument dominating the left, juxtaposed with abstract geometric blocks and dice arranged on a textured surface.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     968
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.manray.net/assets/img/paintings/emak-bakia.jpg",
+    "nota": 6,
+    "desc": "A wooden sculpture resembling a violin scroll with a lock of blonde hair emerging from its side, mounted on a simple base, evoking the surreal aesthetic of Man Ray’s 1926 film Emak-Bakia.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/015-l-etoile-de-mer-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://d7hftxdivxxvm.cloudfront.net/?height=627&quality=85&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2Fm9o_dGC9ZvrLbrkeFjSkKA%2Fnormalized.jpg&width=800",
+    "nota": 3,
+    "desc": "In this striking 1928 Man Ray film still, a man lies on a bed, his hands bound by ropes, holding a knife as he appears to cut through a superimposed starfish-like shape.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/1tVpqQVXIcs/maxresdefault.jpg",
+    "nota": 2,
+    "desc": "A starfish is centered against a dark background, overlaid with the French text “belle, belle comme une fleur de verre,” evoking the surreal aesthetic of Man Ray’s 1928 film L’Étoile de mer.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/csEDMzs3SXo/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AG-BIACsAOKAgwIABABGGIgYihiMA8=&rs=AOn4CLDAE8AjYzpn1LzPZ6h_iykDzcbYfg",
+    "nota": 2,
+    "desc": "A close-up of a starfish, its spiny arms intertwined, evoking the surreal and tactile imagery from Man Ray’s 1928 film L’Étoile de mer.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/kL_uhfn-gDQ/maxresdefault.jpg",
+    "nota": 5,
+    "desc": "A hand in L'Étoile de mer (1928) holds a starfish over a comb resting on a forearm, creating a surreal juxtaposition of objects.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     960,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=2592784610953245",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/017-brumes-d-automne-1929": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZTI3ODg2YmQtZTA0MC00YTc1LWEyYjgtZGJlMmU5NGE4YTEyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 8,
+    "desc": "A somber close-up of a woman with dark, wavy hair and heavy-lidded eyes gazes forward beneath the title \"BRUMES D'AUTOMNE,\" identified as a 1928 black-and-white film by Dimitri Kirsanoff.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/Brumes_d%27automne_%281929%29.webm/500px-Brumes_d%27automne_%281929%29.webm.jpg",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "pequena (498x386)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/8/5/3/0/1/85301-autumn-mists-0-600-0-900-crop.jpg?v=aaa633471b",
+    "nota": 3,
+    "desc": "A close-up of a woman with dark, expressive eyes and curly hair, her face framed by the title \"Brumes d'Automne\" in a soft, ethereal style characteristic of Dimitri Kirsanoff’s 1929 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/5y/0p/6c/5q/jeL3e1bmpjf81B6hyzCFEtL2ycj-1200-1200-675-675-crop-000000.jpg?v=f5fd743892",
+    "nota": 4,
+    "desc": "A woman with curly hair, likely from Dimitri Kirsanoff’s 1929 film Brumes d’automne, gazes solemnly forward, her face softly lit against a dark, textured background.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/gk8o_czJnRA/maxresdefault.jpg",
+    "nota": 3,
+    "desc": "A misty, monochrome landscape from Dimitri Kirsanoff’s 1929 film Brumes d’Automne features silhouetted autumn leaves in the foreground and ghostly trees fading into fog, with the film’s title and descriptors overlaid in bold white text.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/018-les-mysteres-du-chateau-de-de-1929": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancien%20pont%20suspendu%20de%20Bonpas.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (36)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://gagosian.com/media/images/gallery/news/2020/man-ray-mysteries-chateau-du-de-exhibition-tour-san-francisco/OqIZqz2JPdKD_300x300.jpg",
+    "nota": 6,
+    "desc": "Man Ray stands inside a large circular frame in a still from his 1929 film Les Mystères du château de Dé, holding a camera as if capturing the moment himself.",
+    "status": "descartada",
+    "motivo": "pequena (300x242)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/V6bSygUuU9o/hqdefault.jpg",
+    "nota": 5,
+    "desc": "A hand holds two dice, one showing six dots and the other showing five, in a still from Man Ray’s 1929 film Les Mystères du château de Dé.",
+    "status": "descartada",
+    "motivo": "pequena (453x295)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://www.dreamideamachine.com/web/wp-content/uploads/2020/01/0011.jpg",
+    "nota": 2,
+    "desc": "A surreal still life by Man Ray features a giant cello scroll looming over geometric blocks and dice, evoking the enigmatic atmosphere of the Mystères du Château de Dé at Villa Noailles, associated with Marie-Laure de Noailles.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://gagosian.com/media/images/exhibitions/2020/man-ray-the-mysteries-of-chateau-du-de/nWIBLMBjBu39_2400x2400.jpg",
+    "nota": 6,
+    "desc": "A bare foot presses down on an open book lying on a dark surface, with a starfish resting nearby, evoking a surreal moment from Man Ray’s 1929 film *Les Mystères du château de Dé*.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     994
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cinemapublic.ca/wp-content/uploads/2024/04/Chateau_00130450_%C2%A9Man-Ray-2015-Trust-_-ADAGP-Paris-2023-scaled.jpeg",
+    "nota": 6,
+    "desc": "In a stark, sunlit room from Man Ray’s 1929 film *Les Mystères du château de Dé*, four figures in robes lie prone on the floor, intently focused on oversized dice and an open book, their faces obscured by masks or shadows, evoking a ritualistic stillness.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/019-rien-que-les-heures-1926": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/b1/Rien_que_les_heures.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 9,
+    "desc": "The title \"Rien que les heures\" is fragmented across overlapping, angled panels in a dynamic, abstract composition characteristic of Alberto Cavalcanti’s 1926 film.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1024,
+     788
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/36402/image-w1280.jpg?1745490273",
+    "nota": 9,
+    "desc": "A dense, surreal collage of overlapping human eyes and fragmented faces, some peering through spectacles, evokes the avant-garde visual language of Alberto Cavalcanti’s 1926 film Rien que les heures.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDUwYmJjMmYtYjc1NS00OTRmLTg4MTEtOTFlNDE2MzBjZDEzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "A promotional poster for Alberto Cavalcanti’s 1926 film Rien que les heures features bold white text against a black background, with a sepia-toned still below showing fragmented, overlapping architectural lines and faint lettering, framed by a banner identifying it as part of a silent cinema anthol",
+    "status": "descartada",
+    "motivo": "proporção 0.74"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgk-OZAutKNunoKCrCCWcywlq4kW1tWh1BBZdAnq0gWAF6BC4Qx1QvcjMpWwoa7EKOFR0xSVXpnhzfWsQTq2amLtLsh5uDdW2jTb6HzEzl1J4NpYRRnQHTYJHHucF5fD8RjfKdVPdp1fyo/s1600/Title+1-1.jpg",
+    "nota": 7,
+    "desc": "A fragmented, geometric composition from Alberto Cavalcanti’s 1926 film Rien que les heures displays the title’s letters scattered across intersecting lines, with the English translation “Nothing but Time” overlaid at the bottom.",
+    "status": "descartada",
+    "motivo": "pequena (468x468)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://mimichootings.wordpress.com/wp-content/uploads/2017/10/cavalcanti5.jpg?w=516&h=392",
+    "nota": 3,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/021-de-brug-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGI3NGZjMzItM2Q2Zi00MjY5LTkxNzYtODQ0ZDJjNTVmN2IxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A man in a cap speaks into a telephone receiver inside a control room, with a high-angle view of the steel structure of De Brug above, from Joris Ivens’ 1928 film.",
+    "status": "descartada",
+    "motivo": "proporção 0.69"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://peterbosma.info/wp-content/uploads/2019/09/Brug_Ivens-1.jpg",
+    "nota": 7,
+    "desc": "A towering steel truss bridge, captured in a dramatic low-angle shot from Joris Ivens’ 1928 film *De brug*, dominates the frame with its intricate lattice of girders and rivets against a pale sky.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     568,
+     425
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMzRmNmZiOWQtYmJjZC00MGM1LWFmMjQtNWQ1MjZlYmUwMjQ3XkEyXkFqcGc@._V1_QL75_UX291_.jpg",
+    "nota": 9,
+    "desc": "A lone figure walks along the central path of De brug, framed by the stark steel trusses of the bridge’s interior in Joris Ivens’ 1928 film.",
+    "status": "descartada",
+    "motivo": "pequena (290x217)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/28733/image-w1280.jpg?1745489923",
+    "nota": 9,
+    "desc": "The black and white still from Joris Ivens' 1928 film \"De brug\" (The Bridge) captures a dramatic upward view of a metal suspension bridge, showcasing its intricate network of beams and cables against a backdrop of water and sky.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDI4NmE0MWYtMWMyYy00YzQ3LThjODItNGZjNzBmNTg5MDk3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A steam train crosses a steel truss bridge, its plume of smoke billowing against a hazy city skyline featuring a prominent church spire, capturing a moment from Joris Ivens’ 1928 film De brug.",
+    "status": "descartada",
+    "motivo": "proporção 0.77"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/022-etudes-sur-paris-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNjNiNzJjZmEtZjM5My00NGY4LWExZTAtMTk0NDk4MWRlNTE2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A collage of black-and-white views from André Sauvage’s 1928 film *Études sur Paris* features the Eiffel Tower shrouded in mist, a winged statue overlooking the city, Notre-Dame beside the Seine, a bridge spanning the river, a close-up of ornate architecture, and a lone figure walking down a quiet s",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://laboutique.carlottafilms.com/cdn/shop/products/ETUDES_SUR_PARIS_01_-_Copie.jpg?v=1701680420",
+    "nota": 7,
+    "desc": "A black-and-white film still from André Sauvage’s 1928 Études sur Paris shows a Parisian building facade dominated by a giant advertisement for Savon Cadum featuring a smiling baby’s face.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     963
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.pavillon-arsenal.com/data/visites_2d70c/fiche/10946/colonne_visuel_cine_concert_-_v3_d597b.jpg",
+    "nota": 3,
+    "desc": "A yellow poster advertises a 2020 ciné concert of André Sauvage’s 1928 film Études sur Paris, featuring a silhouette of the Zouave statue against a hazy Paris skyline, with details for a performance at the Pavillon de l’Arsenal.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ebayimg.com/images/g/I18AAOSwN45gxnV~/s-l1200.jpg",
+    "nota": 3,
+    "desc": "A DVD case for André Sauvage’s 1928 film Études sur Paris rests on a wooden surface, its cover displaying a collage of black-and-white Parisian views including the Eiffel Tower, Notre-Dame, and a lone figure walking down a street.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://laboutique.carlottafilms.com/cdn/shop/products/ETUDES_SUR_PARIS_04.jpg?v=1701680420",
+    "nota": 7,
+    "desc": "A dilapidated, circular floating bathhouse labeled \"BAINS CHAUDS\" sits moored on the Seine in Paris, its broken windows and weathered facade captured in a still from André Sauvage’s 1928 film Études sur Paris.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     963
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/024-la-tour-1928": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20Eiffel21..jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOWJlMTcxYTctYzljNy00NjFiLWIxYTktYzYxNTY2M2RiMzJkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "The black and white photograph captures a dramatic upward view of La Tour Eiffel, as seen in René Clair's 1928 film, with the iconic tower's lattice structure dominating the frame against a stark, monochromatic sky.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     758,
+     558
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/42550/cache-32273-1745490374/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "The iconic Eiffel Tower stands tall against a cloudy sky in this 1928 film still from René Clair's \"A Day at the Eiffel Tower,\" showcasing the tower's intricate metal structure and its majestic presence in Paris.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDIwNzcwYTctYWI4MS00OGY0LTk2N2EtNGQ2MjIxOTE2OTBiXkEyXkFqcGc@._V1_.jpg",
+    "nota": 6,
+    "desc": "The 1928 René Clair film still depicts a sepia-toned cityscape with four prominent towers, likely representing the tour mentioned in the title, set against a backdrop of smaller buildings and a clear sky.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmI3YmQ4ZWMtNTg4Yi00NTJiLWE4NzctNDMyNjU0ZjgzMGU0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for René Clair's 1928 film \"La Tour\" features a sepia-toned design with a man's face, likely the protagonist, emerging from a background of geometric patterns and text, creating a surreal and artistic composition.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.cinematheque.fr/henri_img/films/528x396/47521.jpg",
+    "nota": 7,
+    "desc": "The black and white photograph captures a dramatic upward view of La Tour Eiffel, with its iconic lattice structure dominating the frame and two prominent rectangular buildings visible at its peak, set against a stark white sky.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/025-la-zone-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmMyZjJiYjQtMmJjMS00ZTM4LTk3NjUtMTBkZWI4ODI5MTgzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A young boy with a wide, toothy grin and a tilted hat, his face smudged with dirt, appears in a still from Georges Lacombe’s 1928 film La Zone.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     960,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNzg2MDE4OTA1N15BMl5BanBnXkFtZTgwOTQzNTA0MzE@._V1_QL75_UY207_CR72,0,140,207_.jpg",
+    "nota": 9,
+    "desc": "In the 1928 French film \"La Zone\" by Georges Lacombe, a woman in a 1920s-style hat sits on a hillside while a man stands beside her, both gazing into the distance at a smoky, forested landscape.",
+    "status": "descartada",
+    "motivo": "pequena (140x207)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGI0Mjg3ZWUtZTAxNy00OGQ5LWE0M2YtYTBhZGNkMjBhYTkzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A black screen displays white text announcing the 1928 film \"La Zône,\" subtitled \"Au Pays des Chiffonniers,\" with direction credited to Georges Lacombe.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1030,
+     671
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BN2MzODdlZDctZmViYS00YWRhLTlkOWMtYjJjY2Q0YjlhOTU3XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In the 1928 film \"La Zone,\" Georges Lacombe is depicted rummaging through a large metal trash can, surrounded by scattered refuse on the ground, likely portraying his character's struggles during the Great Depression.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     768,
+     576
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.sheffdocfest.com/sites/default/files/publication/e0db1258-0b44-4175-8c34-071094a9bd9f.jpeg",
+    "nota": 7,
+    "desc": "In a 1928 film still from \"La Zone,\" Georges Lacombe sits cross-legged on the ground, surrounded by baskets and debris, amidst wooden structures and a weathered wall, embodying the gritty atmosphere of the era.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     999
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/026-la-pieuvre-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BY2VhOTQ0ZjUtMjU1NS00ZWY4LTg2NWEtMmE5MzIzODkwM2MzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In this still from Jean Painlevé’s 1928 film La Pieuvre, an octopus drapes its textured, suction-cupped tentacles over a human skull, its eye fixed in eerie proximity to the bone.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     900,
+     670
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/9/3/2/5/6/93256-the-octopus-0-600-0-900-crop.jpg?v=076b3f9d4a",
+    "nota": 2,
+    "desc": "A close-up of an octopus’s textured body and tentacle dominates the frame, with the title “LA PIEUVRE” and credit “Film de JEAN PAINLEVÉ” printed below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://en.khm.de/d5db97f93b24aa5f1f0ac0ced56142f8.left/snapshot_left.jpg?v=2",
+    "nota": 7,
+    "desc": "In this striking black and white film still from Jean Painlevé's 1928 documentary \"La Pieuvre,\" an octopus is seen resting on a rocky surface, its tentacles splayed out and adorned with numerous suction cups, creating a mesmerizing display of marine life.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5d/La_Pieuvre_%281928%29.webm/1280px-La_Pieuvre_%281928%29.webm.jpg",
+    "nota": 7,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/96362/image-w1280.jpg?1745491238",
+    "nota": 9,
+    "desc": "A close-up from Jean Painlevé’s 1928 film La Pieuvre reveals the textured, suction-cup-covered tentacles of an octopus against a dark background.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     633
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/027-regen-1929": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regen%201929.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "pequena (317x239)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/media/W1siZiIsIjExMzAyMyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=6a0a0409641068ba",
+    "nota": 7,
+    "desc": "A dense, high-angle view of a crowd sheltering under numerous umbrellas, capturing the atmospheric essence of Joris Ivens and Mannus Franken’s 1929 film Regen.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNmRkNDE3MDItZDE5Yi00YWJmLTkzOWEtMGIyZTAyNTA5MjkyXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A black-and-white film still from \"Regen\" (1929) by Joris Ivens and Mannus Franken shows a crowd of people huddled under umbrellas, viewed from above, with the title and credits overlaid.",
+    "status": "descartada",
+    "motivo": "proporção 0.71"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjZkN2FiNzctMjZjZS00YmZlLWFkZGItM2VlN2U0MDdkZjQzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A silhouetted figure holding an umbrella stands in the rain, captured in a stark, grainy black-and-white frame from Joris Ivens and Mannus Franken’s 1929 film Regen.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     721
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWRmMzAyZTktOGU3MS00MDI5LThhZGEtNjBmMDVjOWZkOTBiXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A dense crowd of people, many holding umbrellas, moves through a wet urban street in a still from the 1929 film Regen by Joris Ivens and Mannus Franken.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1080,
+     811
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sabzian.be/sites/default/files/Regen.jpeg",
+    "nota": 7,
+    "desc": "A high-angle view captures a dense crowd in the rain, their light-colored umbrellas forming a stark, geometric pattern against the dark street, a signature shot from Joris Ivens and Mannus Franken’s 1929 film Regen.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/028-images-d-ostende-1929": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.avilafilm.be/sites/default/files/styles/header_thumb/public/2021-03/Imagedostende_1.2.1.jpeg?itok=rksr-mmW",
+    "nota": 4,
+    "desc": "A dark cat with glowing eyes stands alone on a light, textured surface in a still from Henri Storck’s 1929 film about Ostende.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     675
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/3/7/1/1/7/137117-scenes-of-ostend-0-230-0-345-crop.jpg?v=24f095f077",
+    "nota": 0,
+    "desc": "Henri Storck’s 1929 film still shows a woman in a vintage swimsuit strolling along the Ostende shoreline, with the sea behind her and text identifying the work as part of “Images d’Ostende.”",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/36842/image-w1280.jpg?1745490159",
+    "nota": 6,
+    "desc": "A woman in a 1929 Ostende swimsuit stands with arms outstretched before beach hut 173, a flag with a star flying above, as other numbered huts line the shore in Henri Storck’s film still.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.centrepompidou.fr/media/picture/8a/0e/8a0e6ad732a6084dc9ef1da55e73ffa6/thumb_large.jpg",
+    "nota": 4,
+    "desc": "A solitary black cat with glowing eyes sits upright in a vast, bright expanse of snow, captured in a still from Henri Storck’s 1929 film Images d’Ostende.",
+    "status": "descartada",
+    "motivo": "proporção 1.15"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cinematek.myshopify.com/cdn/shop/products/Oostende19301_2048x.jpg?v=1605627007",
+    "nota": 4,
+    "desc": "A vintage racing car speeds along a coastal road in Ostende, captured in a 1929 film still by Henri Storck, with a spectator’s legs visible in the foreground and a line of utility poles receding into the distance.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     1012
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/031-douro-faina-fluvial-1931": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://iffr.com/en/wp-content/uploads/sites/2/2024/05/574dbbe7-7968-46e5-9fd8-007f42ec37d0-1.jpg?image-crop-positioner-ts=1717178428",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNzhlNjBiZGQtNTY5My00OTI4LWIxMDgtNWE5NzA0YTkzODJjXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Manoel de Oliveira's 1931 film \"Douro, Faina Fluvial\" features a small wooden boat with three sails on a yellowish background, surrounded by text in Portuguese describing the film's cast and crew.",
+    "status": "descartada",
+    "motivo": "pequena (467x616)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://silentsplease.wordpress.com/wp-content/uploads/2015/02/06-douro-faina-fluvial-1931-manuel-de-oliveira-water-ripples-2.gif",
+    "nota": 6,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "pequena (400x300)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/0/0/0/5/1/100051-working-on-the-douro-river-0-600-0-900-crop.jpg?v=a67a5d2cd2",
+    "nota": 3,
+    "desc": "A traditional Douro riverboat with a single sail, featured in Manoel de Oliveira’s 1931 film Douro, Faina Fluvial, is silhouetted against a pale background with its title printed below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/20581/cache-13404-1745489696/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "A stark, low-angle view from beneath a bridge’s dark, geometric underbelly reveals the hazy, terraced slopes of the Douro riverbank, evoking the industrial and natural textures captured in Manoel de Oliveira’s 1931 film Douro, Faina Fluvial.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/034-misere-au-borinage-1933": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/media/W1siZiIsIjExMzAyNCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDUxMng1MTJcdTAwM2UiXV0.jpg?sha=bc9abfe0b4e6db0f",
+    "nota": 7,
+    "desc": "In a stark black-and-white frame from Joris Ivens and Henri Storck’s 1933 film *Misère au Borinage*, weary women in headscarves hunch over a mound of coal, their faces etched with exhaustion as they sift through the dark rubble under the shadow of an industrial structure.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     512,
+     344
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/52afa15ce4b042c7f0089b22/1409238625648-HKWMBK6J3IPNTODNVXR3/image-asset.jpeg",
+    "nota": 7,
+    "desc": "In a stark black-and-white frame from *Misère au Borinage* (1933), miners including figures associated with Joris Ivens and Henri Storck labor through a chaotic, water-swept environment, their forms bent under the weight of toil and hardship.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmfestival.cdn.amplifydigital.be/https%3A%2F%2Fwww.filmfestival.be%2Fvolumes%2Ffiona%2F17e0c0a1-99b3-43e2-9967-c84832836b47.jpeg%3Fv%3D1677600987?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=598&q=80&w=1282&s=09f8c92822c614cee9421b586f3c0268",
+    "nota": 8,
+    "desc": "In a stark, dilapidated room from Joris Ivens and Henri Storck’s *Misère au Borinage*, two young boys sit solemnly on a chair, surrounded by peeling walls, a cluttered bed, and a table holding potatoes and meager kitchenware, capturing the grim reality of poverty.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     597
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://my.idfa.nl/image-transforms/930c822e-d2bc-479e-92da-c0fa58087731/2500.webp",
+    "nota": 7,
+    "desc": "In a stark, sparsely furnished room from the 1933 film *Misère au Borinage* by Joris Ivens and Henri Storck, a woman tends to a baby in a cradle while a small child stands nearby, capturing the quiet hardship of daily life.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/24456/cache-16295-1745489800/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a stark, smoke-choked landscape from Joris Ivens and Henri Storck’s *Misère au Borinage* (1933), men in dark coats and caps laboriously shovel coal from a steaming pile beside a hulking industrial structure.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/045-zvenigora-1928": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BB%D0%B0%D0%BA%D0%B0%D1%82%20%D0%BA%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%83%20%C2%AB%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%B0%C2%BB%20%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%2C%20%D0%95%D0%B2%D1%81%D1%82%D0%B0%D1%84%D1%8C%D0%B5%D0%B2%29.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "proporção 0.66"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/%D0%9F%D0%BB%D0%B0%D0%BA%D0%B0%D1%82_%D0%BA_%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%83_%C2%AB%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%B0%C2%BB_%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%2C_%D0%95%D0%B2%D1%81%D1%82%D0%B0%D1%84%D1%8C%D0%B5%D0%B2%29.jpg/1280px-%D0%9F%D0%BB%D0%B0%D0%BA%D0%B0%D1%82_%D0%BA_%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%83_%C2%AB%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%B0%C2%BB_%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%2C_%D0%95%D0%B2%D1%81%D1%82%D0%B0%D1%84%D1%8C%D0%B5%D0%B2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Плакат к фильму «Звенигора» (Воронов, Евстафьев).jpg",
+    "status": "descartada",
+    "motivo": "proporção 0.66"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/I/A1uD4FLHC0L._AC_UF894,1000_QL80_.jpg",
+    "nota": 9,
+    "desc": "A black-and-white film still from Alexander Dovzhenko’s 1928 Zvenigora features a man in a cap and rugged coat gazing intently forward, set against a barren landscape with the film’s title and director’s name prominently displayed below.",
+    "status": "descartada",
+    "motivo": "proporção 0.70"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/%D0%9F%D0%BB%D0%B0%D0%BA%D0%B0%D1%82_%D0%BA_%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%83_%C2%AB%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%B0%C2%BB_%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%2C_%D0%95%D0%B2%D1%81%D1%82%D0%B0%D1%84%D1%8C%D0%B5%D0%B2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 4,
+    "desc": "",
+    "status": "descartada",
+    "motivo": "proporção 0.66"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://us.mrbongo.com/cdn/shop/products/MRBDVD035-ZVENIGORA-FRONT_1024x1024.jpg?v=1579944932",
+    "nota": 7,
+    "desc": "A DVD case for Alexander Dovzhenko’s 1928 film Zvenigora stands upright against a white textured wall, featuring a black-and-white still of a man in a cap and a bold green lower panel with the title.",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (36)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGExNTcwMDQtZWQzZC00YTYwLThkY2MtZjBiMWNmYWEzYzYxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The 1928 film poster for Zvenigora by Oleksandr Dovzhenko features a stylized, layered composition with a giant face looming over figures including a man in a cap, a bearded elder pointing forward, and muscular workers, all rendered in bold yellow, green, and blue tones with dynamic diagonal lines.",
+    "status": "descartada",
+    "motivo": "pequena (482x700)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/6/8/5/1/8/68518-zvenyhora-0-230-0-345-crop.jpg?v=d487926263",
+    "nota": 3,
+    "desc": "A stylized portrait of a woman from Oleksandr Dovzhenko’s 1928 film Zvenigora, adorned with an ornate headdress and layered necklaces, flanked by two green-clad figures in dynamic poses, with the film’s title emblazoned below.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/055-la-perle-1929": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.cinematek.be/film-uploads/la-perle-restored/_largeImg/379826/LAPERLE_1.48.1.webp",
+    "nota": 7,
+    "desc": "A black and white still from the 1929 film \"La Perle\" by Henri d'Ursel shows a woman lying on her back with her eyes closed, her hands gently touching her face, against a dark background.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     898
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOWQ0OTU4ZTItYTYxOC00ODhiLWJkYzYtOTM3ZWU5MDViMzA5XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg",
+    "nota": 8,
+    "desc": "In a dimly lit room from the 1929 film La Perle, three figures are gathered around a table, with one woman seated apart, while the title card below credits Georges Hugnet as the director.",
+    "status": "descartada",
+    "motivo": "pequena (190x274)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/K0K4vQgzYXA/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHOBIACwAOKAgwIABABGGogaihqMA8=&rs=AOn4CLDJnO9aFUcQj--_Nag1lwDY7mKKYA",
+    "nota": 6,
+    "desc": "A woman, likely a character from Henri d'Ursel’s 1929 film La Perle, sits poised on a glass-topped table beside an ornate chair, dressed in a dark dress with a light collar and stockings, her gaze directed toward the camera.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.cinematek.be/film-uploads/la-perle-restored/_largeImg/379821/LAPERLE_1.86.1.webp",
+    "nota": 7,
+    "desc": "In a still from Henri d'Ursel’s 1929 film La Perle, a woman in a form-fitting, hooded bodysuit leans against a staircase railing, her gloved hand holding a string of pearls as she gazes intently off-camera.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     973
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://hermesensemble.be/wp-content/uploads/2024/10/Laperle2_2048x.jpeg",
+    "nota": 7,
+    "desc": "A woman, likely from the 1929 film La Perle by Henri d'Ursel, sits with her legs crossed, adorned with strands of pearls draped over her thigh, beside a table scattered with more jewelry.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     640,
+     472
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/057-esencia-de-la-verbena-1930": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZjIyNGUyZmUtYzk5Ni00ODJhLWFiOTAtMTkyMGQyODgyMDZiXkEyXkFqcGc@._V1_.jpg",
+    "nota": 6,
+    "desc": "A surreal, monochrome composition from Ernesto Giménez Caballero’s 1930 Esencia de Verbena features a fragmented, overlapping montage of wide, staring eyes and distorted facial features, with the film’s title superimposed across the center.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/6/4/2/5/8/164258-esencia-de-verbena-0-230-0-345-crop.jpg?v=65eb336400",
+    "nota": 0,
+    "desc": "A surreal, distorted close-up of Ernesto Giménez Caballero’s face with multiple eyes and a pig-like snout appears above the title “ESENCIA DE VERBENA,” evoking the avant-garde spirit of the 1930 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNGI3NmU4MWItMDcwNi00MDk5LThjYTctOWNmZWEwMDhkNDNkXkEyXkFqcGc@._V1_.jpg",
+    "nota": 6,
+    "desc": "The title card for Ernesto Giménez Caballero’s 1930 film Esencia de Verbena displays the words “ESENCIA DE VERBENA” in bold, black, serif letters centered on a textured, off-white background.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     986
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cultura.cervantes.es/SSAA/ImgSharepoint.ashx?UniqueId=892d9835-cf63-4986-a138-75f7dd58c66e",
+    "nota": 7,
+    "desc": "Ernesto Giménez Caballero's 1930 film still \"Esencia de la verbena\" features a surreal, distorted face with multiple eyes and noses arranged in a circular pattern against a black background, creating a haunting and unsettling visual effect.",
+    "status": "descartada",
+    "motivo": "pequena (399x356)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.seminci.com/wp-content/uploads/2026/09/esencia-de-verbena-300x225.webp",
+    "nota": 7,
+    "desc": "In the 1930 film still from Esencia de la verbena, Ernesto Giménez Caballero’s vision unfolds as a stark, monochrome landscape where scattered figures move across a barren field beneath a distant, hazy town.",
+    "status": "descartada",
+    "motivo": "pequena (300x221)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/058-bezucelna-prochazka-1930": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/2/2/7/6/0/122760-aimless-walk-0-600-0-900-crop.jpg?v=f8825dcfa2",
+    "nota": 3,
+    "desc": "In a stark, grainy frame from Alexandr Hackenschmied’s 1930 film *Bezúčelná procházka*, a solitary worker in a cap stands atop a wooden cart, wielding a shovel against a bleak, overcast sky, his shadow cast sharply on the cart’s side.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/JOnRAHj_gf8/mqdefault.jpg",
+    "nota": 6,
+    "desc": "A solitary figure, likely from Alexandr Hackenschmied’s 1930 film Bezúčelná procházka, sits slumped on a grassy expanse, embodying the aimless wandering suggested by the title.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://image.pmgstatic.com/cache/resized/w663/files/images/film/photos/000/123/123239_61dc44.jpg",
+    "nota": 7,
+    "desc": "A silhouetted figure, likely Alexandr Hackenschmied, peers from a ladder against a stark sky beside a dark building, capturing the essence of Bezúčelná procházka’s 1930 urban solitude.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Alexander_Hammid_-_Meshes_of_the_Afternoon.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 9,
+    "desc": "In a stark, shadowed interior from Alexandr Hackenschmied’s 1930 film Bezúčelná procházka, a young man in a simple button-down shirt gazes downward with a pensive expression, his face caught in a sliver of light against a dark, textured background.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     889
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://prod-fdb-storage.fra1.cdn.digitaloceanspaces.com/galleries/xjj8ziq1mlw5hmt7acuf.jpeg",
+    "nota": 7,
+    "desc": "A man in a fedora, likely from Alexandr Hackenschmied’s 1930 film Bezúčelná procházka, gazes downward against a grainy, overcast sky.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/059-borderline-1930": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/810/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 810",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/062-dainah-la-metisse-1931": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.gaumont.com/sites/com/files/styles/width_480/public/2023-02/AFF_112_Dainahlametisse.jpg.webp?itok=Sm-XwL68",
+    "nota": 3,
+    "desc": "The 1931 film poster for Dainah la métisse, directed by Jean Grémillon, features a striking split-face design of a woman’s visage—half in shadow, half in light—with bold typography announcing stars Charles Vanel and Habib Benglia against a cream background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://static.labiennale.org/files/styles/full_screen_slide/public/cinema/2017/Immagine_principale/Classici/dainah-la-metisse.jpg?itok=MVMKkLfw",
+    "nota": 7,
+    "desc": "In this still from Jean Grémillon’s 1931 film Dainah la métisse, a man in a suit leans over a woman seated at a desk, their hands touching as she gazes up at him with a gentle expression.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://resizing.flixster.com/HjjfU0_5O914MGhO3mx40UJq6IA=/fit-in/352x330/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p8706802_p_v7_aa.jpg",
+    "nota": 3,
+    "desc": "The poster for Dainah la Métisse (1931) by Jean Grémillon features a stylized, split-face portrait of Dainah, with one side dark-skinned and the other light-skinned, set against a stark white background with bold black lettering.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/42427/image-w1280.jpg?1745490369",
+    "nota": 9,
+    "desc": "Dainah la métisse, wearing a striking wire mesh mask and glasses, sits in the foreground while figures in tuxedos and white face paint blur in the background, evoking the 1931 Jean Grémillon film’s atmospheric tension.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.thecinetourist.net/uploads/7/0/9/9/7099213/3422311_orig.jpg",
+    "nota": 7,
+    "desc": "In this still from Jean Grémillon’s 1931 film Dainah la métisse, a man in a suit sits at a desk, looking off-camera with a serious expression, papers and a small box before him.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/064-l-affaire-est-dans-le-sac-1932": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/2/6/1/5/8/7/261587-its-in-the-bag-1932-0-230-0-345-crop.jpg?v=6bbd7509b0",
+    "nota": 0,
+    "desc": "In a black-and-white still from Pierre Prévert’s 1932 film L’Affaire est dans le sac, one man leans against a doorway while another, cloaked and holding a long object, gestures dramatically nearby.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/2GABWTR/laffaire-est-dans-le-sac-year-1932-france-director-pierre-prvert-etienne-decroux-pierre-darteuil-2GABWTR.jpg",
+    "nota": 7,
+    "desc": "In the 1932 French film \"L'Affaire est dans le sac,\" Pierre Prévert captures a tense moment between two men in suits, one with a scar, sitting in a car and staring intently at something off-screen.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://festival-larochelle.org/wp-content/uploads/2022/03/affaire-est-dans-le-sac-l.jpg",
+    "nota": 8,
+    "desc": "In a narrow, cobblestone alleyway of an old European city, two women in black dresses with white head coverings stand facing each other, surrounded by a group of onlookers in dark suits and hats, with a small dog between them, capturing a moment from the 1932 French film \"L'Affaire est dans le sac.\"",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     822,
+     605
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNWFjYTFlODQtOTM1Yi00YmEyLThjM2EtN2M0ZWIxNzI0NzU4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The movie poster for \"L'Affaire est dans le sac\" (The Affair Is in the Bag) by Pierre Prévert from 1932 features a collage of black and white photographs showing various men in suits, likely depicting scenes from the film, with the title prominently displayed in French against a red background.",
+    "status": "descartada",
+    "motivo": "proporção 0.63"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://l450v.alamy.com/450v/2gabww2/laffaire-est-dans-le-sac-year-1932-france-director-pierre-prvert-daniel-gilbert-2gabww2.jpg",
+    "nota": 7,
+    "desc": "Pierre Prévert stands contemplatively in front of a garage door with partially visible signage, his posture and expression conveying a sense of tension or anticipation in this evocative 1932 film still from \"L'Affaire est dans le sac.\"",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/065-histoire-du-soldat-inconnu-1932": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/4/8/1/9/0/148190-story-of-the-unknown-soldier-0-600-0-900-crop.jpg?v=5353c2f614",
+    "nota": 3,
+    "desc": "A long column of soldiers marches along a dusty road through a barren landscape, with the title \"STORY OF THE UNKNOWN SOLDIER 1932\" overlaid, referencing Henri Storck’s film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://archives.cinemadureel.org/wp-content/uploads/2022/12/LHistoire-du-Soldat-Inconnu-de-Henri-Stock-1.png",
+    "nota": 7,
+    "desc": "A hand gently lifts the skull of the unknown soldier from the earth, with skeletal remains and a small tag visible in the trench, capturing a solemn moment from Henri Storck’s 1932 film *Histoire du soldat inconnu*.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     640
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/36838/image-w1280.jpg?1745490159",
+    "nota": 9,
+    "desc": "A long column of soldiers marches along a dusty road in the 1932 film *Histoire du soldat inconnu* by Henri Storck, with one officer standing at attention on the roadside as the troops pass.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://fondshenristorck.be//wp-content/uploads/2012/07/Histoire-du-soldat-inconnu-7.jpg",
+    "nota": 7,
+    "desc": "Men in period attire, including one in a hat and another in a military-style coat, are digging a trench with shovels in a stark, sunlit field, evoking the somber labor depicted in Henri Storck’s 1932 film *Histoire du soldat inconnu*.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     979
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://my.idfa.nl/image-transforms/fd4b1f8f-8157-45e1-b7af-b0b65279db43/1280.jpeg",
+    "nota": 7,
+    "desc": "In a somber moment from Henri Storck’s 1932 film *Histoire du soldat inconnu*, gloved hands carefully uncover the skeletal remains of the Unknown Soldier from the earth, revealing a helmet beside the bones.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/069-monsieur-fantomas-1937": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYjg3NDBmZmEtYjYwMy00NzA3LTk5YzctOGY4MjkyYmM3NGZhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "In this 1937 film still from Ernst Moerman's \"Monsieur Fantômas,\" a woman lies in a pond while two men in tuxedos and top hats stand nearby, one of whom wears a mask, creating a mysterious and dramatic atmosphere.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1000,
+     750
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.avilafilm.be/sites/default/files/styles/header_thumb/public/2026-03/MonsieurFantomas_1.jpeg?itok=0GlmUqWI",
+    "nota": 7,
+    "desc": "In this 1937 film still from Ernst Moerman's \"Monsieur Fantômas,\" we see the mysterious villain Fantom in a snowy landscape, surrounded by men in suits and bowler hats, some kneeling and others standing, with one figure appearing to hold a gun.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     675
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.cinematek.be/film-uploads/monsieur-fantomas-restored/_largeImg/382226/MrFantomas__1.12.1.webp",
+    "nota": 7,
+    "desc": "In this gripping 1937 film still from Ernst Moerman's \"Monsieur Fantômas,\" a dapper man in a black suit and mask walks precariously on the edge of a tall building, overlooking a bustling cityscape filled with cars and buildings.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     973
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/7/2/4/8/1/172481-mr-fantomas-0-600-0-900-crop.jpg?v=0089199b77",
+    "nota": 3,
+    "desc": "The poster for Ernst Moerman's 1937 film \"Monsieur Fantômas\" features a man in a black suit standing on a hill with his hands on his hips, gazing into the distance against a gray sky.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.cinematek.be/film-uploads/monsieur-fantomas-restored/_imgcarousel/382234/MrFantomas__1.36.1.webp",
+    "nota": 5,
+    "desc": "In a desolate, sun-bleached dune landscape, a man in a dark suit and bowler hat sits pensively on a simple chair, while three identical bowler hats emerge from the sand before him, suggesting the presence of buried figures.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/070-przygoda-czlowieka-poczciwego-1937": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/3/1/8/8/113188-the-adventures-of-a-good-citizen-0-230-0-345-crop.jpg?v=c23d7ea970",
+    "nota": 3,
+    "desc": "Franciszek and Stefan Themerson’s 1937 film still shows a man in a dark coat standing beside a tilted, framed picture held aloft by another figure, with the title “PRZYGODA CZŁOWIEKA POCZCIWEGO” boldly lettered below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/I/31tPucG2XyL._AC_UF894,1000_QL80_.jpg",
+    "nota": 5,
+    "desc": "A black-and-white poster advertises \"The films of Franciszka and Stefan Themerson,\" featuring their 1937 work \"Przygoda człowieka poczciwego\" alongside abstract white lines and blurred figures against a dark background.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.fixafilm.pl/wp-content/uploads/2025/05/przygoda-czlowieka.png",
+    "nota": 7,
+    "desc": "In a grainy, black-and-white frame from the 1937 film *Przygoda człowieka poczciwego*, Franciszka Themerson and Stefan Themerson appear on a barren slope, one walking ahead in a suit while the other follows, carrying a large, ornate picture frame.",
+    "status": "descartada",
+    "motivo": "download: HTTPSConnectionPool(host='www.fixafilm.pl', port=443): Max retries exceeded with url: /wp-content/uploads/2025"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/108887/cache-83851-1745491681/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "A man rides a bicycle down a cobblestone street in a high-angle shot from the 1937 film *Przygoda człowieka poczciwego* by Franciszka and Stefan Themerson.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     790,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYjZjOTExMWUtZWVmMy00MGRjLTk2MWEtYTViOGY2NjY0MTZiXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A close-up, high-contrast black-and-white shot captures a person’s intense gaze, their face partially shadowed and framed by dark, tousled hair, evoking the experimental style of Franciszka and Stefan Themerson’s 1937 film *Przygoda człowieka poczciwego*.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1134,
+     850
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/072-le-sang-des-betes-1949": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZWU0YjYxNWMtNGEyYy00NDdjLTgwOTktOTgzYTAyZjRhMDM4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In this haunting 1949 French film still from Georges Franju's \"Le Sang des bêtes,\" a somber atmosphere envelops a group of figures surrounding a lifeless cow, with two men in dark coats engaged in a conversation amidst the foggy backdrop.",
+    "status": "descartada",
+    "motivo": "proporção 0.80"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/gj/bo/h1/7t/eof4FfAgUVVxKFxz00nNPo0RNcE-1200-1200-675-675-crop-000000.jpg?v=601c5b9782",
+    "nota": 7,
+    "desc": "In a stark, industrial abattoir, a worker in a blood-stained apron raises a heavy hammer to strike a restrained bull, while another man holds the animal’s head, capturing a grim, unflinching moment from Georges Franju’s 1949 film Le Sang des bêtes.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMWVmNTk2YjItYzlkNy00NjZmLWEwOGUtNTU3Y2FhNTU4OTYyXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Georges Franju's 1949 film \"Le Sang des bêtes\" features a striking black and white image of a bull statue with horns, surrounded by French text including the film's title and the director's name.",
+    "status": "descartada",
+    "motivo": "proporção 0.95"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://ocdviewer.com/wp-content/uploads/2014/05/lesangdesbetes21.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://ocdviewer.com/wp-content/uploads/2014/05/lesangdesbetes.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/075-les-enfants-terribles-1950": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/758/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 758",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.criterion.com/films/e4526a028381532bc86086e529651fb5/VGaBnkhUUI9sKivRaj0M9IRUZt3cVP_original.jpg",
+    "nota": 5,
+    "desc": "A black-and-white film poster for Jean-Pierre Melville’s 1950 adaptation of Jean Cocteau’s Les Enfants Terribles features overlapping profiles of a young man and woman, with the title in bold red script and The Criterion Collection branding.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.the-cinematograph.com/wp-content/uploads/2024/02/enfants-terribles-0-58-14.jpg",
+    "nota": 7,
+    "desc": "In a black-and-white still from Jean-Pierre Melville’s 1950 film Les Enfants terribles, two young people lie side by side in bed, wrapped together in a striped robe, gazing upward with expressions of quiet intensity.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     974
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://bamlive.s3.amazonaws.com/styles/program_slide/s3/Melville_Les-Enfants-Terribles_002.jpg?itok=Pvxyn8CA",
+    "nota": 7,
+    "desc": "In a dimly lit room, a woman in striped pajamas sits on a bed knitting while a young man with tousled hair leans over the headboard, watching her intently in a still from Jean-Pierre Melville’s 1950 film Les Enfants terribles.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNzhjYjJkMDAtNGQ4NC00ZDZiLWIyZmYtOWEzMTcyMWE0YzFmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 4,
+    "desc": "A large blue-tinted portrait of a child's face with wide eyes and hand on chin contrasts with a stylized illustration of a man in a red coat and pants raising his fist, set against a dark background with street lamps, suggesting a dramatic or theatrical theme.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.the-cinematograph.com/wp-content/uploads/2024/02/enfants-terribles-0-57-41-1024x779.jpg",
+    "nota": 7,
+    "desc": "In a tense, close-up moment from Jean-Pierre Melville’s 1950 film Les Enfants terribles, a young man lies in bed gazing up at a young woman who leans over him, her expression somber and intense.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/077-le-film-est-deja-commence-1951": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.squarespace-cdn.com/content/v1/52afa15ce4b042c7f0089b22/1576737437306-Z44HGK3JT674RLEM75F1/MAURICE+LEMAI%CC%82TRE3.jpeg",
+    "nota": 7,
+    "desc": "Maurice Lemaître appears in a dark suit within a chaotic, abstract composition of white scribbles, symbols, and text, including the phrase “écrivez ici,” overlaid on the 1951 film still from “Le Film est déjà commencé?”",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.cccb.org/documents/4284035/4646826/le_film_est_deja_commence_web.jpg/977a900c-e9b0-9699-6e48-62029959f224?version=1.0&t=1773316196497",
+    "nota": 7,
+    "desc": "A surreal, cracked stone face from Maurice Lemaître’s 1951 film *Le Film est déjà commencé?* is overlaid with abstract white lines and black circular voids, creating a fragmented, dreamlike visage.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.vimeocdn.com/video/1706940737-9e576524bf9dd5e5c10f0c91609e9f7e58bccfd9fc4465f53409d593dbd02e30-d?f=webp&region=us",
+    "nota": 7,
+    "desc": "The 1951 film still by Maurice Lemaître displays the French title “LE FILM EST DEJA COMMENCE” in bold, cut-out letters against a pale background, with the English translation “Has the Feature Started Yet?” beneath it.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://recursos.museoreinasofia.es/styles/large_landscape/public/Obra/Lemaitre8_2.jpg.webp",
+    "nota": 7,
+    "desc": "A textured, sculpted face with cracked, oversized circular eyes and an open mouth appears to be speaking or shouting, with a stylized, fragmented hand gesture visible to its left, evoking the surreal aesthetic of Maurice Lemaître’s 1951 film Le Film est déjà commencé?",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDhjMWJjY2EtNjdlMi00MDlmLWJhMWEtZTViYTNkN2U4ZjgxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "The film Le Film est déjà commencé? by Maurice Lemaître is announced with bold, cut-out letters spelling its title against a plain background.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1125,
+     612
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/078-hotel-des-invalides-1952": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.jwplayer.com/v2/media/RitP64ow/images/hero_wide.webp?fallback=default_16x9&width=1200",
+    "nota": 7,
+    "desc": "A grand, classical facade of the Hôtel des Invalides is framed by ornate iron gates in this 1952 film still by Georges Franju, with figures faintly visible on its upper balcony.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     675
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNWQ1MDAzZjgtNTcwZi00NzgxLTk2ZGQtYmJjNjYyODRmN2UxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 8,
+    "desc": "A young girl gazes at a medieval helmet mounted on a wall in the Hôtel des Invalides, while below, a display of full suits of armor stands before a painted backdrop, all from Georges Franju’s 1951 French documentary.",
+    "status": "descartada",
+    "motivo": "proporção 0.63"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/3966/cache-10527-1745489591/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "A young girl gazes intently at a medieval helmet mounted on a wooden wall inside the Hôtel des Invalides, captured in a still from Georges Franju’s 1952 film.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/lCpyllwvNHM/hqdefault.jpg",
+    "nota": 6,
+    "desc": "Three figures clad in gleaming medieval armor stand solemnly in a dimly lit space, evoking the atmosphere of Georges Franju’s 1952 film set at Hôtel des Invalides.",
+    "status": "descartada",
+    "motivo": "pequena (463x359)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.jwplayer.com/v2/media/xVVezQkS/images/default_16x9.webp?width=1024",
+    "nota": 3,
+    "desc": "A black-and-white still from Georges Franju’s 1963 film Judex shows two figures in a tense, close embrace on a rooftop at night, one holding a pistol.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/080-les-maitres-fous-1955": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/68/Les_maitres_fous_title_still.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 7,
+    "desc": "The image shows a group of people gathered around a table, likely eating, with text in French that reads \"Les Maîtres fous\" at the top.",
+    "status": "descartada",
+    "motivo": "pequena (365x272)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://misc.icarusfilms.com/new2012/gifs/mf4.jpg",
+    "nota": 6,
+    "desc": "In the 1955 French anthropological film \"Les Maîtres fous,\" two men in white pith helmets and striped shirts stand in a dense jungle, with one man drooling and the other partially visible behind him.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     809,
+     457
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/7/1/2/5/1/71251-the-mad-masters-0-600-0-900-crop.jpg?v=a664a1a9c6",
+    "nota": 3,
+    "desc": "In a still from Jean Rouch’s 1955 film Les Maîtres Fous, several figures surround a central drum, their hands gripping its rim as if caught mid-ritual, evoking the film’s intense exploration of possession and colonial tension.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://static.library.ucla.edu/craftassetsprod/FTVA/_fullscreen/les-maitres-fous.jpg",
+    "nota": 7,
+    "desc": "A man in a white sleeveless shirt, central to the frame, stares intensely forward with his arm extended, surrounded by others in a moment captured from Jean Rouch’s 1955 film *Les Maîtres fous*.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     906
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/akrq_HIC7h8/sddefault.jpg",
+    "nota": 5,
+    "desc": "In the 1955 French anthropological film \"Les Maîtres fous,\" a young African man in a white tank top and hat leans against a tree, gazing upward with a contemplative expression in a dimly lit forest setting.",
+    "status": "descartada",
+    "motivo": "pequena (463x360)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/083-toute-la-memoire-du-monde-1956": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/3877/image-w1280.jpg?1745489589",
+    "nota": 9,
+    "desc": "In a vast, ornate reading room from Alain Resnais’s 1956 film Toute la mémoire du monde, countless patrons sit at long tables beneath globe lamps, surrounded by towering bookshelves and massive columns, immersed in quiet study.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDk0YjI3Y2QtMGY0OC00ZTg0LWI4YmUtODVlYTA5MTk0ZmMwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A man operates a film camera beside a bust, with the title \"TOUTE LA MÉMOIRE DU MONDE\" displayed above an arched, vaulted ceiling, evoking Alain Resnais’s 1956 documentary.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://p8.storage.canalblog.com/85/37/914813/87202853_o.png",
+    "nota": 7,
+    "desc": "A man stands at a desk within the towering, book-lined corridors of the Bibliothèque nationale de France, captured in a still from Alain Resnais’s 1956 film Toute la mémoire du monde.",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/_1000w/NIGHT_AND_FOG_slideshow.png",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://films.oeil-ecran.com/files/2016/07/toute-memoire-large.jpg",
+    "nota": 7,
+    "desc": "In Alain Resnais’s 1956 film Toute la mémoire du monde, a high-angle view captures the vast, bustling interior of a grand library where workers move among desks and towering columns, embodying the organized chaos of human knowledge.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     548,
+     411
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/085-sur-le-passage-de-quelques-personnes-a-travers-une-assez-courte-unite-de-temps-1959": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTNmNzBhY2QtYjlmYi00YWE0LWJhMGEtZmRiMGZiZmY1MGNlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "In a dimly lit interior, two individuals sit at a table, one focused on a small object while the other leans back with a cigarette, capturing a quiet moment from Guy Debord’s 1959 film *Sur le passage de quelques personnes à travers une assez courte unité de temps*.",
+    "status": "descartada",
+    "motivo": "proporção 0.99"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/0/6/4/131064-on-the-passage-of-a-few-people-through-a-relatively-short-0-600-0-900-crop.jpg?v=ef4eb3e533",
+    "nota": 0,
+    "desc": "Guy Debord and several others are gathered around a table with drinks and a cake, captured in a still from his 1959 film, with the film’s title text displayed below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/103574/cache-74635-1745491560/image-w1280.jpg?size=800x",
+    "nota": 6,
+    "desc": "Guy Debord holds a clapperboard marked “60 21” and “SOIR” while seated beside a woman at a table with drinks, capturing a moment from his 1959 film during a brief passage of time.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/S/pv-target-images/d6aba99250188a9a2039783b13baf2a80c1a97987917eb1a88828fe80986c7e5.png",
+    "nota": 8,
+    "desc": "Four individuals, including Guy Debord, are gathered around a table with drinks, captured in a stark black-and-white frame that bears the film’s title, “Sur le passage de quelques personnes à travers une assez courte unité de temps.”",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     663
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/s0sfC20aACA/sddefault.jpg",
+    "nota": 1,
+    "desc": "In a crowded urban street, several uniformed police officers in helmets are actively restraining and carrying away a person while a large group of onlookers watches the confrontation unfold.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/088-critique-de-la-separation-1961": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/0/6/3/131063-critique-of-separation-0-230-0-345-crop.jpg?v=5f8a5afc3a",
+    "nota": 3,
+    "desc": "The poster for Guy Debord's 1961 film \"Critique de la Séparation\" features a black and white photograph of a bustling city street with pedestrians, a car, and trees in the background, set against a predominantly black background with white text.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZjM1NjU1NTAtZTZhNS00NjBmLWI2NzEtM2U4MTNiMWY4Yzk4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 9,
+    "desc": "A black-and-white street view from Guy Debord’s 1961 film *Critique de la Séparation* features bold white text overlaying a woman walking past a parked car and a crowd in the background.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1000,
+     645
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.researchgate.net/publication/38105221/figure/fig1/AS:400905783529473@1472594795502/Guy-Debord-scenario-from-Critique-de-la-separation-1961.png",
+    "nota": 7,
+    "desc": "A typewritten script page from Guy Debord’s 1961 film *Critique de la séparation* details shots of a café terrace, a conversation between Debord and Caroline, and a circular pan from the Plateau Saint-Merri, accompanied by commentary on failed communication and Couperin’s “Marche du Régiment de Cham",
+    "status": "descartada",
+    "motivo": "download: HTTP 403"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZjM1NjU1NTAtZTZhNS00NjBmLWI2NzEtM2U4MTNiMWY4Yzk4XkEyXkFqcGc@._V1_QL75_UY281_CR123,0,190,281_.jpg",
+    "nota": 9,
+    "desc": "A black-and-white still from Guy Debord’s 1961 film Critique de la Séparation shows a street scene with pedestrians and a car, overlaid with the film’s title in bold white letters.",
+    "status": "descartada",
+    "motivo": "pequena (190x281)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3787558904809674468",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/089-moi-un-noir-1958": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2015/10/article01_large-43.jpg",
+    "nota": 7,
+    "desc": "In a still from Jean Rouch’s 1958 film Moi, un Noir, a shirtless man and a woman in a blue bikini sit side by side on a sandy shore, gazing thoughtfully toward the ocean under a pale sky.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     700,
+     541
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.pubpub.org/lfk3e1jy/51642351064191.jpeg",
+    "nota": 3,
+    "desc": "The poster for Jean Rouch’s 1958 film Moi, un Noir features a striking close-up profile of a Black man’s face against a bold red background, with the title and accolades prominently displayed.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://misc.icarusfilms.com/new2012/gifs/MOI4.jpg",
+    "nota": 7,
+    "desc": "In a sun-drenched street from Jean Rouch’s 1958 film Moi, un Noir, a man in a white shirt leans against a weathered wall while others move about in the background under leafy trees.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     809,
+     457
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/rouche/_1000w/MOI-UN-NOIRlargest.jpg",
+    "nota": 7,
+    "desc": "In a still from Jean Rouch’s 1958 film Moi, un Noir, two young men stand close together outdoors, one in a plaid shirt and the other in a patterned shirt, both gazing thoughtfully toward the right with a tall metal tower visible in the hazy background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMjUvMTAvMjMvOHR5aGs3OTNzdl9NT0lfVU5fTk9JUl8yMC4xMl9zbWFsbF9Db3VydGVzeV9JY2FydXNfRmlsbXMuanBnIl0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDkwIC1yZXNpemUgNzc1eDUyNV4gLWdyYXZpdHkgQ2VudGVyIC1jcm9wIDc3NXg1MjUrMCswIl1d/MOI%20UN%20NOIR%2020.12_small_Courtesy%20Icarus%20Films.jpg?sha=c136132710c45cdc",
+    "nota": 7,
+    "desc": "In the 1958 French documentary \"Moi, un Noir\" by Jean Rouch, three individuals walk along a beach, with a large ship anchored in the water and a distant cityscape visible under a cloudy sky.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/092-la-pyramide-humaine-1961": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/91478/image-w1280.jpg?1745490840",
+    "nota": 9,
+    "desc": "In a Parisian street lined with vintage cars, four young people—two men and two women—walk side by side in mid-stride, their expressions relaxed and engaged, capturing a moment of camaraderie from Jean Rouch’s 1961 film La Pyramide humaine.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/8/82/The_Human_Pyramid_%281961_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "A striking poster for Jean Rouch’s 1961 film La Pyramide Humaine features a bold black diamond framing expressive faces, with the title and director’s name prominently displayed below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://misc.docuseek2.com/images/titles/icarus/if-pyra_809.jpg",
+    "nota": 7,
+    "desc": "In a still from Jean Rouch’s 1961 film La Pyramide humaine, a young Black man and a young white woman rest their heads together in an intimate embrace by the water, while another figure stands in the background.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     809,
+     457
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/rouche/_1000w/HUMAN-PYRAMIDlargest.jpg",
+    "nota": 7,
+    "desc": "In a classroom setting from Jean Rouch’s 1961 film La Pyramide humaine, a diverse group of young people gathers around a desk, intently examining newspapers and documents together.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1000,
+     621
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://dafilms.com/media/gallery/2023/10/03/The_Human_Pyramid_2.jpg",
+    "nota": 7,
+    "desc": "Four individuals, including Jean Rouch, are seated around a small table at night, engaged in conversation with drinks and cigarettes, capturing a candid moment from the 1961 film La Pyramide humaine.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/119-l-an-01-1973": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://sabzian.be/sites/default/files/an%2001_1.jpg",
+    "nota": 7,
+    "desc": "A bustling street crowd, captured in a still from the 1973 film L'An 01 by Jacques Doillon, Alain Resnais, and Jean Rouch, throws papers into the air beneath a “DON’T WALK” sign and a glowing “ICE CREAM” marquee.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDY5NmQxNmUtYmI1ZS00MWM3LWIzMGItYTMyNDU0NDAyYjY1XkEyXkFqcGc@._V1_.jpg",
+    "nota": 1,
+    "desc": "The poster for L’An 01, written by Gébé and directed by Jacques Doillon, features bold white typography against a black and yellow background, with cartoon figures below declaring “On arrête tout, on réfléchit, et c’est pas triste.”",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYTk4ZTU1MjgtNmYxNy00MjcxLWFjNDAtYjlmNDcxYmQ2N2UzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "This black and white poster for the 1973 film \"L'An 01\" by Jacques Doillon, Alain Resnais, and Jean Rouch features the title prominently in large white letters, with a list of names, likely actors, in smaller white text on a black background.",
+    "status": "descartada",
+    "motivo": "proporção 0.80"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=924556205471990&get_thumbnail=1",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1276733772511764",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/120-la-societe-du-spectacle-1973": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Society%20of%20the%20Spectacle%20film.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "pequena (146x111)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2006/01/article00-9.jpg",
+    "nota": 7,
+    "desc": "A black-and-white collage from Guy Debord’s 1973 film La Société du spectacle presents fragmented vignettes of alienated figures, mass media control, urban decay, and consumerist excess, visually embodying the film’s critique of spectacle-driven society.",
+    "status": "descartada",
+    "motivo": "pequena (400x329)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2006/01/article10.jpg",
+    "nota": 7,
+    "desc": "A montage of black-and-white frames from Guy Debord’s 1973 film La Société du spectacle juxtaposes industrial production, military parades, beachgoers, and warplanes to critique modern spectacle and alienation.",
+    "status": "descartada",
+    "motivo": "pequena (401x331)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2006/01/article04-4.jpg",
+    "nota": 7,
+    "desc": "Guy Debord's 1973 film still, \"La Société du spectacle,\" showcases a woman in a bikini surrounded by crowds, with scenes of people in cars and on rooftops, illustrating the documentary's exploration of spectacle and consumerism in modern society.",
+    "status": "descartada",
+    "motivo": "pequena (401x330)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/24069/cache-15995-1745489789/image-w1280.jpg",
+    "nota": 7,
+    "desc": "A group of diverse people wearing 3D glasses seated in an audience, possibly attending a screening or presentation related to the French documentary \"La Société du spectacle.\"",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.artforum.com/wp-content/uploads/2006/01/article05-1.jpg",
+    "nota": 7,
+    "desc": "A black-and-white collage from Guy Debord’s 1973 film La Société du spectacle juxtaposes a fur-hatted woman, nude figures, a boy smoking, an iceberg, a car crash, riot police, sunbathers, and a man beside a sleek automobile, all layered with fragmented French text.",
+    "status": "descartada",
+    "motivo": "pequena (401x330)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/122-numero-deux-1975": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/123-le-fond-de-l-air-est-rouge-1977": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/124-brigitte-et-brigitte-1966": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Conseil_des_Dix_-_Cahiers_du_cin%C3%A9ma.jpg/1280px-Conseil_des_Dix_-_Cahiers_du_cin%C3%A9ma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Conseil des Dix - Cahiers du cinéma.jpg",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     1280,
+     895
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/129-acephale-1969": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.quinzaine-cineastes.fr/storage/medias/import_62011b075ee07.jpg",
+    "nota": 7,
+    "desc": "In a stark, minimalist setting from the 1969 film Acéphale by Patrick Deval, a man lies supine while two women—one with light hair seated beside him and another with dark hair kneeling at his feet—attend to him in a quiet, ritualistic tableau.",
+    "status": "descartada",
+    "motivo": "pequena (475x295)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/7/0/4/7/8/170478-acephale-0-230-0-345-crop.jpg?v=9d6b906636",
+    "nota": 3,
+    "desc": "The film still from Acéphale (1969) by Patrick Deval features two faces in close-up, one above the other, with the title “acéphale” in red lettering vertically aligned between them and “PATRICK DEVAL” printed below.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.quinzaine-cineastes.fr/storage/medias/film_banner_import_62011b067f749.jpg",
+    "nota": 7,
+    "desc": "A stark black-and-white close-up from Patrick Deval’s 1969 film Acéphale shows two faces pressed together, their eyes wide and intense, one partially obscured by shadow and the other by a dark, vertical form.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMmViM2MwMWMtMGE0Yi00NTVmLTg5MTMtMWZhOGEzZGZkN2QxXkEyXkFqcGc@._V1_QL75_UX335_.jpg",
+    "nota": 9,
+    "desc": "In this 1969 film still from Acéphale, Patrick Deval and a woman with curly hair are shown in extreme close-up, their faces pressed together in shadowy, high-contrast black and white, conveying intense emotion.",
+    "status": "descartada",
+    "motivo": "pequena (274x218)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.quinzaine-cineastes.fr/storage/medias/photo_film_thumb_import_62011b07c4582.jpg",
+    "nota": 7,
+    "desc": "In this still from Patrick Deval’s 1969 film Acéphale, a figure hangs upside down from a fallen tree trunk in a wooded area, surrounded by dense foliage and large boulders.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     600
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/130-une-aventure-de-billy-le-kid-1971": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/136-femmes-femmes-1974": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/24828/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 24828",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/139-le-camion-1977": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/24164/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 24164",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/141-la-ricotta-1963": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/79/La_Ricotta_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "In a sun-drenched field, a group of people including Franco Citti and others gather around a rustic table for a meal, with the bold yellow title “LA RICOTTA” superimposed across the foreground, evoking the 1963 Pier Paolo Pasolini film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.alphavillejournal.com/Issue7/Issue7ImagesArticles/7MurphyImage4.jpg",
+    "nota": 7,
+    "desc": "In Pier Paolo Pasolini’s 1963 film La ricotta, a group of figures in classical robes and loincloths are arranged in a tableau-like composition, with one man reading from a scroll beside a column while others sit, recline, or stand around a central cluster, evoking a biblical or mythological gatherin",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     622,
+     335
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/22383/cache-27244-1745490180/image-w1280.jpg?size=800x",
+    "nota": 4,
+    "desc": "A man wearing glasses and a coat is reading a magazine titled \"Mamma Roma\" while standing outdoors in a grassy area.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/w6/qi/kd/jl/gmbeZt1P0rBYOvWaFIqDvPbywn7-1200-1200-675-675-crop-000000.jpg?v=2e4f1e5d2a",
+    "nota": 7,
+    "desc": "In Pier Paolo Pasolini’s 1963 film La ricotta, a group of figures in period robes gathers around a wooden cross under a deep blue sky, with one man being lowered from it while others mourn, observe, or stand guard on a rocky terrain.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     673
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.alphavillejournal.com/Issue7/Issue7ImagesArticles/7MurphyImage5.jpg",
+    "nota": 7,
+    "desc": "A rustic table laden with La ricotta, grapes, bread, and other provisions evokes the pastoral setting of Pier Paolo Pasolini’s 1963 film.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     632,
+     339
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/143-uccellacci-e-uccellini-1966": {
+  "candidatas": [
+   {
+    "fonte": "tmdb",
+    "url": "https://image.tmdb.org/t/p/w1280/j2vxJu23S8q2Vm5W9gMQJwYsxhF.jpg",
+    "nota": 3,
+    "desc": "backdrop marcado en",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Uccellacci%20e%20uccellini%20-%20Tot%C3%B2.png?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Femi_Benussi_-_The_Hawks_and_the_Sparrows_%281966%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Femi Benussi - The Hawks and the Sparrows (1966).png",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Femi_Benussi_Uccellacci_e_uccellini_1966i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Femi Benussi Uccellacci e uccellini 1966i.jpg",
+    "status": "descartada",
+    "motivo": "pequena (450x432)"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Tot%C3%B2%2C_Femi_Benussi_e_Ninetto_Davoli_in_Uccellacci_e_uccellini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Totò, Femi Benussi e Ninetto Davoli in Uccellacci e uccellini.jpg",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Uccellacci_e_uccellini_%281966%29_Tot%C3%B2_-_Alfredo_Bini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Uccellacci e uccellini (1966) Totò - Alfredo Bini.jpg",
+    "status": "reserva",
+    "motivo": "aguardando: HTTP 429"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Uccellacci_e_uccellini_-_Ninetto_Davoli.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Uccellacci e uccellini - Ninetto Davoli.png",
+    "status": "aceita",
+    "arquivo": "x1-commons.jpg",
+    "conferida": true,
+    "tamanho": [
+     722,
+     385
+    ]
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Uccellacci_e_uccellini_-_Tot%C3%B2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Uccellacci e uccellini - Totò.png",
+    "status": "reserva"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%98%D7%A8%D7%A3%2C_%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99_%D7%A9%D7%99%D7%A8.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:ציפורי טרף, ציפורי שיר.png",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/155-necropolis-1970": {
+  "candidatas": [
+   {
+    "fonte": "mubi",
+    "url": "https://assets.mubicdn.net/images/film/93350/image-w1280.jpg",
+    "nota": 6,
+    "desc": "MUBI 93350",
+    "status": "aceita",
+    "arquivo": "x1-mubi.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/160-io-sono-un-autarchico-1976": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZmMwMDIzZTYtZmZhYS00MzAwLTg2MWYtOTM1NGExOGJkOGIzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 8,
+    "desc": "Nanni Moretti stands with a suitcase and a bag in hand, dressed in dark clothing against a sparse outdoor backdrop, with the text “io sono un autarchico” and “un film di nanni moretti” beside him.",
+    "status": "descartada",
+    "motivo": "pequena (307x446)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1450587080441501",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/it/7/70/Io_sono_un_autarchico_%28film_1976%29.JPG?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 9,
+    "desc": "Nanni Moretti, with his characteristic mustache and dark coat, sits beside a woman in a white sweater on a park bench, both looking away from each other against a backdrop of green grass and a building, capturing a quiet, contemplative moment from his 1976 film *Io sono un autarchico*.",
+    "status": "descartada",
+    "motivo": "pequena (470x331)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.premiersplans.org/storage/medias/archives/photos_films/2009/Moretti---je-suis-un-autartic-.jpg",
+    "nota": 7,
+    "desc": "Nanni Moretti, with his characteristic mustache and wavy hair, gazes thoughtfully to the side in a black-and-white still from his 1976 film *Io sono un autarchico*.",
+    "status": "descartada",
+    "motivo": "pequena (200x144)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/BKB40T/io-sono-un-autarchico-year-1976-director-nanni-moretti-nanni-moretti-BKB40T.jpg",
+    "nota": 7,
+    "desc": "Nanni Moretti, in a dark coat, smiles as he operates a vintage video camera on a tripod, capturing a moment from his 1976 film \"Io sono un autarchico.\"",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/161-6-64-mama-und-papa-1964": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "http://film-makerscoop.com/public/upload/works/thumb/594acc12c935e.jpg",
+    "nota": 4,
+    "desc": "Mama and Papa are shown in a dim, reddish-brown frame from Kurt Kren’s 1964 film, their bodies partially obscured and intertwined near a row of small, glowing lights.",
+    "status": "descartada",
+    "motivo": "pequena (440x247)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/KREN_MamaUndPapa_1_web.large.jpg",
+    "nota": 4,
+    "desc": "In the 1964 German avant-garde film \"Mama und Papa,\" a disturbing scene depicts a man's hands covered in blood as they carve a white, dough-like substance into the shape of a rose, while the body of a woman lies nearby, her back exposed and adorned with red roses and green leaves.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1027,
+     770
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/1/6/2/8/111628-6-64-mom-and-dad-an-otto-muhl-happening--0-600-0-900-crop.jpg?v=a6748f769d",
+    "nota": 0,
+    "desc": "A grainy, sepia-toned film still from Kurt Kren’s 1964 “Mama und Papa” shows a blurred, intimate moment between two figures, with the title and director’s name overlaid in stark white text.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYjYyZGE5MzAtYzI1NC00ZDg3LWI2MzItMTFjYTg5ZTQzNzVmXkEyXkFqcGc@._V1_.jpg",
+    "nota": 6,
+    "desc": "Mama and Papa are shown in an intimate, warmly lit embrace, their faces close together in a moment captured from Kurt Kren’s 1964 film.",
+    "status": "descartada",
+    "motivo": "pequena (236x272)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://media.themoviedb.org/t/p/w116_and_h174_face/zDb1f070XHz9Qrbxtt4zu3R1gCg.jpg",
+    "nota": 4,
+    "desc": "A grainy, sepia-toned film still from Kurt Kren’s 1964 “Mama und Papa” shows two figures in close, intimate proximity, their forms blurred and intertwined against a dark, textured background.",
+    "status": "descartada",
+    "motivo": "pequena (116x174)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/162-8-64-ana-1964": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "http://film-makerscoop.com/public/upload/works/thumb/594ad4deb0e77.jpg",
+    "nota": 4,
+    "desc": "A close-up of Ana from Kurt Kren’s 1964 film 8/64, her face partially obscured by shadow and smudged markings, staring with a haunting expression against a stark, speckled wall.",
+    "status": "descartada",
+    "motivo": "pequena (440x304)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/kren_864_2.jpg",
+    "nota": 4,
+    "desc": "Ana, from Kurt Kren’s 1964 film, is shown from behind, her body and hair darkly smeared as she leans over a table cluttered with objects, while thick black paint streaks and splatters across the wall beside her.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     961
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://s1.dmcdn.net/v/7SxPI1ep7ss5f8d38/x1080",
+    "nota": 4,
+    "desc": "In this grainy, high-contrast black-and-white frame from Kurt Kren’s 1964 film Ana, a chaotic arrangement of objects and possibly figures is captured in a state of violent disarray, with debris and splatters dominating the composition.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     977
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/kren_864_3.large.jpg",
+    "nota": 4,
+    "desc": "A disassembled bicycle lies amidst splattered paint and scattered containers on a table, evoking the chaotic, visceral aesthetic of Ana 1964, a 1964 film by Kurt Kren.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1024,
+     770
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/6/6/0/7/186607-8-64-ana-aktion-brus-0-230-0-345-crop.jpg?v=7c95a7a223",
+    "nota": 2,
+    "desc": "The film still from Kurt Kren’s 8/64 features bold black text on a white background, identifying Günter Brus and the title ANA.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/163-10-65-selbstverstummelung-1965": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDEzOTVkNmEtODliNy00Y2IyLTkyNjUtY2JlMmQ5Y2Q1OTczXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 6,
+    "desc": "A bald man’s face, eyes closed, is bisected vertically by a dark, jagged line resembling a wound or tear, evoking the visceral self-mutilation depicted in Kurt Kren’s 1965 film.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     977,
+     563
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/KREN_Selbstverstuemmelung_3_web.jpg",
+    "nota": 4,
+    "desc": "In the 1965 avant-garde film \"Selbstverstümmelung\" by Kurt Kren, a woman lies on a beach, her body covered in sand and adorned with black markings, including circles on her chest and face, as she gazes upward with her mouth slightly open.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     960
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://d7hftxdivxxvm.cloudfront.net/?height=1267&quality=85&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2FQ9i5sQbwod2Sl3OLPYJaHA%2Flarge.jpg&width=1920",
+    "nota": 4,
+    "desc": "A grainy, black-and-white close-up shows a bald head tilted back, its face contorted in an expression of anguish or ecstasy, consistent with the visceral nature of Kurt Kren’s 1965 film *Selbstverstümmelung*.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     845
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/KREN_Selbstverstuemmelung_4_web_Wl1SDlP.large.jpg",
+    "nota": 4,
+    "desc": "The film still from Kurt Kren's \"Selbstverstümmelung\" (Self-Mutilation) from 1965 shows a disturbing clay sculpture of a man's head with multiple injuries, including stitches, wounds, and metal rods protruding from his face, set against a stark white background.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/sm/upload/3r/b4/96/32/1065a-1200-1200-675-675-crop-000000.jpg?v=d31c8bf9a1",
+    "nota": 4,
+    "desc": "In a stark, grainy black-and-white frame from Kurt Kren’s 1965 film *Selbstverstümmelung*, a figure sits slumped against a wall, one arm raised and obscured, while a metallic sphere and a small chair rest nearby on a rough, debris-strewn floor.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/164-unsere-afrikareise-1966": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/22447/image-w1280.jpg?1745489743",
+    "nota": 9,
+    "desc": "A zebra lies motionless on the dry, reddish-brown earth in a still from Peter Kubelka’s 1966 film *Unsere Afrikareise*, with a faint plume of dust rising near its flank.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sabzian.be/sites/default/files/Kubelka%20Unsere%20Afrikareise.jpg",
+    "nota": 4,
+    "desc": "During the 1966 Africa trip documented by Peter Kubelka, a man in a hat aims a rifle while standing beside another man in tall, dry grass under a bright sky.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     500,
+     375
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.sixpackfilm.com/media/images/werke/KUB_afrikareise_02.jpg",
+    "nota": 7,
+    "desc": "The film still from Peter Kubelka's \"Unsere Afrikareise 1966\" shows two zebras lying on the ground in a reddish-brown landscape, with smoke rising from their bodies, suggesting they are dead.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BNDUxNWFhODctMTFkYS00MWZjLWJkMjYtMzA3YWNhYTk1MTI4XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A young African person, captured in a still from Peter Kubelka’s 1966 film “Unsere Afrikareise,” gazes directly at the camera with one side of their face cast in deep shadow against a warm, textured backdrop.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     940
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BOTFmYjlhZWEtYTcwMy00NTRlLTgwMDktOGY2NGJjOGI5ZDY0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The image shows a striking poster for Peter Kubelka's 1966 film \"Unsere Afrikareise,\" featuring bold red and blue concentric circles that create a hypnotic effect, with the film's title prominently displayed in German.",
+    "status": "descartada",
+    "motivo": "proporção 0.73"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/173-laokoon-sohne-1973": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.ulrikeottinger.com/files/uott/filme/f_laokoon/Galerie_Neu%201200%20x%20700%20px/Laokon%20und%20S%C3%B6hne_1_1972.jpg",
+    "nota": 7,
+    "desc": "A group of figures, including motorcyclists and a man in a suit, stand on a gravel path beneath a banner reading “LAOKOON & SÖHNE,” evoking a staged moment from Ulrike Ottinger’s 1973 film.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1046,
+     700
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.ulrikeottinger.com/files/uott/filme/f_laokoon/Galerie_Neu%201200%20x%20700%20px/Laokon%20und%20S%C3%B6hne_4_1972.jpg",
+    "nota": 7,
+    "desc": "In a still from Ulrike Ottinger’s 1973 film Laokoon & Söhne, a woman in a white suit stands against a textured wall, holding a cigarette with a contemplative expression.",
+    "status": "descartada",
+    "motivo": "pequena (498x700)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.ulrikeottinger.com/files/uott/filme/f_laokoon/Galerie_Neu%201200%20x%20700%20px/Laokon%20und%20S%C3%B6hne_3_1972.jpg",
+    "nota": 7,
+    "desc": "A black-and-white still from Ulrike Ottinger’s 1973 film Laokoon & Söhne shows a woman with dramatic makeup and pearls framed above a photograph of the Laocoön sculpture, both set against a decorative, scalloped border.",
+    "status": "descartada",
+    "motivo": "pequena (475x700)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/105248/cache-74682-1745491561/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a black-and-white still from Ulrike Ottinger’s 1973 film Laokoon & Söhne, a figure in a flowing white robe with voluminous hair stands with arms outstretched behind another figure in dark, draped clothing who gestures upward with an expressive face, both set against a backdrop of dense foliage.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     800,
+     450
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.ulrikeottinger.com/files/uott/filme/f_laokoon/Galerie_Neu%201200%20x%20700%20px/Laokon%20und%20S%C3%B6hne_9_1972.jpg",
+    "nota": 7,
+    "desc": "A woman, likely from Ulrike Ottinger’s 1973 film Laokoon & Söhne, reclines with her head tilted back, adorned with glittering makeup, dark lipstick, and a multi-strand pearl necklace against a textured, shadowy backdrop.",
+    "status": "aceita",
+    "arquivo": "x3-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     982,
+     700
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/200-amerikai-anzix-1975": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.sfcinematheque.org/wp-content/uploads/2024/08/Body-Gabor-Amerikai-Anzix-American-Postcard-1975-still-1024x774.jpg",
+    "nota": 9,
+    "desc": "The 1975 Hungarian film \"Amerikai anzix\" features a group of men in black uniforms and hats standing in a leaf-covered forest, with one man holding a gun and another leaning against a fallen tree.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1024,
+     774
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://nfi.hu/files/slide/image/12019/fe_896_504_amerikai_anzix_001.jpg",
+    "nota": 7,
+    "desc": "In this still from Gábor Bódy’s 1975 film Amerikai Anzix, a bearded man in a Civil War-era Union officer’s uniform peers intently through a mounted telescope, his gloved hands adjusting the instrument against a backdrop of bare winter trees.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     896,
+     504
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://nfi.hu/files/slide/image/13689/fe_896_504_amerikai_anzix_004.jpg",
+    "nota": 7,
+    "desc": "In this 1975 still from Gábor Bódy’s Amerikai Anzix, a man with long hair and a beard, dressed in a dark coat, peers through a surveying instrument while holding a pencil over a clipboard, set against an open, grassy field.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.disapprovingswede.com/wp-content/uploads/2022/02/anzix.jpg",
+    "nota": 6,
+    "desc": "In this black and white photograph from the 1975 Hungarian film \"Amerikai anzix\" (American anxiety), three men in military uniforms stand in a forested area, with one holding a telescope and all looking towards the left side of the frame.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/1/6/6/1/181661-american-torso-0-600-0-900-crop.jpg?v=b466af454c",
+    "nota": 3,
+    "desc": "The poster for Bódy Gábor’s 1975 film Amerikai Anzix features bold black text above a row of blue stars flanked by red lines, with three silhouetted figures on horseback below—one carrying a flag—set against a stark white background.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/211-el-extrano-caso-del-doctor-fausto-1969": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMzdjMTE2OTMtZTgyZC00OWJkLTlmZWQtZDFmY2IxMzRlMTUxXkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "The poster for Gonzalo Suárez’s 1969 film El extraño caso del doctor Fausto features a central figure in a feathered headdress surrounded by shadowy characters above, while below, a group of actors—including Teresa Gimpera and Alberto Pujol Palau—react with exaggerated expressions of shock and laugh",
+    "status": "descartada",
+    "motivo": "pequena (420x567)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/P2XHH1/original-film-title-el-extrao-caso-del-doctor-fausto-english-title-el-extrao-caso-del-doctor-fausto-film-director-gonzalo-suarez-year-1969-stars-teresa-gimpera-credit-hersua-interfilms-album-P2XHH1.jpg",
+    "nota": 7,
+    "desc": "In a stark, textured setting from Gonzalo Suárez’s 1969 film *El extraño caso del doctor Fausto*, a woman with tousled hair, clad in a fringed shawl and patterned tights, sits pensively holding a small object, her gaze distant and somber.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BZWY0N2M4YzQtOGEzZi00MjA5LTkyMDMtMjAzOGIxYTFmYmVlXkEyXkFqcGc@._V1_.jpg",
+    "nota": 2,
+    "desc": "A fiery, psychedelic poster for Gonzalo Suárez’s 1969 film “El Extraño Caso del Dr. Fausto” features a haunting close-up of a woman’s face amid flames, with a shadowy figure below raising two hands, and credits for Suárez, Teresa Gimpera, and Emma Cohen.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/76804/image-w1280.jpg?1780161048",
+    "nota": 9,
+    "desc": "In a still from Gonzalo Suárez’s 1969 film *El extraño caso del doctor Fausto*, the titular character crouches atop a sun-bleached wall, gazing intently against a vast, cloudless blue sky.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMjkxYTU2MzMtZWI2Mi00MjhjLTkzMTctYWVkNWQ1YjU0OWRjXkEyXkFqcGc@._V1_QL75_UY281_CR6,0,190,281_.jpg",
+    "nota": 8,
+    "desc": "A distressed woman in a red dress sits bound while a man in a dark coat looms behind her, with the title \"El extraño caso del Doctor Fausto\" and director Gonzalo Suárez’s name displayed above, alongside smaller film stills and production logos below.",
+    "status": "descartada",
+    "motivo": "pequena (190x278)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/218-vase-de-noces-1974": {
+  "candidatas": [],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/221-fievre-1921": {
+  "candidatas": [
+   {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fi%C3%A8vre%20%281921%29.jpg?width=1280",
+    "nota": 4,
+    "desc": "imagem do verbete",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Fi%C3%A8vre_%281921%29_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Fièvre (1921) - 1.jpg",
+    "status": "descartada",
+    "motivo": "proporção 0.77"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Fi%C3%A8vre_%281921%29.jpg/1280px-Fi%C3%A8vre_%281921%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "nota": 4,
+    "desc": "File:Fièvre (1921).jpg",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/%D0%9B%D0%B8%D1%85%D0%BE%D1%80%D0%B0%D0%B4%D0%BA%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "nota": 4,
+    "desc": "File:Лихорадка.jpg",
+    "status": "descartada",
+    "motivo": "pequena (353x501)"
+   }
+  ],
+  "consultas": [
+   "gratuitas"
+  ]
+ },
+ "vg/224-impatience-1928": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.avilafilm.be/sites/default/files/styles/header_thumb/public/2023-03/Impacience_1..jpeg?itok=3rVitprV",
+    "nota": 7,
+    "desc": "A person in a dark, close-fitting helmet and large goggles, evoking the avant-garde aesthetic of Charles Dekeukeleire’s 1928 film *Impatience*, stares intently forward with a focused, almost defiant expression.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1200,
+     675
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "http://www.lightindustry.org/impatience.jpg",
+    "nota": 7,
+    "desc": "A stark, high-contrast composition from Charles Dekeukeleire’s 1928 film *Impatience* features bold geometric shapes and deep shadows, evoking a sense of tension and modernist abstraction.",
+    "status": "descartada",
+    "motivo": "pequena (467x353)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://assets.mubicdn.net/images/film/36867/image-w1280.jpg?1745490160",
+    "nota": 7,
+    "desc": "The Man of Steel stands resolute, his determined gaze fixed on the horizon, embodying the essence of impatience as he awaits his moment to save the day.",
+    "status": "aceita",
+    "arquivo": "x2-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1272,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/1/3/7/4/4/113744-impatience-0-600-0-900-crop.jpg?v=c4456c7133",
+    "nota": 3,
+    "desc": "A stark, split-screen close-up from Charles Dekeukeleire’s 1928 film *Impatience* shows a man’s intense eyes, bisected by a vertical line with the title “impatience” overlaid in white.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://cdn.cinematek.be/film-uploads/impatience-restored/_homepagecard/392450/IMPATIENCE_1.47.1.webp",
+    "nota": 7,
+    "desc": "A man in a leather flight helmet and goggles, identified as a character from Charles Dekeukeleire’s 1928 film Impatience, stares upward with intense focus while gripping a large, dark mechanical object.",
+    "status": "descartada",
+    "motivo": "pequena (468x292)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/225-montparnasse-1929": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMGVmZDI5ZGEtYjkyYi00MTgwLTg4N2UtZDliNjY4YzU0MDUzXkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A close-up of a man’s face, the bold arched title “MONTPARNASSE,” and a bustling street crowd below, all from Eugène Deslaw’s 1929 film.",
+    "status": "descartada",
+    "motivo": "pequena (350x525)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://pics.filmaffinity.com/montparnasse-601153469-mmed.jpg",
+    "nota": 9,
+    "desc": "A black and white still from the 1929 film \"Montparnasse 1929\" featuring Eugène Deslaw, showing a man with dark hair and a thin mustache smoking a cigarette, surrounded by wisps of smoke.",
+    "status": "descartada",
+    "motivo": "pequena (299x227)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.dokrevue.com/media/thumbs/news/thumb_300x300_pruhledna-bytost-eug%C3%A8ne-deslaw.jpg?v=1631021777",
+    "nota": 7,
+    "desc": "In 1929 Montparnasse, Eugène Deslaw captures a dramatic moment with a man in a black suit riding a bull while a woman in a dress stands on its back, surrounded by a crowd of onlookers in period attire.",
+    "status": "descartada",
+    "motivo": "pequena (300x247)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://i.ytimg.com/vi/09XUfG1VMUM/mqdefault.jpg",
+    "nota": 6,
+    "desc": "The black and white photograph shows Eugène Deslaw, likely a character from the 1929 film \"Montparnasse,\" wearing a hat and standing in front of a wall with a painting, his face partially obscured by shadows.",
+    "status": "descartada",
+    "motivo": "pequena (317x180)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/24756/cache-92532-1745491922/image-w1280.jpg",
+    "nota": 9,
+    "desc": "In this 1929 film still from Montparnasse by Eugène Deslaw, a figure lies slumped on a wooden bench, head bowed and coat draped over their form, with a single shoe resting on the ground nearby.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     720
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/226-vesnoi-1929": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=4019196956966175937",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://c8.alamy.com/comp/2ST0PM4/the-man-with-a-movie-camera-ussr-1929-mikhail-kaufman-date-1929-2ST0PM4.jpg",
+    "nota": 7,
+    "desc": "Mikhail Kaufman peers through the viewfinder of a large, vintage film camera, his focused expression captured in a close-up from the 1929 film Vesnoi.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BYWM5ZDZlYzMtMjNjNS00NWYzLWI0ZDQtYTI5ODUwNTJhNmU0XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A dynamic, stylized composition from Mikhail Kaufman’s 1929 film *Vesnoi* features a leaping figure in red against bold yellow and black stripes, with a cameraman below and the film’s title emblazoned diagonally across the frame.",
+    "status": "descartada",
+    "motivo": "proporção 0.67"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.cccb.org/documents/4284035/4402968/Mikhail_Kaufman.jpg/1bdfde9f-46b1-a9ae-00f9-dfd6c06db883?version=1.0&t=1768827181760",
+    "nota": 7,
+    "desc": "Mikhail Kaufman peers intently through the viewfinder of a large, vintage film camera, his face partially obscured by the apparatus, capturing a moment from his 1929 film Vesnoi.",
+    "status": "descartada",
+    "motivo": "pequena (350x235)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://imgc.allpostersimages.com/img/posters/mikhail-kaufman-chelovek-s-kino-apparatom-1929_u-L-Q10V4P10.jpg",
+    "nota": 3,
+    "desc": "A man crouches low beside the tracks as a steam locomotive bearing the letters “СССР” approaches head-on in a striking shot from Mikhail Kaufman’s 1929 film Vesnoi.",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/227-razzia-in-st-pauli-1932": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/88451/cache-40613-1745490695/image-w1280.jpg",
+    "nota": 6,
+    "desc": "In a 1932 German film directed by Werner Hochbaum, a group of people are gathered around a table in what appears to be a bar or restaurant, with \"BAN\" written on the wall behind them.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://weimar.humspace.ucla.edu/wp-content/uploads/2023/06/01razziainstpauli.png",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/52/Razzia_in_St._Pauli.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 9,
+    "desc": "The film still from Razzia in St. Pauli (1932) by Werner Hochbaum features bold red title text against a moody, vertically lit urban backdrop, with credits listing Charly Wittors, Gina Falckenberg, Friedrich Gnaß, Wolfgang Zilzer, and Ernst Busch beneath.",
+    "status": "descartada",
+    "motivo": "pequena (273x363)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/4/8/5/9/5/48595-raid-in-st-pauli-0-230-0-345-crop.jpg?v=9cfbc05646",
+    "nota": 3,
+    "desc": "A somber woman with wavy dark hair gazes forward while a stern man in a cap looms behind her, both framed beneath the stylized title “Razzia in St. Pauli” from Werner Hochbaum’s 1932 film.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://nfi.hu/file/slides/4/44355/fe_600x315rajtautes_st_pauliban.jpg",
+    "nota": 4,
+    "desc": "In a dimly lit St. Pauli bar from the 1932 film Razzia, Werner Hochbaum’s characters sit around a table with drinks, engaged in tense conversation beneath graffiti reading “Bank” and “Engel.”",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     598,
+     315
+    ]
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/228-le-baron-fantome-1943": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BN2JlZGIyNzktZjA3Ny00OThiLWE0MjEtOWNkMGFjN2MxYjhmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "nota": 5,
+    "desc": "A dramatic poster for Serge de Poligny’s 1943 film Le Baron Fantôme features a man in a flowing pink cloak standing before a dark, jagged castle under stormy skies, with a horse-drawn carriage crossing a bridge below.",
+    "status": "descartada",
+    "motivo": "proporção 0.75"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BY2YxMmFmOWYtNGRhYS00MTI3LWE5OTgtNDBlYjE5MDJlMDM5XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "This vintage French movie poster for \"Le Baron fantôme\" (The Phantom Baron) from 1943, directed by Serge de Poligny, features a dramatic illustration of the titular phantom in a military uniform, surrounded by other characters including a woman in a white dress and a man in a brown suit, with the fi",
+    "status": "descartada",
+    "motivo": "colorida num filme P&B (38)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://l450v.alamy.com/450v/k3gp4g/le-baron-fantome-directed-by-serge-de-poligny-with-alain-cuny-date-k3gp4g.jpg",
+    "nota": 7,
+    "desc": "In a dimly lit stone chamber from the 1943 film Le Baron fantôme by Serge de Poligny, a woman in a long gown confronts a man in a dark robe holding a staff, while another man carries a limp figure and a seated woman observes from the steps.",
+    "status": "descartada",
+    "motivo": "banco de imagens com marca-d'água"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDEzYjBmMTQtZmM4Mi00OTJkLTkwYWEtNzExNDE4Zjg4OTA1XkEyXkFqcGc@._V1_.jpg",
+    "nota": 5,
+    "desc": "A vintage movie poster for Serge de Poligny’s 1943 film Le Baron Fantôme features Odette Joyeux and Alain Cuny in dramatic poses, with a man carrying a woman in yellow and another holding a lantern, all set against a moody blue backdrop listing the cast and crew.",
+    "status": "descartada",
+    "motivo": "proporção 0.74"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://resizing.flixster.com/4ogbgwGTR6bLTbmT6Rx85PMthGg=/fit-in/352x330/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p19497_i_h11_ac.jpg",
+    "nota": 7,
+    "desc": "In a dimly lit room, a woman in an ornate gown stands beside a seated man in a military uniform, while another woman in a frilly dress looks on, all appearing in a still from the 1943 film Le Baron fantôme directed by Serge de Poligny.",
+    "status": "descartada",
+    "motivo": "pequena (352x198)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/230-le-rideau-cramoisi-1953": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://www.moma.org/d/assets/W1siZiIsIjIwMjIvMDQvMTQvNWtzMm13OW83OF9MX0VkdWNhdGlvbl9zZW50aW1lbnRhbGVfZmlsbV9zdGlsbF80LmpwZyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ/L%E2%80%99Education_sentimentale_film_still_4.jpg?sha=ad9668e1a59e2da1",
+    "nota": 7,
+    "desc": "In a tender moment from Alexandre Astruc’s 1953 film *Le Rideau cramoisi*, a man leans over a woman lying down, their faces inches apart in an intimate, emotionally charged embrace.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1280,
+     922
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://m.media-amazon.com/images/M/MV5BMDk0NjRiZmQtZDU0Yy00NDA3LThhNTItNmNjMDMwY2MxMzg2XkEyXkFqcGc@._V1_.jpg",
+    "nota": 9,
+    "desc": "A collage of black-and-white stills from Alexandre Astruc’s 1953 film Le Rideau cramoisi features a man in ornate military attire, a woman in profile beside a lamp, and other dramatic moments including a bare foot near a curtain and a tense indoor gathering.",
+    "status": "descartada",
+    "motivo": "pequena (295x401)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/45872/cache-36170-1745490535/image-w1280.jpg?size=800x",
+    "nota": 9,
+    "desc": "In a still from Alexandre Astruc’s 1953 film Le Rideau cramoisi, a woman lies asleep in bed, her face serene under soft lighting, one hand resting near her head while the other rests on the blanket covering her.",
+    "status": "descartada",
+    "motivo": "cópia de uma imagem que o filme já tem ou que foi recusada"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/1/8/2/0/9/3/182093-the-crimson-curtain-0-230-0-345-crop.jpg?v=92d125b19a",
+    "nota": 2,
+    "desc": "In Le Rideau cramoisi (1953), a woman in a ruffled white blouse looks down pensively while a man in a decorated military uniform stands behind her, gazing forward with a somber expression.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://www.newwavefilm.com/images/le-rideau-cramoisi.png",
+    "nota": 6,
+    "desc": "In Le Rideau cramoisi (1953), a woman sits at a lavishly set table, her hands clasped beneath her chin as she gazes upward with a look of quiet awe or apprehension, bathed in soft light filtering through sheer curtains.",
+    "status": "descartada",
+    "motivo": "pequena (302x210)"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
+ },
+ "vg/242-h2s-1969": {
+  "candidatas": [
+   {
+    "fonte": "tavily",
+    "url": "https://a.ltrbxd.com/resized/film-poster/2/0/5/0/8/2/205082-h2s-0-600-0-900-crop.jpg?v=5d6c2f6348",
+    "nota": 0,
+    "desc": "A young man with dark, shoulder-length hair stands against a grid background, surrounded by large, colorful, scattered letters and the bold, explosive title \"H2S,\" with credits above identifying it as a 1969 film by Roberto Faenza.",
+    "status": "reserva"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/d4/H2S_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    "nota": 5,
+    "desc": "A woman with curly hair sits atop a giant red-and-white polka-dotted mushroom beneath the bold title H2S, with barbed wire stretching across the grid background and credits below naming Roberto Faenza as director and Lionel Stander, Ennio Morricone, and others.",
+    "status": "descartada",
+    "motivo": "pequena (220x422)"
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.mubicdn.net/images/film/262604/cache-533498-1745496989/image-w1280.jpg",
+    "nota": 6,
+    "desc": "In a still from Roberto Faenza’s 1969 film H2S, a man with glasses and a white shirt sits before a large monitor, framed against a vivid red backdrop of abstract molecular patterns.",
+    "status": "aceita",
+    "arquivo": "x1-tavily.jpg",
+    "conferida": true,
+    "tamanho": [
+     1276,
+     720
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://rarefilmm.com/wp-content/uploads/2020/02/h2ss.jpg",
+    "nota": 4,
+    "desc": "A man, likely a character from Roberto Faenza’s 1969 film H2S, lies back with his head encased in a bulky, mechanical headset featuring twin viewing ports and earpieces, his hands raised and mouth slightly open as if reacting to the device.",
+    "status": "recusada",
+    "arquivo": null,
+    "conferida": false,
+    "tamanho": [
+     685,
+     511
+    ]
+   },
+   {
+    "fonte": "tavily",
+    "url": "https://images.plex.tv/photo?size=large-1920&scale=1&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F9d11uttksLOCX5PfbOaj6tTYSX8.jpg",
+    "nota": 2,
+    "desc": "",
+    "status": "reserva"
+   }
+  ],
+  "consultas": [
+   "gratuitas",
+   "tavily"
+  ]
  }
 }
