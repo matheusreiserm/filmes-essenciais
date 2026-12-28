@@ -5,7 +5,7 @@ Língua Alemã, Nórdico, América Latina, Ibérico & Mediterrâneo, Ásia, EUA 
 Antípodas, Oriente Médio & África e Vanguardas Europeias), com busca, filtros, sorteio e marcações
 de "visto" e "quero ver".
 
-Site: https://filmes-essenciais.firebaseapp.com (só abre com a conta Google do dono)
+Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google do dono)
 
 ## O que há aqui
 
@@ -18,6 +18,9 @@ Site: https://filmes-essenciais.firebaseapp.com (só abre com a conta Google do 
 - `buscar_frames_extras.py`: completa os frames que o TMDB não tem, com o próprio TMDB sem filtro
   de idioma, o Wikimedia Commons, a MUBI (pelo Wikidata) e, se pedido, a busca de imagens do
   Tavily. O registro do que foi aceito ou recusado fica em `frames_extras.json`.
+- `buscar_dominio_publico.py`: acha cópias dos filmes em domínio público no Brasil (Wikimedia Commons e
+  Internet Archive, pelo Wikidata e por busca), que tocam na própria ficha. O registro das escolhidas,
+  reservas e recusadas fica em `dominio_publico.json`; só entram no site as conferidas.
 - `gerar_catalogo.py` + `catalogo_modelo.html`: geram o catálogo em duas versões: `catalogo_local/`,
   sem cifra, que abre direto do disco, e `site/`, a que vai ao Firebase Hosting.
 - `catalogo_acesso.html`: a entrada do site publicado (login Google e decifração no navegador).
@@ -30,7 +33,7 @@ As pastas `frames*/` (imagens originais, perto de 1 GB), `dist*/` (livros), `cat
 
 ## Atualizar o site
 
-```
+```bash
 python gerar_catalogo.py --publicar
 ```
 
@@ -53,6 +56,22 @@ login no mesmo domínio do Firebase Auth.
 As marcações ficam no navegador de cada aparelho. Para levá-las a outro, use "Exportar marcações"
 num e "Importar" no outro.
 
+## Filmes em domínio público
+
+No Brasil, a obra audiovisual fica protegida por 70 anos contados de 1º de janeiro do ano seguinte
+ao lançamento (Lei 9.610/98, art. 44): em 2026, os filmes até 1955. Para esses, a ficha mostra o
+botão "Assistir", que toca a cópia escolhida ali mesmo, e o filtro "Todos os filmes" ganha a opção
+"Para assistir aqui". O ano de referência é o do catálogo. A busca já traz os filmes que entram em
+domínio público no próximo 1º de janeiro, e a página só os mostra a partir desse dia.
+
+```bash
+python buscar_dominio_publico.py                 # busca (pula os já buscados; --sem-copia refaz os que não acharam)
+python buscar_dominio_publico.py --folha         # folhas para conferir, em revisao_dominio_publico/
+python buscar_dominio_publico.py --recusar vg/074
+python buscar_dominio_publico.py --conferido vg  # depois de conferir as folhas do acervo
+python gerar_catalogo.py --publicar
+```
+
 ## Chaves
 
 Num arquivo `.env` ao lado dos scripts, fora do repositório: `TMDB_API_KEY=...` e `CHAVE_SITE=...`
@@ -62,4 +81,5 @@ Num arquivo `.env` ao lado dos scripts, fora do repositório: `TMDB_API_KEY=...`
 
 Dados, sinopses e a maior parte dos frames: The Movie Database (TMDB). Este projeto usa a API do
 TMDB, mas não é endossado nem certificado pelo TMDB. Frames complementares: Wikimedia Commons, MUBI
-e busca de imagens na web.
+e busca de imagens na web. Vídeos dos filmes em domínio público: Wikimedia Commons e Internet Archive,
+tocados direto de lá.

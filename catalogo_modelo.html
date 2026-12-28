@@ -486,6 +486,60 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
 }
 /* Enquanto a imagem não chega (no site publicado ela vem cifrada), sem o texto alternativo */
 .quadro > img.sprite:not([src]) { visibility: hidden; }
+/* Filmes em domínio público no Brasil: selo no cartão e vídeo na ficha */
+.selo-assistir {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(10, 12, 18, 0.66);
+  color: #f4f2ec;
+}
+.selo-assistir svg { width: 11px; height: 11px; margin-left: 2px; }
+.quadro > .tocar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(10, 12, 18, 0.74);
+  color: #f4f2ec;
+  font: 600 15px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.quadro > .tocar:hover, .quadro > .tocar:focus-visible { background: var(--rouge); }
+.quadro > .tocar svg { width: 14px; height: 14px; }
+.quadro.tocando { background: #000; }
+.quadro > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.ficha-video {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font: 500 14px/1.4 var(--f-rotulo);
+  letter-spacing: 0.03em;
+  color: var(--cinza);
+}
+.ficha-video a { color: var(--bleu); text-underline-offset: 3px; }
+.ficha-video select {
+  font: 500 14px/1.2 var(--f-rotulo);
+  padding: 4px 6px;
+  border: 1px solid var(--fio);
+  border-radius: 4px;
+  background: var(--folha);
+}
 .quadro.sem-frame {
   display: grid;
   place-items: center;
@@ -663,6 +717,15 @@ window.iniciarCatalogo = (D, imagem) => {
   const sobrenome = (d) => norm(String(d).split(/\s+e\s+|,|\//)[0].trim().split(/\s+/).pop());
   const ICONE_VISTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICONE_QUERO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const ICONE_TOCAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>';
+  // Domínio público no Brasil: 70 anos contados de 1º de janeiro do ano seguinte ao lançamento (Lei 9.610/98,
+  // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
+  const ANO_LIVRE = new Date().getFullYear() - 71;
+  const assistivel = (f) => Boolean(f.video) && f.ano <= ANO_LIVRE;
+  const duracaoTexto = (s) => {
+    const m = Math.round(s / 60);
+    return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} min`;
+  };
   const EMBLEMA = {
     fr: '<span class="tricolor"><i></i><i></i><i></i></span>',
     ja: '<span class="hinomaru"></span>',
@@ -768,6 +831,10 @@ window.iniciarCatalogo = (D, imagem) => {
     const paises = [...new Set(col.filmes.map((f) => grupoPais(f.pais)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt"));
     $("#fPais").innerHTML = '<option value="">Todos os países</option>' + paises.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
     $("#fPais").hidden = paises.length < 2;
+    const nAssistir = col.filmes.filter(assistivel).length;
+    const opcoesMarca = [["", "Todos os filmes"], ["nao", "Ainda não vistos"], ["quero", "Quero ver"], ["visto", "Vistos"]];
+    if (nAssistir) opcoesMarca.push(["assistir", `Para assistir aqui (${nAssistir})`]);
+    $("#fMarca").innerHTML = opcoesMarca.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
     for (const [campo, sel] of CAMPOS) {
       const el = $(sel);
       const v = col.estado[campo];
@@ -778,6 +845,7 @@ window.iniciarCatalogo = (D, imagem) => {
   }
 
   function passaMarca(f) {
+    if (col.estado.marca === "assistir") return assistivel(f);
     const m = marcas[chave(col, f.id)];
     if (col.estado.marca === "nao") return m !== "visto";
     if (col.estado.marca === "quero") return m === "quero";
@@ -827,11 +895,14 @@ window.iniciarCatalogo = (D, imagem) => {
     }
     const orig = norm(f.original) !== norm(f.titulo) ? `<span class="card-orig">${esc(f.original)}</span>` : "";
     const chip = CHIP_FOTO[f.fotoGrupo] ? `<span class="chip">${CHIP_FOTO[f.fotoGrupo]}</span>` : "";
+    const livre = assistivel(f);
+    const selo = livre ? `<span class="selo-assistir" title="Em domínio público: dá para assistir aqui">${ICONE_TOCAR}</span>` : "";
     el.innerHTML =
-      `<button type="button" class="card-abrir" aria-label="${esc(f.titulo)}, ${f.ano}: abrir ficha">` +
+      `<button type="button" class="card-abrir" aria-label="${esc(f.titulo)}, ${f.ano}: abrir ficha${livre ? " (dá para assistir aqui)" : ""}">` +
         `<span class="quadro">` +
           mini +
           chip +
+          selo +
           `<span class="carimbo">Visto</span><span class="fita"></span>` +
         `</span>` +
         `<span class="card-txt">` +
@@ -972,11 +1043,18 @@ window.iniciarCatalogo = (D, imagem) => {
   function preencherFicha() {
     const f = col.porId.get(fichaId);
     if (!f) return;
+    pararVideo();
     const n = f.frames;
     const vagas = col.vagas;
-    const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}"></div>`;
-    let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span></div>`;
+    const livre = assistivel(f);
+    const tocar = livre ? `<button type="button" class="tocar">${ICONE_TOCAR}<span>Assistir</span></button>` : "";
+    const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}">${k === 0 ? tocar : ""}</div>`;
+    let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span>${tocar}</div>`;
     if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
+    if (livre) {
+      html += `<p class="ficha-video" id="fichaVideo"><span>Domínio público no Brasil · ${duracaoTexto(f.video.duracao)} · cópia do ` +
+        `<a href="${esc(f.video.pagina)}" target="_blank" rel="noopener">${esc(f.video.fonte)}</a></span></p>`;
+    }
     $("#fichaFrames").innerHTML = html;
     if (n > 0) {
       imagem(srcFrames(col, f)).then((u) => {
@@ -1023,6 +1101,72 @@ window.iniciarCatalogo = (D, imagem) => {
     pintarFicha();
     // Adianta as imagens do filme seguinte e do anterior (no site publicado, chegam já decifradas)
     for (const v of [nav[i + 1], nav[i - 1]]) if (v && v.frames > 0) imagem(srcFrames(col, v)).catch(() => {});
+  }
+
+  // Vídeo na ficha: toma o lugar do frame principal. Cada cópia traz as fontes da melhor para a pior
+  // (no Commons, a primeira é a HLS, que só o Safari toca); fica a primeira que o navegador aceita.
+  function tocarVideo() {
+    const f = col.porId.get(fichaId);
+    if (!f || !assistivel(f)) return;
+    const v = document.createElement("video");
+    const fontes = f.video.fontes.filter((s) => v.canPlayType(s.type) !== "");
+    const legenda = $("#fichaVideo");
+    if (!fontes.length) {
+      legenda.append(" · este navegador não toca o formato desta cópia");
+      return;
+    }
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.setAttribute("aria-label", `${f.titulo} (${f.ano})`);
+    let atual = 0;
+    let escolha = null;
+    const carregar = (k, desde = 0) => {
+      atual = k;
+      if (escolha) escolha.value = String(k);
+      v.src = fontes[k].src;
+      if (desde > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = desde; }, { once: true });
+      v.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
+    };
+    // Arquivo que o navegador abre mas cuja imagem não decodifica (H.265 fora do Edge e do Safari): só viria
+    // o som. Passa para a fonte seguinte (no Internet Archive, a versão H.264 que o próprio site gera)
+    v.addEventListener("loadedmetadata", () => {
+      if (v.videoWidth === 0 && atual + 1 < fontes.length) carregar(atual + 1, v.currentTime);
+    });
+    // Fonte que falha (formato ou servidor): tenta a seguinte, do mesmo ponto
+    v.addEventListener("error", () => {
+      if (!v.getAttribute("src")) return;
+      if (atual + 1 < fontes.length) carregar(atual + 1, v.currentTime);
+      else if (!legenda.querySelector(".falhou")) legenda.insertAdjacentHTML("beforeend", '<span class="falhou">não deu para tocar a cópia agora</span>');
+    });
+    if (fontes.length > 1) {
+      escolha = document.createElement("select");
+      escolha.setAttribute("aria-label", "Qualidade do vídeo");
+      escolha.innerHTML = fontes.map((s, k) =>
+        `<option value="${k}">${s.type.startsWith("application/vnd.apple.mpegurl") ? "Qualidade automática" : s.altura ? `${s.altura}p` : "Original"}</option>`).join("");
+      escolha.addEventListener("change", () => carregar(Number(escolha.value), v.currentTime));
+      legenda.append(escolha);
+    }
+    // O Internet Archive às vezes leva quase um minuto para começar a mandar o vídeo
+    const aviso = document.createElement("span");
+    aviso.textContent = "carregando a cópia…";
+    legenda.append(aviso);
+    const tirarAviso = () => aviso.remove();
+    v.addEventListener("canplay", tirarAviso, { once: true });
+    v.addEventListener("error", () => { if (atual + 1 >= fontes.length) tirarAviso(); });
+    const q = $("#fichaFrames .quadro");
+    q.classList.add("tocando");
+    q.replaceChildren(v);
+    carregar(0);
+    v.focus();
+  }
+
+  function pararVideo() {
+    const v = $("#fichaFrames video");
+    if (!v) return;
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
   }
 
   function abrirFicha(id) {
@@ -1096,10 +1240,16 @@ window.iniciarCatalogo = (D, imagem) => {
   $("#fFechar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("keydown", (e) => {
+    // No vídeo e no seletor de qualidade, as setas são deles (avançar, voltar, trocar a opção)
+    if (e.target.closest("video, select")) return;
     if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); }
     if (e.key === "ArrowRight") { e.preventDefault(); passo(1); }
   });
+  $("#fichaFrames").addEventListener("click", (e) => {
+    if (e.target.closest(".tocar")) tocarVideo();
+  });
   dlg.addEventListener("close", () => {
+    pararVideo();
     fichaId = null;
     try { history.replaceState(null, "", location.pathname + location.search); } catch { /* sem histórico */ }
   });

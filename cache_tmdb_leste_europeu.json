@@ -253,10 +253,9 @@
     "sinopse_idioma": "pt-BR",
     "backdrops": [
       {
-        "file_path": "/ntTV4sWN8NDoSvgamPRjYpxUgtL.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/ntTV4sWN8NDoSvgamPRjYpxUgtL.jpg",
+        "motivo": "cartaz"
       },
       {
         "file_path": "/xPuGtHPc1aADsfXds87noXVz2Hh.jpg",

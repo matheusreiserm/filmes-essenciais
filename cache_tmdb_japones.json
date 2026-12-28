@@ -342,10 +342,9 @@
     "sinopse_idioma": "pt-BR",
     "backdrops": [
       {
-        "file_path": "/fxleg2lXJEt9yL2djESaOcHjekx.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/fxleg2lXJEt9yL2djESaOcHjekx.jpg",
+        "motivo": "colagem de fotos"
       },
       {
         "file_path": "/22iOILRhkPOYdFRuTyixiwkhlwp.jpg",

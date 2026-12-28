@@ -46,6 +46,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -66,6 +67,7 @@ LOCAL = BASE_DIR / "catalogo_local"
 SITE = BASE_DIR / "site"
 MANIFESTOS = BASE_DIR / ".catalogo_manifestos"
 MARCA_CHAVE = MANIFESTOS / "chave_no_firestore"
+DOMINIO_PUBLICO = BASE_DIR / "dominio_publico.json"
 TITULO_PAGINA = "Filmes Essenciais"
 
 FIREBASE_PROJETO = "filmes-essenciais"
@@ -221,6 +223,25 @@ def grupo_foto(foto: str) -> str:
     return "P&B" if pb else ("Cores" if cor else "")
 
 
+def videos_em_dominio_publico() -> dict[str, dict[str, Any]]:
+    """As cópias escolhidas e já conferidas em dominio_publico.json (buscar_dominio_publico.py), por
+    "acervo/slug". A página só mostra o vídeo quando o filme está em domínio público no dia."""
+    if not DOMINIO_PUBLICO.exists():
+        return {}
+    saida = {}
+    for chave, entrada in json.loads(DOMINIO_PUBLICO.read_text(encoding="utf-8")).items():
+        e = next((c for c in entrada.get("candidatas", []) if c["status"] == "aceita"), None)
+        if not e or not e.get("conferida"):
+            continue
+        saida[chave] = {
+            "fonte": "Internet Archive" if e["fonte"] == "archive" else "Wikimedia Commons",
+            "pagina": e["pagina"],
+            "duracao": e["duracao"],
+            "fontes": [{"src": s["src"], "type": s["type"], "altura": s["altura"]} for s in e["fontes"]],
+        }
+    return saida
+
+
 def json_para_script(obj: Any) -> str:
     """JSON seguro dentro de <script type="application/json">."""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -267,6 +288,9 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
             velho.unlink()
     manifesto_path.write_text(json.dumps(novo_manifesto), encoding="utf-8")
 
+    videos = videos_em_dominio_publico()
+    # Os filmes em domínio público hoje e os que entram no próximo 1º de janeiro
+    ultimo_ano_livre = date.today().year - 70
     filmes: list[dict[str, Any]] = []
     for i, (filme, frames) in enumerate(zip(data["filmes"], frames_por_filme)):
         c = cache.get(filme["slug"]) or {}
@@ -302,6 +326,9 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
             "frames": min(len(frames), VAGAS),
             "mini": i if frames else -1,
         })
+        video = videos.get(f"{conf['id']}/{filme['slug']}")
+        if video and int(filme["ano"]) <= ultimo_ano_livre:
+            filmes[-1]["video"] = video
 
     return {
         "id": conf["id"],

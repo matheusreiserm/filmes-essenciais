@@ -83,16 +83,14 @@
     "sinopse_idioma": "pt-BR",
     "backdrops": [
       {
-        "file_path": "/fD3vuex2rLKXRAtNLEXqDFj8sqa.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/fD3vuex2rLKXRAtNLEXqDFj8sqa.jpg",
+        "motivo": "ilustração de cartaz"
       },
       {
-        "file_path": "/1tjtJk8eZabD9tU5N5TcUT1GFgw.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/1tjtJk8eZabD9tU5N5TcUT1GFgw.jpg",
+        "motivo": "ilustração de cartaz"
       },
       {
         "file_path": "/n5i0V3KWdT6V2JYSbz1JRNi3Vo8.jpg",
@@ -117,10 +115,9 @@
     "sinopse_idioma": "pt-BR",
     "backdrops": [
       {
-        "file_path": "/cA9iGtvjRGJHzDBfrq48l0eyCvA.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/cA9iGtvjRGJHzDBfrq48l0eyCvA.jpg",
+        "motivo": "cartaz"
       },
       {
         "file_path": "/u06SympEEMb7pLhR9W3tvydHT9L.jpg",
@@ -480,10 +477,9 @@
     "sinopse_idioma": "fr-FR",
     "backdrops": [
       {
-        "file_path": "/qxvojBs6i21bvp2mmAZhUweJ01U.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/qxvojBs6i21bvp2mmAZhUweJ01U.jpg",
+        "motivo": "cartaz"
       },
       {
         "file_path": "/lVnUdJ7nqho86UievvSr1LpfU6k.jpg",
@@ -1085,10 +1081,9 @@
     "sinopse_idioma": "en-US",
     "backdrops": [
       {
-        "file_path": "/a5NnbOz16fpNDdrR3pld6FTMW9I.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/a5NnbOz16fpNDdrR3pld6FTMW9I.jpg",
+        "motivo": "cartaz pintado"
       },
       {
         "file_path": "/ws8SvZfh95OXYJ51bddsxDgseQn.jpg",

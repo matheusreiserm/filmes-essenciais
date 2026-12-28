@@ -6606,10 +6606,9 @@
     "sinopse_idioma": "en-US",
     "backdrops": [
       {
-        "file_path": "/xXHcOp1Z3f0VB2N1sD6LVm6aMfy.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/xXHcOp1Z3f0VB2N1sD6LVm6aMfy.jpg",
+        "motivo": "cartaz"
       },
       {
         "file_path": "/klbQh8g2duQHcJAeaMxSJDcHI2d.jpg",

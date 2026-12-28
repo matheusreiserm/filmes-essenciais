@@ -325,10 +325,9 @@
     "sinopse_idioma": "pt-BR",
     "backdrops": [
       {
-        "file_path": "/4GLIDGOOzHSUYzwaFlxsbL9z5hY.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/4GLIDGOOzHSUYzwaFlxsbL9z5hY.jpg",
+        "motivo": "caricaturas de cartaz"
       },
       {
         "file_path": "/1XKxc3no2JKqiuMygrJDKO9I9ug.jpg",
@@ -337,10 +336,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/xbdZ6gRRvzE2HLvNCGbpxhp5TAt.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/xbdZ6gRRvzE2HLvNCGbpxhp5TAt.jpg",
+        "motivo": "caricaturas de cartaz"
       }
     ]
   },
