@@ -1,4 +1,4 @@
-# Chave do TMDB e caches do Python
+# Chaves (TMDB e a do site cifrado) e caches do Python
 .env
 __pycache__/
 *.pyc
@@ -14,5 +14,7 @@ revisao_frames/
 catalogo_mestre_cinema.html
 *.pdf
 
-# O site gerado vive no branch gh-pages (worktree em site/)
+# Catálogo gerado: a cópia local sem cifra e o site cifrado que vai ao Firebase Hosting
+catalogo_local/
 site/
+.firebase/

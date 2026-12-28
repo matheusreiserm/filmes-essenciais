@@ -5,7 +5,7 @@ Língua Alemã, Nórdico, América Latina, Ibérico & Mediterrâneo, Ásia, EUA 
 Antípodas, Oriente Médio & África e Vanguardas Europeias), com busca, filtros, sorteio e marcações
 de "visto" e "quero ver".
 
-Site: https://matheusreiserm.github.io/filmes-essenciais/
+Site: https://filmes-essenciais.firebaseapp.com (só abre com a conta Google do dono)
 
 ## O que há aqui
 
@@ -18,11 +18,15 @@ Site: https://matheusreiserm.github.io/filmes-essenciais/
 - `buscar_frames_extras.py`: completa os frames que o TMDB não tem, com o próprio TMDB sem filtro
   de idioma, o Wikimedia Commons, a MUBI (pelo Wikidata) e, se pedido, a busca de imagens do
   Tavily. O registro do que foi aceito ou recusado fica em `frames_extras.json`.
-- `gerar_catalogo.py` + `catalogo_modelo.html`: geram o site em `site/`.
+- `gerar_catalogo.py` + `catalogo_modelo.html`: geram o catálogo em duas versões: `catalogo_local/`,
+  sem cifra, que abre direto do disco, e `site/`, a que vai ao Firebase Hosting.
+- `catalogo_acesso.html`: a entrada do site publicado (login Google e decifração no navegador).
+- `firebase.json`, `.firebaserc`, `firestore.rules` e `gravar_chave_firestore.js`: o projeto
+  Firebase `filmes-essenciais` (Hosting, Firestore e login Google).
 - `gerar_catalogo_mestre.py`: índice único de todos os volumes, para uso no computador.
 
-As pastas `frames*/` (imagens originais, perto de 1 GB) e `dist*/` (livros) ficam só no
-computador. O site gerado vive no branch `gh-pages`, publicado pelo GitHub Pages.
+As pastas `frames*/` (imagens originais, perto de 1 GB), `dist*/` (livros), `catalogo_local/` e
+`site/` ficam só no computador.
 
 ## Atualizar o site
 
@@ -30,15 +34,29 @@ computador. O site gerado vive no branch `gh-pages`, publicado pelo GitHub Pages
 python gerar_catalogo.py --publicar
 ```
 
-Gera a página e as imagens que mudaram, faz o commit no `gh-pages` e o push. Num computador novo,
-antes da primeira vez: `git worktree add site gh-pages`.
+Gera a cópia local e o site cifrado e publica no Firebase Hosting; só sobem os arquivos que mudaram.
+Usa o Node (`npx firebase-tools`) com o login do Firebase CLI (`npx firebase-tools login`, uma vez
+por computador).
+
+## Acesso
+
+O Hosting serve arquivos para qualquer um, por isso os dados (`dados.bin`) e as imagens
+(`<pasta>/<id>.bin`) vão cifrados com AES-256-GCM. A página pede o login Google e lê a chave no
+Firestore, cujas regras só liberam a leitura para a conta do dono; sem a chave, os arquivos não
+servem para nada. A chave fica no `.env` (`CHAVE_SITE`); se ela se perder, apague a linha e rode
+`--publicar`: o script cria outra, cifra tudo de novo e a grava no Firestore. Para regravar a chave
+atual no Firestore: `python gerar_catalogo.py --gravar-chave`.
+
+No iPhone, use o endereço `firebaseapp.com` (o `web.app` redireciona para ele): o Safari só mantém o
+login no mesmo domínio do Firebase Auth.
 
 As marcações ficam no navegador de cada aparelho. Para levá-las a outro, use "Exportar marcações"
 num e "Importar" no outro.
 
-## Chave do TMDB
+## Chaves
 
-Num arquivo `.env` ao lado dos scripts, fora do repositório: `TMDB_API_KEY=...`
+Num arquivo `.env` ao lado dos scripts, fora do repositório: `TMDB_API_KEY=...` e `CHAVE_SITE=...`
+(esta o próprio script cria).
 
 ## Créditos
 

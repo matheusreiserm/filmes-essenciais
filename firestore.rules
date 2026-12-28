@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Tudo fechado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // A chave que abre o catálogo publicado (dados e imagens vão cifrados ao Hosting).
+    // Só a conta Google do dono lê; quem grava é o gerar_catalogo.py, pelo login do Firebase CLI.
+    match /acesso/chave {
+      allow read: if request.auth != null
+        && request.auth.token.email == "matheusreiserm@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+  }
+}

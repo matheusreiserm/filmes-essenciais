@@ -5,12 +5,19 @@ Cada acervo (França, Japão, Itália, Leste Europeu, Língua Alemã, Nórdico, 
 Mediterrâneo, Ásia, EUA & Canadá, Britânico & Antípodas, Oriente Médio & África) vira uma coleção
 da mesma página, com troca no topo.
 
-Saída, em site/ (o branch gh-pages do repositório, publicado no GitHub Pages):
-- index.html: a página inteira. Abre também direto do disco e funciona sem internet (as fontes
-  caem para as do sistema). As marcações "visto" e "quero ver" ficam guardadas no navegador; os
-  botões Exportar e Importar levam as marcações de um aparelho para outro.
-- <pasta do acervo>/<id>.webp: os frames de cada filme, 3 vagas de 960x540 empilhadas.
-- <pasta do acervo>/miniaturas.webp: as miniaturas da grade, todas numa só imagem.
+Duas saídas:
+- catalogo_local/: o catálogo inteiro, sem cifra, para abrir direto do disco (funciona sem
+  internet; as fontes caem para as do sistema). index.html com os dados embutidos;
+  <pasta do acervo>/<id>.webp com os frames de cada filme (3 vagas de 960x540 empilhadas);
+  <pasta do acervo>/miniaturas.webp com as miniaturas da grade, todas numa só imagem.
+- site/: o que vai ao Firebase Hosting (https://filmes-essenciais.firebaseapp.com). Os dados
+  (dados.bin) e as imagens (<pasta>/<id>.bin) vão cifrados com AES-256-GCM; a página pede o login
+  Google e busca a chave no Firestore, que só a conta do dono lê (firestore.rules). A chave fica
+  no .env (CHAVE_SITE); na primeira publicação o script a cria e a grava no Firestore.
+  A cifra é determinística: imagem que não mudou sai igual e o deploy não a envia de novo.
+
+As marcações "visto" e "quero ver" ficam guardadas no navegador; os botões Exportar e Importar
+levam as marcações de um aparelho para outro.
 
 Só as imagens de filmes cujos frames mudaram são refeitas (manifestos em .catalogo_manifestos/).
 Rode antes os geradores dos livros, que buscam os dados no TMDB e baixam os frames, e, se quiser,
@@ -18,31 +25,61 @@ buscar_frames_extras.py, que completa os frames que faltam no TMDB.
 
     python gerar_catalogo.py
     python gerar_catalogo.py --refazer-imagens
-    python gerar_catalogo.py --publicar          # gera, faz o commit do site e o push do gh-pages
+    python gerar_catalogo.py --publicar          # gera, cifra e publica no Firebase Hosting
+    python gerar_catalogo.py --gravar-chave      # grava de novo no Firestore a chave do .env
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
+import copy
+import gzip
+import hashlib
+import hmac
 import html
 import json
 import math
+import os
 import re
+import secrets
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-from gerar_livro_cinema_frances import BASE_DIR, clean_overview, collect_local_frames
+from gerar_livro_cinema_frances import (
+    BASE_DIR,
+    clean_overview,
+    collect_local_frames,
+    load_dotenv_file,
+)
 
 FRAME = (960, 540)
 MINIATURA = (320, 180)
 VAGAS = 3
 COLUNAS_MINI = 10
 MODELO = BASE_DIR / "catalogo_modelo.html"
+ACESSO = BASE_DIR / "catalogo_acesso.html"
+LOCAL = BASE_DIR / "catalogo_local"
 SITE = BASE_DIR / "site"
 MANIFESTOS = BASE_DIR / ".catalogo_manifestos"
+MARCA_CHAVE = MANIFESTOS / "chave_no_firestore"
 TITULO_PAGINA = "Filmes Essenciais"
+
+FIREBASE_PROJETO = "filmes-essenciais"
+FIREBASE_TOOLS = "firebase-tools@16.0.1"
+FIREBASE_SDK = "13.5.1"
+# Configuração web do Firebase: é pública por natureza; o que protege a chave são as regras do Firestore
+FIREBASE_CONFIG = {
+    "apiKey": "AIzaSyAxnhA4LVU_GHv9GiJfrR7QxvnsdEwUOUg",
+    "authDomain": "filmes-essenciais.firebaseapp.com",
+    "projectId": FIREBASE_PROJETO,
+    "appId": "1:89371605238:web:d21844d060fccd407294d7",
+}
+ENTRADA_LOCAL = ('<script>iniciarCatalogo(JSON.parse(document.getElementById("dados").textContent), '
+                 "(u) => Promise.resolve(u));</script>\n")
 
 # Um acervo por livro. `prefixo` entra na chave das marcações; `ancora`, no link direto (#f055, #j055).
 # O acervo francês usa prefixo vazio para manter as marcações já feitas.
@@ -282,7 +319,28 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
     }
 
 
-def montar(pasta_saida: Path, refazer: bool) -> None:
+def escrever_pagina(destino: Path, primeira: dict[str, Any], dados: str, entrada: str) -> None:
+    """index.html a partir do modelo; `dados` (o JSON embutido) entra por último, por ser o maior."""
+    texto = (
+        MODELO.read_text(encoding="utf-8")
+        .replace("__TITULO__", html.escape(TITULO_PAGINA))
+        .replace("__H1__", html.escape(primeira["titulo"]))
+        .replace("__SUBTITULO__", html.escape(primeira["subtitulo"]))
+        .replace("__ENTRADA__", entrada)
+        .replace("__DADOS__", dados)
+    )
+    cabeca, corpo = texto.split("<!--CORPO-->", 1)
+    destino.write_text(
+        '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '<meta name="robots" content="noindex, nofollow">\n'
+        + cabeca + "</head>\n<body>\n" + corpo + "</body>\n</html>\n",
+        encoding="utf-8",
+    )
+
+
+def montar(pasta_saida: Path, refazer: bool) -> list[dict[str, Any]]:
+    """A cópia local, sem cifra: index.html com os dados embutidos e as imagens em .webp."""
     colecoes: list[dict[str, Any]] = []
     for conf in COLECOES:
         if not conf["input"].exists():
@@ -292,24 +350,9 @@ def montar(pasta_saida: Path, refazer: bool) -> None:
     if not colecoes:
         raise SystemExit("Nenhum JSON de filmes encontrado.")
 
-    primeira = colecoes[0]
-    texto = (
-        MODELO.read_text(encoding="utf-8")
-        .replace("__TITULO__", html.escape(TITULO_PAGINA))
-        .replace("__H1__", html.escape(primeira["titulo"]))
-        .replace("__SUBTITULO__", html.escape(primeira["subtitulo"]))
-        .replace("__DADOS__", json_para_script({"colecoes": colecoes}))
-    )
-    cabeca, corpo = texto.split("<!--CORPO-->", 1)
     pagina = pasta_saida / "index.html"
-    pagina.write_text(
-        '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-        + cabeca + "</head>\n<body>\n" + corpo + "</body>\n</html>\n",
-        encoding="utf-8",
-    )
-    # Sem o Jekyll do GitHub Pages: o site já está pronto, é só servir os arquivos
-    (pasta_saida / ".nojekyll").touch()
+    dados = f'<script type="application/json" id="dados">{json_para_script({"colecoes": colecoes})}</script>'
+    escrever_pagina(pagina, colecoes[0], dados, ENTRADA_LOCAL)
 
     total, volume = 0, 0
     for c in colecoes:
@@ -318,39 +361,148 @@ def montar(pasta_saida: Path, refazer: bool) -> None:
         volume += sum(p.stat().st_size for p in arquivos)
         print(f"{c['nome']}: {len(c['filmes'])} filmes, {len(arquivos)} imagens "
               f"({sum(p.stat().st_size for p in arquivos) / 1e6:.1f} MB)")
-    print(f"\nPágina: {pagina} ({pagina.stat().st_size / 1e6:.1f} MB)")
+    print(f"\nCópia local: {pagina} ({pagina.stat().st_size / 1e6:.1f} MB)")
     print(f"Imagens: {total} arquivos, {volume / 1e6:.1f} MB")
+    return colecoes
 
 
-def publicar(pasta_saida: Path) -> None:
-    """Commit e push do site (a pasta é um worktree do branch gh-pages)."""
-    def git(*args: str) -> subprocess.CompletedProcess:
-        return subprocess.run(["git", "-C", str(pasta_saida), *args], check=True, text=True, capture_output=True)
+def chave_do_site() -> bytes:
+    """A chave AES-256 do site publicado (CHAVE_SITE no .env); cria uma se não houver."""
+    load_dotenv_file()
+    valor = os.environ.get("CHAVE_SITE", "").strip()
+    if valor:
+        chave = base64.b64decode(valor)
+        if len(chave) != 32:
+            raise SystemExit("CHAVE_SITE, no .env, não tem 32 bytes.")
+        return chave
+    chave = secrets.token_bytes(32)
+    texto = base64.b64encode(chave).decode()
+    env = BASE_DIR / ".env"
+    antes = env.read_bytes() if env.exists() else b""
+    with env.open("ab") as fh:
+        if antes and not antes.endswith(b"\n"):
+            fh.write(b"\n")
+        fh.write("\n# Chave AES-256 do catálogo publicado; a cópia que o navegador usa fica no Firestore\n"
+                 f"CHAVE_SITE={texto}\n".encode())
+    os.environ["CHAVE_SITE"] = texto
+    print("Chave nova do site criada no .env (CHAVE_SITE); vai ao Firestore na publicação.")
+    return chave
 
-    if not (pasta_saida / ".git").exists():
-        raise SystemExit(f"{pasta_saida} não é um worktree do gh-pages (git worktree add site gh-pages).")
-    git("add", "-A")
-    if not git("status", "--porcelain").stdout.strip():
-        print("Nada mudou no site; nada a publicar.")
-        return
-    git("commit", "-q", "-m", "Atualiza o catálogo")
-    git("push", "-q")
-    print("Site enviado ao GitHub; o Pages publica em um ou dois minutos.")
+
+def impressao(chave: bytes) -> str:
+    """Identifica a chave sem revelá-la (para saber qual delas já está no Firestore)."""
+    return hmac.new(chave, b"filmes-essenciais/impressao", hashlib.sha256).hexdigest()[:16]
+
+
+def cifrar_site(colecoes: list[dict[str, Any]], origem: Path, destino: Path, chave: bytes) -> None:
+    """O site publicado: dados e imagens da cópia local cifrados com AES-256-GCM. Cada arquivo é o
+    nonce (12 bytes) seguido do texto cifrado, com o caminho do arquivo como dado associado. O nonce
+    sai de um HMAC do caminho e do conteúdo: conteúdo igual dá arquivo igual, e conteúdo diferente,
+    nonce diferente."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    if (destino / ".git").exists():
+        raise SystemExit(f"{destino} ainda é um worktree do git; o site publicado agora é só a pasta cifrada.")
+    destino.mkdir(parents=True, exist_ok=True)
+    aes = AESGCM(chave)
+    chave_nonce = hmac.new(chave, b"filmes-essenciais/nonce", hashlib.sha256).digest()
+    gravados = 0
+
+    def cifrar(caminho: str, dados: bytes) -> str:
+        """Grava destino/caminho cifrado e devolve a versão (começo do nonce), que vai no endereço."""
+        nonlocal gravados
+        nonce = hmac.new(chave_nonce, caminho.encode() + b"\0" + dados, hashlib.sha256).digest()[:12]
+        alvo = destino / caminho
+        igual = False
+        if alvo.exists() and alvo.stat().st_size == len(nonce) + len(dados) + 16:
+            with alvo.open("rb") as fh:
+                igual = fh.read(len(nonce)) == nonce
+        if not igual:
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            alvo.write_bytes(nonce + aes.encrypt(nonce, dados, caminho.encode()))
+            gravados += 1
+        return nonce[:6].hex()
+
+    publicas = copy.deepcopy(colecoes)
+    esperados = {"index.html", "dados.bin"}
+    for c in publicas:
+        pasta = c["pasta"]
+        esperados.add(pasta)
+        nomes = {"miniaturas.bin"}
+        mini = f"{pasta}/miniaturas.bin"
+        c["mini"] = f"{mini}?v={cifrar(mini, (origem / pasta / 'miniaturas.webp').read_bytes())}"
+        for f in c["filmes"]:
+            if f["frames"] > 0:
+                nome = f"{int(f['id']):03d}.bin"
+                versao = cifrar(f"{pasta}/{nome}", (origem / pasta / f"{int(f['id']):03d}.webp").read_bytes())
+                f["img"] = f"{pasta}/{nome}?v={versao}"
+                nomes.add(nome)
+        for velho in (destino / pasta).iterdir():
+            if velho.is_file() and velho.name not in nomes:
+                velho.unlink()
+
+    json_publico = json.dumps({"colecoes": publicas}, ensure_ascii=False, separators=(",", ":"))
+    cifrar("dados.bin", gzip.compress(json_publico.encode("utf-8"), compresslevel=9, mtime=0))
+    entrada = (
+        ACESSO.read_text(encoding="utf-8")
+        .replace("__AUTH_DOMAIN__", FIREBASE_CONFIG["authDomain"])
+        .replace("__SDK__", FIREBASE_SDK)
+        .replace("__FIREBASE__", json.dumps(FIREBASE_CONFIG))
+    )
+    escrever_pagina(destino / "index.html", publicas[0], "", entrada)
+
+    # Tira o que sobrou de acervos ou publicações antigas
+    for velho in destino.iterdir():
+        if velho.name in esperados:
+            continue
+        if velho.is_dir() and re.fullmatch(r"[a-z]", velho.name):
+            shutil.rmtree(velho)
+        elif velho.is_file():
+            velho.unlink()
+
+    arquivos = [p for p in destino.rglob("*") if p.is_file()]
+    print(f"Site cifrado: {destino} ({len(arquivos)} arquivos, {sum(p.stat().st_size for p in arquivos) / 1e6:.1f} MB; "
+          f"{gravados} gravados agora)")
+
+
+def npx(*args: str) -> None:
+    exe = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+    subprocess.run([exe, "--yes", *args], cwd=BASE_DIR, check=True)
+
+
+def gravar_chave(chave: bytes) -> None:
+    """Grava a chave do .env no Firestore (acesso/chave), com o login do Firebase CLI."""
+    npx("-p", FIREBASE_TOOLS, "node", str(BASE_DIR / "gravar_chave_firestore.js"), FIREBASE_PROJETO)
+    MARCA_CHAVE.parent.mkdir(exist_ok=True)
+    MARCA_CHAVE.write_text(impressao(chave), encoding="utf-8")
+
+
+def publicar() -> None:
+    npx(FIREBASE_TOOLS, "deploy", "--only", "hosting", "--project", FIREBASE_PROJETO, "--non-interactive")
+    print(f"Publicado em https://{FIREBASE_CONFIG['authDomain']}/")
 
 
 def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="Gera o catálogo interativo (site do GitHub Pages).")
-    parser.add_argument("--output-dir", type=Path, default=SITE, help="Pasta do site (padrão: site/).")
+    parser = argparse.ArgumentParser(description="Gera o catálogo interativo (cópia local e site cifrado).")
     parser.add_argument("--refazer-imagens", action="store_true", help="Refaz todas as imagens do catálogo.")
-    parser.add_argument("--publicar", action="store_true", help="Depois de gerar, faz o commit e o push do site.")
+    parser.add_argument("--publicar", action="store_true", help="Depois de gerar, publica o site no Firebase Hosting.")
+    parser.add_argument("--gravar-chave", action="store_true", help="Grava de novo no Firestore a chave do .env.")
     args = parser.parse_args()
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    montar(args.output_dir, args.refazer_imagens)
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    colecoes = montar(LOCAL, args.refazer_imagens)
+    chave = chave_do_site()
+    cifrar_site(colecoes, LOCAL, SITE, chave)
+    gravada = MARCA_CHAVE.exists() and MARCA_CHAVE.read_text(encoding="utf-8").strip() == impressao(chave)
     if args.publicar:
-        publicar(args.output_dir)
+        publicar()
+    # A chave vai ao Firestore depois do deploy, para o site no ar nunca ficar com uma chave que não o abre
+    if args.gravar_chave or (args.publicar and not gravada):
+        gravar_chave(chave)
+    elif not gravada:
+        print("A chave do .env ainda não está no Firestore: ela vai na próxima publicação (--publicar).")
 
 
 if __name__ == "__main__":
