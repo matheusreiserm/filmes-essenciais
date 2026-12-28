@@ -17339,7 +17339,7 @@
      "https://archive.org/download/DieStraetheStreet-1923/DieStraetheStreet-1923.thumbs/DieStrasse_002574.jpg"
     ],
     "rank": 3,
-    "status": "aceita",
+    "status": "recusada",
     "titulo": "Die StraÃe (The Street) -1923 "
    }
   ],
@@ -32736,12 +32736,12 @@
      "https://archive.org/download/the-beloved-rogue-1927-tmdb120829/the-beloved-rogue-1927-tmdb120829.thumbs/The%20Beloved%20Rogue%20%281927%29_003600.jpg"
     ],
     "rank": 3,
-    "status": "aceita",
+    "status": "recusada",
     "titulo": "The Beloved Rogue"
    },
    {
     "altura": 480,
-    "conferida": false,
+    "conferida": true,
     "duracao": 5886,
     "fonte": "commons",
     "fontes": [
@@ -32766,7 +32766,7 @@
      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/The_Beloved_Rogue.webm/500px-seek%3D3531-The_Beloved_Rogue.webm.jpg"
     ],
     "rank": 4,
-    "status": "reserva",
+    "status": "aceita",
     "titulo": "The Beloved Rogue.webm"
    },
    {
