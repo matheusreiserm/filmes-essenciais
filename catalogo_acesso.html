@@ -28,6 +28,11 @@
     location.replace(`https://${dominio}${location.pathname}${location.search}${location.hash}`);
     return;
   }
+  if ("serviceWorker" in navigator && location.hostname === dominio) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    });
+  }
   // Marcações trazidas do endereço antigo (github.io): somam-se às deste navegador
   const m = /^#marcas=([A-Za-z0-9_-]+)$/.exec(location.hash);
   if (!m) return;

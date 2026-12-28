@@ -55,6 +55,20 @@ atual no Firestore: `python gerar_catalogo.py --gravar-chave`.
 No iPhone, use o endereço `firebaseapp.com` (o `web.app` redireciona para ele): o Safari só mantém o
 login no mesmo domínio do Firebase Auth.
 
+## Usar como aplicativo (iPhone e Smart TV)
+
+A pasta `pwa/` traz o manifesto (`manifest.webmanifest`), o *service worker* (`sw.js`) e os ícones
+para instalar o catálogo como aplicativo (PWA) depois de rodar `python gerar_catalogo.py --publicar`.
+
+- **iPhone:** abra `https://filmes-essenciais.firebaseapp.com` no **Safari**, faça login com sua
+  conta Google, toque em **Compartilhar** (quadrado com seta) → **Adicionar à Tela de Início** →
+  **Adicionar**. O ícone "Filmes" abre em tela cheia como app.
+- **Smart TV (AirPlay / espelhamento):** com o iPhone e a TV na mesma rede Wi-Fi, abra o catálogo
+  no iPhone e use o ícone de **AirPlay** do player (nos filmes em domínio público) ou o **Espelhamento
+  de Tela** na Central de Controle do iPhone.
+- **Navegador da Smart TV:** também abre o endereço, mas o login Google costuma ser mais prático
+  feito pelo celular com espelhamento.
+
 As marcações ficam no navegador de cada aparelho. Para levá-las a outro, use "Exportar marcações"
 num e "Importar" no outro.
 

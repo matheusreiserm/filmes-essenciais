@@ -11,8 +11,12 @@
         ]
       },
       {
-        "regex": "^/(index\\.html|dados\\.bin)?$",
+        "regex": "^/(index\\.html|dados\\.bin|sw\\.js|manifest\\.webmanifest)?$",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/manifest.webmanifest",
+        "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
       },
       {
         "regex": "^/[a-z]/[^/]+\\.bin$",

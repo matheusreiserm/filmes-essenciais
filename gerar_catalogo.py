@@ -63,6 +63,7 @@ VAGAS = 3
 COLUNAS_MINI = 10
 MODELO = BASE_DIR / "catalogo_modelo.html"
 ACESSO = BASE_DIR / "catalogo_acesso.html"
+PWA = BASE_DIR / "pwa"
 LOCAL = BASE_DIR / "catalogo_local"
 SITE = BASE_DIR / "site"
 MANIFESTOS = BASE_DIR / ".catalogo_manifestos"
@@ -359,7 +360,9 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
     }
 
 
-def escrever_pagina(destino: Path, primeira: dict[str, Any], dados: str, entrada: str) -> None:
+def escrever_pagina(
+    destino: Path, primeira: dict[str, Any], dados: str, entrada: str, pwa: bool = False
+) -> None:
     """index.html a partir do modelo; `dados` (o JSON embutido) entra por último, por ser o maior."""
     texto = (
         MODELO.read_text(encoding="utf-8")
@@ -369,11 +372,25 @@ def escrever_pagina(destino: Path, primeira: dict[str, Any], dados: str, entrada
         .replace("__ENTRADA__", entrada)
         .replace("__DADOS__", dados)
     )
+    meta_pwa = ""
+    if pwa:
+        meta_pwa = (
+            '<link rel="manifest" href="/manifest.webmanifest">\n'
+            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
+            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+            '<meta name="theme-color" content="#f1f2f5" media="(prefers-color-scheme: light)">\n'
+            '<meta name="theme-color" content="#0c101b" media="(prefers-color-scheme: dark)">\n'
+            '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+            '<meta name="mobile-web-app-capable" content="yes">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+            '<meta name="apple-mobile-web-app-title" content="Filmes">\n'
+        )
     cabeca, corpo = texto.split("<!--CORPO-->", 1)
     destino.write_text(
         '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<meta name="robots" content="noindex, nofollow">\n'
+        + meta_pwa
         + cabeca + "</head>\n<body>\n" + corpo + "</body>\n</html>\n",
         encoding="utf-8",
     )
@@ -489,7 +506,19 @@ def cifrar_site(colecoes: list[dict[str, Any]], origem: Path, destino: Path, cha
         .replace("__SDK__", FIREBASE_SDK)
         .replace("__FIREBASE__", json.dumps(FIREBASE_CONFIG))
     )
-    escrever_pagina(destino / "index.html", publicas[0], "", entrada)
+    escrever_pagina(destino / "index.html", publicas[0], "", entrada, pwa=True)
+
+    # Copia os arquivos do PWA (manifesto, service worker e ícones) sem regravar se iguais
+    if PWA.is_dir():
+        for arq in sorted(PWA.iterdir()):
+            if not arq.is_file():
+                continue
+            esperados.add(arq.name)
+            alvo = destino / arq.name
+            conteudo = arq.read_bytes()
+            if not alvo.exists() or alvo.read_bytes() != conteudo:
+                alvo.write_bytes(conteudo)
+                gravados += 1
 
     # Tira o que sobrou de acervos ou publicações antigas
     for velho in destino.iterdir():
