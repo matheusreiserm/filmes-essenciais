@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Filmes Essenciais</title>
+<script>
+// O catálogo mudou de endereço e agora só abre com login. As marcações guardadas neste navegador
+// vão junto, no fragmento do endereço (que não sai do navegador), e somam-se às do endereço novo.
+(() => {
+  const novo = "https://filmes-essenciais.firebaseapp.com/";
+  let destino = novo + location.hash;
+  try {
+    const marcas = JSON.parse(localStorage.getItem("catalogo-filmes-marcas-v1") || "null");
+    if (marcas && typeof marcas === "object" && Object.keys(marcas).length) {
+      destino = novo + "#marcas=" + btoa(JSON.stringify(marcas)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+  } catch { /* sem marcações */ }
+  location.replace(destino);
+})();
+</script>
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box;
+  font: 17px/1.5 Georgia, serif; background: #f1f2f5; color: #131826; }
+@media (prefers-color-scheme: dark) { body { background: #0c101b; color: #ebe8e1; } a { color: #8eaef2; } }
+</style>
+</head>
+<body>
+<p>O catálogo mudou para <a href="https://filmes-essenciais.firebaseapp.com/">filmes-essenciais.firebaseapp.com</a>.</p>
+</body>
+</html>
