@@ -526,14 +526,122 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
 }
 .quadro > .tocar:hover, .quadro > .tocar:focus-visible { background: var(--rouge); }
 .quadro > .tocar svg { width: 14px; height: 14px; }
+.quadro > .tocar-acoes {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+}
+.quadro > .tocar-acoes .tocar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(10, 12, 18, 0.78);
+  color: #f4f2ec;
+  font: 600 15px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.quadro > .tocar-acoes .tocar:hover, .quadro > .tocar-acoes .tocar:focus-visible { background: var(--rouge); }
+.quadro > .tocar-acoes .tocar.secundario { background: rgba(10, 12, 18, 0.62); border: 1px solid rgba(255, 255, 255, 0.35); }
+.quadro > .tocar-acoes .tocar svg { width: 14px; height: 14px; }
 .quadro.tocando { background: #000; }
 .quadro > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-hud {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.8);
+  color: #f4f2ec;
+  font: 600 13px/1 var(--f-rotulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 3;
+}
+.player-hud.visivel { opacity: 1; }
+.progresso-barra {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: rgba(10, 12, 18, 0.55);
+  pointer-events: none;
+}
+.progresso-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--rouge);
+}
+.continuar-sec {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--fio);
+}
+.continuar-sec h2 {
+  margin: 0 0 12px;
+  font: 500 clamp(20px, 2.4vw, 24px)/1.2 var(--f-titulo);
+}
+.continuar-trilho {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(190px, 230px);
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+.continuar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scroll-snap-align: start;
+  position: relative;
+}
+.continuar-card .card-abrir { width: 100%; }
+.continuar-info {
+  font: 600 12px/1.2 var(--f-rotulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  font-variant-numeric: tabular-nums;
+}
+.continuar-remover {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10, 12, 18, 0.72);
+  color: #f4f2ec;
+  font: 700 13px/1 var(--f-rotulo);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.continuar-remover:hover, .continuar-remover:focus-visible { background: var(--rouge); }
 .ficha-video {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
+  gap: 6px 12px;
   font: 500 14px/1.4 var(--f-rotulo);
   letter-spacing: 0.03em;
   color: var(--cinza);
@@ -545,6 +653,30 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
   border: 1px solid var(--fio);
   border-radius: 4px;
   background: var(--folha);
+}
+.video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 12px/1 var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 9px;
+  border: 1px solid var(--fio);
+  border-radius: 4px;
+  background: var(--folha);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.video-btn:hover, .video-btn:focus-visible { border-color: var(--cinza); }
+.video-btn.ativo { border-color: var(--bleu); color: var(--bleu); }
+.video-btn svg { width: 13px; height: 13px; flex: none; }
+.video-dica {
+  width: 100%;
+  font: 500 12px/1.3 var(--f-rotulo);
+  letter-spacing: 0.04em;
+  color: var(--cinza);
+  opacity: 0.85;
 }
 .quadro.sem-frame {
   display: grid;
@@ -675,6 +807,10 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
 </div>
 
 <main class="conteudo faixa">
+  <section class="continuar-sec" id="continuarSec" hidden aria-labelledby="continuarTitulo">
+    <h2 id="continuarTitulo">Continuar assistindo</h2>
+    <div class="continuar-trilho" id="continuarTrilho"></div>
+  </section>
   <p class="contagem" id="contagem" aria-live="polite"></p>
   <div class="lista" id="lista"></div>
   <p class="vazio" id="vazio" hidden>Nenhum filme com esses filtros. <button type="button" class="botao claro" id="limpar">Limpar filtros</button></p>
@@ -774,14 +910,137 @@ window.iniciarCatalogo = (D, imagem) => {
   let col = colecoes[0];
   const chave = (c, id) => c.prefixo + num(id);
 
-  // Marcações: ficam no navegador; Exportar e Importar levam a outro aparelho
+  // Marcações e progresso de vídeo: ficam no navegador; Exportar e Importar levam a outro aparelho
   const CHAVE_MARCAS = "catalogo-filmes-marcas-v1";
+  const CHAVE_PROGRESSO = "catalogo-filmes-progresso-v1";
   const CHAVE_FILTROS = "catalogo-filmes-filtros-v2";
   const local = {
     ler(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
     gravar(k, valor) { try { localStorage.setItem(k, JSON.stringify(valor)); } catch { /* sem armazenamento */ } },
   };
   let marcas = {};
+  let progresso = {};
+  let legendaUrlAtual = null;
+  let hudTimer = null;
+  let castCarregando = null;
+
+  const tempoTexto = (s) => {
+    const t = Math.max(0, Math.floor(Number(s) || 0));
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const seg = t % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(seg).padStart(2, "0")}` : `${m}:${String(seg).padStart(2, "0")}`;
+  };
+
+  function pctProgresso(f, p) {
+    if (!p || !f?.video) return 0;
+    const partes = f.video.partes || [{ duracao: f.video.duracao }];
+    const durTotal = partes.reduce((acc, x) => acc + (x.duracao || 0), 0) || p.duracao || 1;
+    const antes = partes.slice(0, p.parte || 0).reduce((acc, x) => acc + (x.duracao || 0), 0);
+    return Math.max(1, Math.min(100, Math.round(((antes + (p.tempo || 0)) / durTotal) * 100)));
+  }
+
+  function salvarProgresso(c, id, parte, tempo, duracao, totalPartes) {
+    const k = chave(c, id);
+    const t = Number(tempo) || 0;
+    const d = Number(duracao) || 0;
+    const terminou = d > 0 && parte >= totalPartes - 1 && t / d >= 0.95;
+    if (t < 5 || terminou) {
+      if (progresso[k]) {
+        const novo = { ...progresso };
+        delete novo[k];
+        progresso = novo;
+        local.gravar(CHAVE_PROGRESSO, progresso);
+        pintarCard(id);
+        renderContinuar();
+      }
+      return;
+    }
+    progresso = {
+      ...progresso,
+      [k]: { parte: Number(parte) || 0, tempo: Math.floor(t), duracao: Math.floor(d), atualizado: Date.now() },
+    };
+    local.gravar(CHAVE_PROGRESSO, progresso);
+    pintarCard(id);
+    renderContinuar();
+  }
+
+  function removerProgresso(c, id) {
+    const k = chave(c, id);
+    if (!progresso[k]) return;
+    const novo = { ...progresso };
+    delete novo[k];
+    progresso = novo;
+    local.gravar(CHAVE_PROGRESSO, progresso);
+    pintarCard(id);
+    renderContinuar();
+  }
+
+  function lerProgresso() {
+    const salvo = local.ler(CHAVE_PROGRESSO);
+    progresso = salvo && typeof salvo === "object" ? salvo : {};
+    for (const f of col.filmes) pintarCard(f.id);
+    renderContinuar();
+  }
+
+  // Converte .srt para .vtt em memória para anexar legendas externas no <video>
+  function srtParaVtt(texto) {
+    const limpo = String(texto || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    if (/^WEBVTT(\s|$)/.test(limpo.trimStart())) return limpo;
+    return "WEBVTT\n\n" + limpo.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+  }
+
+  // Carrega o SDK do Google Cast sob demanda apenas quando o usuário assiste um vídeo
+  function garantirCastSdk() {
+    if (window.cast && window.cast.framework) return Promise.resolve(true);
+    if (castCarregando) return castCarregando;
+    castCarregando = new Promise((resolve) => {
+      window.__onGCastApiAvailable = (ok) => {
+        if (ok && window.cast && window.cast.framework) {
+          try {
+            const appId = window.chrome?.cast?.media?.DEFAULT_MEDIA_RECEIVER_APP_ID || "CC1AD845";
+            const autoJoin = window.chrome?.cast?.AutoJoinPolicy?.ORIGIN_SCOPED || "origin_scoped";
+            window.cast.framework.CastContext.getInstance().setOptions({
+              receiverApplicationId: appId,
+              autoJoinPolicy: autoJoin,
+            });
+            resolve(true);
+            return;
+          } catch { /* sem suporte a Cast neste navegador */ }
+        }
+        resolve(false);
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";
+      s.async = true;
+      s.onerror = () => resolve(false);
+      document.head.append(s);
+      setTimeout(() => resolve(Boolean(window.cast && window.cast.framework)), 5000);
+    });
+    return castCarregando;
+  }
+
+  async function transmitirCast(f, fonte, tempoAtual) {
+    try {
+      const ok = await garantirCastSdk();
+      if (!ok || !window.cast?.framework || !window.chrome?.cast) return false;
+      const ctx = window.cast.framework.CastContext.getInstance();
+      await ctx.requestSession();
+      const session = ctx.getCurrentSession();
+      if (!session) return false;
+      const mediaInfo = new window.chrome.cast.media.MediaInfo(fonte.src, fonte.type || "video/mp4");
+      const meta = new window.chrome.cast.media.GenericMediaMetadata();
+      meta.title = `${f.titulo} (${f.ano})`;
+      meta.subtitle = f.diretor || "";
+      mediaInfo.metadata = meta;
+      const req = new window.chrome.cast.media.LoadRequest(mediaInfo);
+      if (tempoAtual > 0) req.currentTime = tempoAtual;
+      await session.loadMedia(req);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   let atual = [];
   let fichaId = null;
@@ -933,6 +1192,59 @@ window.iniciarCatalogo = (D, imagem) => {
     el.classList.toggle("quero", m === "quero");
     el.querySelector(".ac-visto").setAttribute("aria-pressed", String(m === "visto"));
     el.querySelector(".ac-quero").setAttribute("aria-pressed", String(m === "quero"));
+    const quadro = el.querySelector(".quadro");
+    if (!quadro) return;
+    let barra = quadro.querySelector(".progresso-barra");
+    const f = col.porId.get(id);
+    const p = progresso[chave(col, id)];
+    if (f && assistivel(f) && p) {
+      if (!barra) {
+        barra = document.createElement("span");
+        barra.className = "progresso-barra";
+        barra.innerHTML = "<span></span>";
+        quadro.append(barra);
+      }
+      barra.firstElementChild.style.width = `${pctProgresso(f, p)}%`;
+    } else if (barra) {
+      barra.remove();
+    }
+  }
+
+  function renderContinuar() {
+    const sec = $("#continuarSec");
+    const trilho = $("#continuarTrilho");
+    if (!sec || !trilho) return;
+    const itens = col.filmes
+      .filter((f) => assistivel(f) && progresso[chave(col, f.id)])
+      .map((f) => ({ f, p: progresso[chave(col, f.id)] }))
+      .sort((a, b) => (b.p.atualizado || 0) - (a.p.atualizado || 0));
+    if (!itens.length) {
+      sec.hidden = true;
+      trilho.replaceChildren();
+      return;
+    }
+    const { colunas, linhas } = col.miniaturas;
+    trilho.innerHTML = itens.map(({ f, p }) => {
+      let mini = "";
+      if (f.mini >= 0) {
+        const x = colunas > 1 ? (f.mini % colunas) / (colunas - 1) * 100 : 0;
+        const y = linhas > 1 ? Math.floor(f.mini / colunas) / (linhas - 1) * 100 : 0;
+        mini = `<span class="mini" style="background-image:var(--mini);background-size:${colunas * 100}% ${linhas * 100}%;background-position:${x.toFixed(4)}% ${y.toFixed(4)}%"></span>`;
+      }
+      const parteTxt = f.video.partes && f.video.partes.length > 1 ? `Parte ${(p.parte || 0) + 1} · ` : "";
+      const pct = pctProgresso(f, p);
+      return `<article class="continuar-card" data-id="${f.id}">` +
+        `<button type="button" class="continuar-remover" data-remover="${f.id}" aria-label="Remover ${esc(f.titulo)} de Continuar assistindo" title="Remover progresso">×</button>` +
+        `<button type="button" class="card-abrir" data-retomar="${f.id}" aria-label="Continuar ${esc(f.titulo)} em ${parteTxt}${tempoTexto(p.tempo)}">` +
+          `<span class="quadro">${mini}<span class="selo-assistir">${ICONE_TOCAR}</span><span class="progresso-barra"><span style="width:${pct}%"></span></span></span>` +
+          `<span class="card-txt">` +
+            `<span class="continuar-info">${parteTxt}${tempoTexto(p.tempo)} (${pct}%)</span>` +
+            `<span class="card-titulo">${esc(f.titulo)}</span>` +
+          `</span>` +
+        `</button>` +
+      `</article>`;
+    }).join("");
+    sec.hidden = false;
   }
 
   function cabecalhoSecao(s, qtd) {
@@ -1005,9 +1317,9 @@ window.iniciarCatalogo = (D, imagem) => {
     atualizarMarcas();
   }
 
-  // Leva as marcações para outro aparelho: um arquivo JSON que o outro navegador importa
+  // Leva as marcações (e o progresso) para outro aparelho: um arquivo JSON que o outro navegador importa
   function exportarMarcas() {
-    const arq = new Blob([JSON.stringify({ catalogo: "filmes-essenciais", versao: 1, marcas }, null, 1)], { type: "application/json" });
+    const arq = new Blob([JSON.stringify({ catalogo: "filmes-essenciais", versao: 1, marcas, progresso }, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(arq);
     a.download = `marcacoes-filmes-${new Date().toISOString().slice(0, 10)}.json`;
@@ -1015,7 +1327,8 @@ window.iniciarCatalogo = (D, imagem) => {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    setStatus(`${Object.keys(marcas).length} marcações exportadas.`);
+    const np = Object.keys(progresso).length;
+    setStatus(`${Object.keys(marcas).length} marcações${np ? ` e ${np} progressos` : ""} exportados.`);
   }
 
   async function importarMarcas(arquivo) {
@@ -1029,8 +1342,21 @@ window.iniciarCatalogo = (D, imagem) => {
       }
       marcas = m;
       local.gravar(CHAVE_MARCAS, marcas);
+      let np = 0;
+      if (dados && dados.progresso && typeof dados.progresso === "object") {
+        const p = { ...progresso };
+        for (const [k, v] of Object.entries(dados.progresso)) {
+          if (/^([a-z]{2}-)?\d{3}$/.test(k) && v && typeof v === "object" && Number.isFinite(v.tempo)) {
+            if (!p[k] || (v.atualizado || 0) >= (p[k].atualizado || 0)) { p[k] = v; np++; }
+          }
+        }
+        progresso = p;
+        local.gravar(CHAVE_PROGRESSO, progresso);
+        renderContinuar();
+      }
       atualizarMarcas();
-      setStatus(n ? `${n} marcações importadas e somadas às deste navegador.` : "O arquivo não tinha marcações.", n ? "" : "aviso");
+      const extra = np ? ` e ${np} progressos` : "";
+      setStatus(n || np ? `${n} marcações${extra} importadas e somadas às deste navegador.` : "O arquivo não tinha marcações.", n || np ? "" : "aviso");
     } catch {
       setStatus("Esse arquivo não parece um arquivo de marcações exportado daqui.", "erro");
     }
@@ -1054,7 +1380,16 @@ window.iniciarCatalogo = (D, imagem) => {
     const n = f.frames;
     const vagas = col.vagas;
     const livre = assistivel(f);
-    const tocar = livre ? `<button type="button" class="tocar">${ICONE_TOCAR}<span>Assistir</span></button>` : "";
+    const salvo = livre ? progresso[chave(col, f.id)] : null;
+    const parteTxt = salvo && f.video.partes && f.video.partes.length > 1 ? ` · Parte ${(salvo.parte || 0) + 1}` : "";
+    const tocar = livre
+      ? salvo
+        ? `<div class="tocar-acoes">` +
+            `<button type="button" class="tocar" data-modo="continuar">${ICONE_TOCAR}<span>Continuar${parteTxt} (${tempoTexto(salvo.tempo)})</span></button>` +
+            `<button type="button" class="tocar secundario" data-modo="inicio"><span>Do início</span></button>` +
+          `</div>`
+        : `<button type="button" class="tocar" data-modo="inicio">${ICONE_TOCAR}<span>Assistir</span></button>`
+      : "";
     const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}">${k === 0 ? tocar : ""}</div>`;
     let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span>${tocar}</div>`;
     if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
@@ -1114,7 +1449,7 @@ window.iniciarCatalogo = (D, imagem) => {
   // Vídeo na ficha: toma o lugar do frame principal. Cada cópia traz as fontes da melhor para a pior
   // (no Commons, a primeira é a HLS, que só o Safari toca); fica a primeira que o navegador aceita.
   // Seriado em episódios ou longa em rolos vem em partes, que tocam uma depois da outra.
-  function tocarVideo() {
+  function tocarVideo(doInicio = false) {
     const f = col.porId.get(fichaId);
     if (!f || !assistivel(f)) return;
     const v = document.createElement("video");
@@ -1125,15 +1460,31 @@ window.iniciarCatalogo = (D, imagem) => {
       legenda.append(" · este navegador não toca o formato desta cópia");
       return;
     }
+    const colAtual = col;
+    const idAtual = f.id;
+    const salvo = !doInicio ? progresso[chave(colAtual, idAtual)] : null;
+    const parteInicial = salvo && salvo.parte >= 0 && salvo.parte < partes.length ? salvo.parte : 0;
+    const tempoInicial = salvo ? Math.max(0, Number(salvo.tempo) || 0) : 0;
+
     v.controls = true;
     v.playsInline = true;
     v.preload = "auto";
+    v.setAttribute("x-webkit-airplay", "allow");
     v.setAttribute("aria-label", `${f.titulo} (${f.ano})`);
-    let parte = 0;
-    let fontes = partes[0].fontes;
+    let parte = parteInicial;
+    let fontes = partes[parteInicial].fontes;
     let atual = 0;
     let escolha = null;
     let aviso = null;
+    let ultimoSalvo = 0;
+    const hud = document.createElement("div");
+    hud.className = "player-hud";
+    const mostrarHud = (texto) => {
+      hud.textContent = texto;
+      hud.classList.add("visivel");
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => hud.classList.remove("visivel"), 900);
+    };
     // O Internet Archive às vezes leva quase um minuto para começar a mandar o vídeo
     const avisar = () => {
       if (aviso) return;
@@ -1142,12 +1493,31 @@ window.iniciarCatalogo = (D, imagem) => {
       legenda.append(aviso);
     };
     const tirarAviso = () => { if (aviso) aviso.remove(); aviso = null; };
+    const gravarAgora = (forcar = false) => {
+      const agora = Date.now();
+      if (!forcar && agora - ultimoSalvo < 5000) return;
+      ultimoSalvo = agora;
+      const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : (partes[parte]?.duracao || f.video.duracao || 0);
+      salvarProgresso(colAtual, idAtual, parte, v.currentTime, dur, partes.length);
+    };
     v.addEventListener("canplay", tirarAviso);
+    v.addEventListener("timeupdate", () => gravarAgora(false));
+    v.addEventListener("pause", () => gravarAgora(true));
+    v.addEventListener("seeked", () => gravarAgora(true));
+    v.dataset.parteAtual = String(parte);
+    v.dataset.duracaoParte = String(partes[parte]?.duracao || f.video.duracao || 0);
+    v._gravarProgresso = () => gravarAgora(true);
+    v._hud = mostrarHud;
+
     const carregar = (k, desde = 0) => {
       atual = k;
       if (escolha) escolha.value = String(k);
       v.src = fontes[k].src;
-      if (desde > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = desde; }, { once: true });
+      v.dataset.parteAtual = String(parte);
+      v.dataset.duracaoParte = String(partes[parte]?.duracao || f.video.duracao || 0);
+      if (desde > 0) v.addEventListener("loadedmetadata", () => {
+        try { v.currentTime = Math.min(desde, Math.max(0, (v.duration || desde) - 1)); } catch { /* ignore */ }
+      }, { once: true });
       v.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
     };
     // Arquivo que o navegador abre mas cuja imagem não decodifica (H.265 fora do Edge e do Safari): só viria
@@ -1176,39 +1546,135 @@ window.iniciarCatalogo = (D, imagem) => {
       legenda.insertBefore(escolha, aviso);
     };
     let seletorParte = null;
-    const irParaParte = (p) => {
+    const irParaParte = (p, desde = 0) => {
       // A parte nova começa na qualidade da anterior, quando a tem
-      const altura = fontes[atual].altura;
+      const altura = fontes[atual]?.altura;
       parte = p;
       fontes = partes[p].fontes;
       if (seletorParte) seletorParte.value = String(p);
       legenda.querySelector(".falhou")?.remove();
       montarQualidade();
       avisar();
-      carregar(Math.max(0, fontes.findIndex((s) => s.altura === altura)));
+      carregar(Math.max(0, fontes.findIndex((s) => s.altura === altura)), desde);
+      if (desde === 0) salvarProgresso(colAtual, idAtual, parte, 5, partes[parte]?.duracao || 0, partes.length);
     };
     if (partes.length > 1) {
       seletorParte = document.createElement("select");
       seletorParte.setAttribute("aria-label", "Parte do filme");
       seletorParte.innerHTML = partes.map((p, k) =>
         `<option value="${k}">Parte ${k + 1} de ${partes.length} · ${duracaoTexto(p.duracao)}</option>`).join("");
-      seletorParte.addEventListener("change", () => irParaParte(Number(seletorParte.value)));
+      seletorParte.value = String(parteInicial);
+      seletorParte.addEventListener("change", () => irParaParte(Number(seletorParte.value), 0));
       legenda.append(seletorParte);
-      v.addEventListener("ended", () => { if (parte + 1 < partes.length) irParaParte(parte + 1); });
+      v.addEventListener("ended", () => {
+        if (parte + 1 < partes.length) irParaParte(parte + 1, 0);
+        else removerProgresso(colAtual, idAtual);
+      });
+    } else {
+      v.addEventListener("ended", () => removerProgresso(colAtual, idAtual));
     }
+
+    // Legenda externa (.vtt ou .srt local)
+    const inputLeg = document.createElement("input");
+    inputLeg.type = "file";
+    inputLeg.accept = ".vtt,.srt,text/vtt,application/x-subrip";
+    inputLeg.hidden = true;
+    const btnLeg = document.createElement("button");
+    btnLeg.type = "button";
+    btnLeg.className = "video-btn";
+    btnLeg.textContent = "Legenda (.vtt/.srt)";
+    const btnRemoverLeg = document.createElement("button");
+    btnRemoverLeg.type = "button";
+    btnRemoverLeg.className = "video-btn";
+    btnRemoverLeg.textContent = "× Legenda";
+    btnRemoverLeg.hidden = true;
+    const limparLegenda = () => {
+      v.querySelectorAll("track").forEach((t) => t.remove());
+      if (legendaUrlAtual) { URL.revokeObjectURL(legendaUrlAtual); legendaUrlAtual = null; }
+      btnLeg.classList.remove("ativo");
+      btnLeg.textContent = "Legenda (.vtt/.srt)";
+      btnRemoverLeg.hidden = true;
+    };
+    btnLeg.addEventListener("click", () => inputLeg.click());
+    btnRemoverLeg.addEventListener("click", () => { limparLegenda(); mostrarHud("Legenda removida"); });
+    inputLeg.addEventListener("change", async (e) => {
+      const arq = e.target.files && e.target.files[0];
+      if (!arq) return;
+      try {
+        const conteudo = await arq.text();
+        const vtt = srtParaVtt(conteudo);
+        limparLegenda();
+        legendaUrlAtual = URL.createObjectURL(new Blob([vtt], { type: "text/vtt;charset=utf-8" }));
+        const track = document.createElement("track");
+        track.kind = "subtitles";
+        track.label = arq.name;
+        track.srclang = "pt";
+        track.default = true;
+        track.src = legendaUrlAtual;
+        v.append(track);
+        btnLeg.classList.add("ativo");
+        btnLeg.textContent = `Legenda: ${arq.name.slice(0, 22)}`;
+        btnRemoverLeg.hidden = false;
+        mostrarHud("Legenda carregada");
+      } catch {
+        mostrarHud("Erro ao ler legenda");
+      }
+      e.target.value = "";
+    });
+    legenda.append(inputLeg, btnLeg, btnRemoverLeg);
+
+    // Google Cast (Chromecast) — o AirPlay já funciona nativamente no Safari/iOS
+    const btnCast = document.createElement("button");
+    btnCast.type = "button";
+    btnCast.className = "video-btn";
+    btnCast.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>Transmitir';
+    btnCast.title = "Transmitir para Chromecast";
+    btnCast.hidden = true;
+    btnCast.addEventListener("click", async () => {
+      mostrarHud("Buscando TV/Chromecast…");
+      const ok = await transmitirCast(f, fontes[atual], v.currentTime);
+      if (ok) { v.pause(); mostrarHud("Transmitindo na TV"); }
+      else mostrarHud("Chromecast indisponível");
+    });
+    legenda.append(btnCast);
+    garantirCastSdk().then((ok) => { if (ok && v.isConnected) btnCast.hidden = false; });
+
+    // Botão para zerar progresso deste filme
+    const btnZerar = document.createElement("button");
+    btnZerar.type = "button";
+    btnZerar.className = "video-btn";
+    btnZerar.textContent = "Reiniciar";
+    btnZerar.title = "Voltar ao início e limpar progresso";
+    btnZerar.addEventListener("click", () => {
+      removerProgresso(colAtual, idAtual);
+      if (partes.length > 1 && parte !== 0) irParaParte(0, 0);
+      else { v.currentTime = 0; v.play().catch(() => {}); }
+      mostrarHud("Reiniciado");
+    });
+    legenda.append(btnZerar);
+
+    const dica = document.createElement("span");
+    dica.className = "video-dica";
+    dica.textContent = "Atalhos: Espaço/K pausar · ←/→ ±10s · J/L ±15s · F tela cheia · M mudo";
+    legenda.append(dica);
+
     montarQualidade();
     avisar();
     const q = $("#fichaFrames .quadro");
     q.classList.add("tocando");
-    q.replaceChildren(v);
-    carregar(0);
+    q.replaceChildren(v, hud);
+    carregar(0, tempoInicial);
+    if (tempoInicial > 0) mostrarHud(`Retomando em ${tempoTexto(tempoInicial)}`);
     v.focus();
   }
 
   function pararVideo() {
     const v = $("#fichaFrames video");
     if (!v) return;
+    if (typeof v._gravarProgresso === "function") v._gravarProgresso();
     v.pause();
+    v.querySelectorAll("track").forEach((t) => t.remove());
+    if (legendaUrlAtual) { URL.revokeObjectURL(legendaUrlAtual); legendaUrlAtual = null; }
     v.removeAttribute("src");
     v.load();
   }
@@ -1239,11 +1705,16 @@ window.iniciarCatalogo = (D, imagem) => {
     if (!col.cards.size) for (const f of col.filmes) col.cards.set(f.id, criarCard(col, f));
     const daVez = col;
     lista.style.setProperty("--mini", "none");
+    $("#continuarSec").style.setProperty("--mini", "none");
     imagem(col.mini).then((u) => {
-      if (col === daVez) lista.style.setProperty("--mini", `url("${u}")`);
+      if (col === daVez) {
+        lista.style.setProperty("--mini", `url("${u}")`);
+        $("#continuarSec").style.setProperty("--mini", `url("${u}")`);
+      }
     }).catch(() => { /* a grade fica sem miniaturas */ });
     montarFiltros();
     for (const f of col.filmes) pintarCard(f.id);
+    renderContinuar();
     atualizarPlacar();
     render();
   }
@@ -1275,6 +1746,19 @@ window.iniciarCatalogo = (D, imagem) => {
     if (ac) definirMarca(id, ac.dataset.marca);
     else if (e.target.closest(".card-abrir")) abrirFicha(id);
   });
+  $("#continuarTrilho").addEventListener("click", (e) => {
+    const rem = e.target.closest("[data-remover]");
+    if (rem) {
+      e.stopPropagation();
+      removerProgresso(col, Number(rem.dataset.remover));
+      return;
+    }
+    const ret = e.target.closest("[data-retomar]");
+    if (ret) {
+      abrirFicha(Number(ret.dataset.retomar));
+      tocarVideo(false);
+    }
+  });
   $(".ficha-acoes").addEventListener("click", (e) => {
     const ac = e.target.closest(".ac");
     if (ac && fichaId != null) definirMarca(fichaId, ac.dataset.marca);
@@ -1284,13 +1768,52 @@ window.iniciarCatalogo = (D, imagem) => {
   $("#fFechar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("keydown", (e) => {
-    // No vídeo e no seletor de qualidade, as setas são deles (avançar, voltar, trocar a opção)
-    if (e.target.closest("video, select")) return;
+    if (e.target.closest("select, input")) return;
+    const v = $("#fichaFrames video");
+    if (v) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (e.target === v && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === " ")) return;
+      if (k === " " || k === "k") {
+        e.preventDefault();
+        if (v.paused) { v.play().catch(() => {}); v._hud?.("Reproduzindo"); }
+        else { v.pause(); v._hud?.("Pausado"); }
+        return;
+      }
+      if (e.key === "ArrowLeft" || k === "j") {
+        e.preventDefault();
+        const delta = k === "j" ? 15 : 10;
+        v.currentTime = Math.max(0, v.currentTime - delta);
+        v._hud?.(`−${delta}s · ${tempoTexto(v.currentTime)}`);
+        return;
+      }
+      if (e.key === "ArrowRight" || k === "l") {
+        e.preventDefault();
+        const delta = k === "l" ? 15 : 10;
+        v.currentTime = Math.min(Number.isFinite(v.duration) ? v.duration : v.currentTime + delta, v.currentTime + delta);
+        v._hud?.(`+${delta}s · ${tempoTexto(v.currentTime)}`);
+        return;
+      }
+      if (k === "m") {
+        e.preventDefault();
+        v.muted = !v.muted;
+        v._hud?.(v.muted ? "Mudo" : "Som ligado");
+        return;
+      }
+      if (k === "f") {
+        e.preventDefault();
+        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+        else (v.requestFullscreen || v.webkitEnterFullscreen)?.call(v)?.catch?.(() => {});
+        return;
+      }
+      return;
+    }
     if (e.key === "ArrowLeft") { e.preventDefault(); passo(-1); }
     if (e.key === "ArrowRight") { e.preventDefault(); passo(1); }
   });
   $("#fichaFrames").addEventListener("click", (e) => {
-    if (e.target.closest(".tocar")) tocarVideo();
+    const btn = e.target.closest(".tocar");
+    if (btn) tocarVideo(btn.dataset.modo === "inicio");
   });
   dlg.addEventListener("close", () => {
     pararVideo();
@@ -1338,9 +1861,17 @@ window.iniciarCatalogo = (D, imagem) => {
     atualizarMarcas();
   }
   lerMarcas();
+  lerProgresso();
   setStatus("Marcações guardadas neste navegador.");
-  // Outra aba do catálogo mudou as marcações
-  window.addEventListener("storage", (e) => { if (e.key === CHAVE_MARCAS) lerMarcas(); });
+  // Outra aba do catálogo mudou as marcações ou o progresso
+  window.addEventListener("storage", (e) => {
+    if (e.key === CHAVE_MARCAS) lerMarcas();
+    if (e.key === CHAVE_PROGRESSO) lerProgresso();
+  });
+  window.addEventListener("beforeunload", () => {
+    const v = $("#fichaFrames video");
+    if (v && typeof v._gravarProgresso === "function") v._gravarProgresso();
+  });
   $("#btnExportar").addEventListener("click", exportarMarcas);
   $("#arqImportar").addEventListener("change", (e) => {
     const arq = e.target.files && e.target.files[0];
