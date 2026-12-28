@@ -1,16 +1,18 @@
 # Filmes Essenciais
 
-Catálogo interativo de treze acervos de 250 filmes cada (França, Japão, Itália, Leste Europeu,
+Catálogo interativo de catorze acervos de 250 filmes cada (França, Japão, Itália, Leste Europeu,
 Língua Alemã, Nórdico, América Latina, Ibérico & Mediterrâneo, Ásia, EUA & Canadá, Britânico &
-Antípodas, Oriente Médio & África e Vanguardas Europeias), com busca, filtros, sorteio e marcações
-de "visto" e "quero ver".
+Antípodas, Oriente Médio & África, Vanguardas Europeias e Era Muda), com busca, filtros, sorteio e
+marcações de "visto" e "quero ver".
 
 Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google do dono)
 
 ## O que há aqui
 
 - `filmes_<acervo>_250.json`: a lista de cada acervo, com seções, resenhas e as sinopses traduzidas
-  quando o TMDB não tinha versão em português.
+  quando o TMDB não tinha versão em português. Campos postos à mão: `tmdb_id` fixa o casamento com o
+  TMDB; `sem_tmdb`, com o `imdb_id`, marca filme que não existe lá; `duracao_min` corrige a duração
+  do TMDB.
 - `gerar_livro_cinema_<acervo>.py`: busca cada filme no TMDB (dados, sinopse e até 3 frames) e
   monta o livro do acervo. O motor comum é `gerar_livro_cinema_frances.py`; cada acervo guarda só
   a busca adaptada a ele e o projeto gráfico do livro.
@@ -69,8 +71,14 @@ python buscar_dominio_publico.py                 # busca (pula os já buscados; 
 python buscar_dominio_publico.py --folha         # folhas para conferir, em revisao_dominio_publico/
 python buscar_dominio_publico.py --recusar vg/074
 python buscar_dominio_publico.py --conferido vg  # depois de conferir as folhas do acervo
+python buscar_dominio_publico.py --igualar       # filmes repetidos entre acervos ficam com a melhor cópia conferida
 python gerar_catalogo.py --publicar
 ```
+
+O `--igualar` só compara cópias já conferidas: rode-o depois do `--conferido` do acervo novo. Seriado em
+episódios e longa em rolos vêm em partes, e a ficha passa sozinha de uma para a outra. Filme que
+sobreviveu só em parte leva no JSON `duracao_copia_min`, a duração do que restou, para a busca aceitar
+a cópia.
 
 ## Chaves
 

@@ -67,6 +67,7 @@ VOLUME_HINTS: dict[str, dict[str, str]] = {
     "oriente_africa": {"label": "Vol. XII — Oriente Médio, Cáucaso & África", "default_country": "África / Oriente Médio", "frames_dir": "frames_oriente_africa", "dist_dir": "dist_oriente_africa"},
     "africa": {"label": "Oriente Médio & África Radical", "default_country": "África / Oriente Médio", "frames_dir": "frames_africa", "dist_dir": "dist_africa"},
     "vanguarda_europeia": {"label": "Vol. XIII — Vanguardas Históricas & Europeias", "default_country": "Europa", "frames_dir": "frames_vanguarda_europeia", "dist_dir": "dist_vanguarda_europeia"},
+    "era_muda": {"label": "Vol. XIV — Era Muda Sombria & Surreal", "default_country": "Vários", "frames_dir": "frames_era_muda", "dist_dir": "dist_era_muda"},
 }
 
 
@@ -203,6 +204,7 @@ def load_catalog(json_paths: list[Path], base_dir: Path, out_html_dir: Path) -> 
         "frances", "franceses", "franca", "japones", "japoneses", "japao", "italiano", "italianos", "italia",
         "leste", "leste_europeu", "sovietico", "alemao", "nordico", "latam", "iberico",
         "asia", "eua", "britanico", "britanico_antipodas", "oriente_africa", "africa", "vanguarda_europeia",
+        "era_muda",
     ]
 
     def sort_key(p: Path) -> tuple[int, str]:

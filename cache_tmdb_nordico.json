@@ -20,10 +20,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/wgxNDrcdF6A4ut7xM1gus9le29g.jpg",
-        "width": 1280,
-        "height": 720,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/wgxNDrcdF6A4ut7xM1gus9le29g.jpg",
+        "motivo": "repete o 01 com outro corte"
       }
     ]
   },
@@ -172,10 +171,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/wjBIjUvj0CjbbbyV6A6jM2nkQ6r.jpg",
-        "width": 1280,
-        "height": 720,
-        "iso_639_1": "sv"
+        "file_path": null,
+        "recusado": "/wjBIjUvj0CjbbbyV6A6jM2nkQ6r.jpg",
+        "motivo": "cartaz"
       }
     ]
   },
@@ -308,10 +306,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/owMTfTKM2j9Lt0Myydmsi4Mhb4O.jpg",
-        "width": 1280,
-        "height": 720,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/owMTfTKM2j9Lt0Myydmsi4Mhb4O.jpg",
+        "motivo": "repete o 01"
       }
     ]
   },

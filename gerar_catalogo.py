@@ -2,8 +2,8 @@
 """
 Gera o catálogo interativo dos filmes, a partir dos mesmos JSONs, caches e frames dos livros.
 Cada acervo (França, Japão, Itália, Leste Europeu, Língua Alemã, Nórdico, América Latina, Ibérico &
-Mediterrâneo, Ásia, EUA & Canadá, Britânico & Antípodas, Oriente Médio & África) vira uma coleção
-da mesma página, com troca no topo.
+Mediterrâneo, Ásia, EUA & Canadá, Britânico & Antípodas, Oriente Médio & África, Vanguardas Europeias,
+Era Muda) vira uma coleção da mesma página, com troca no topo.
 
 Duas saídas:
 - catalogo_local/: o catálogo inteiro, sem cifra, para abrir direto do disco (funciona sem
@@ -164,6 +164,12 @@ COLECOES = [
         "cache": BASE_DIR / "cache_tmdb_vanguarda_europeia.json",
         "frames": BASE_DIR / "frames_vanguarda_europeia",
     },
+    {
+        "id": "mu", "nome": "Era Muda", "pasta": "m", "prefixo": "mu-", "ancora": "m",
+        "input": BASE_DIR / "filmes_era_muda_250.json",
+        "cache": BASE_DIR / "cache_tmdb_era_muda.json",
+        "frames": BASE_DIR / "frames_era_muda",
+    },
 ]
 
 CJK_CIRILICO = re.compile(r"[Ѐ-ӿႠ-ჿ԰-֏぀-ヿ㐀-鿿가-힯]")
@@ -215,9 +221,10 @@ def gravar_miniaturas(primeiros: list[Path | None], destino: Path) -> None:
 
 
 def grupo_foto(foto: str) -> str:
-    """'P&B / sépia' -> 'P&B'; 'P&B / inserções em cores' -> 'Mista'."""
+    """'P&B / sépia' e 'P&B / Tingido' -> 'P&B'; 'P&B / inserções em cores', 'P&B / Colorido à mão' e
+    'P&B / Technicolor' (sequências em cor) -> 'Mista'."""
     t = foto.lower()
-    pb, cor = "p&b" in t, "cor" in t
+    pb, cor = "p&b" in t, "cor" in t or "color" in t
     if pb and cor:
         return "Mista"
     return "P&B" if pb else ("Cores" if cor else "")
@@ -239,6 +246,12 @@ def videos_em_dominio_publico() -> dict[str, dict[str, Any]]:
             "duracao": e["duracao"],
             "fontes": [{"src": s["src"], "type": s["type"], "altura": s["altura"]} for s in e["fontes"]],
         }
+        # Seriado em episódios ou longa em rolos: a página toca uma parte depois da outra
+        if e.get("partes"):
+            saida[chave]["partes"] = [
+                {"duracao": p["duracao"], "fontes": [{"src": s["src"], "type": s["type"], "altura": s["altura"]} for s in p["fontes"]]}
+                for p in e["partes"]
+            ]
     return saida
 
 

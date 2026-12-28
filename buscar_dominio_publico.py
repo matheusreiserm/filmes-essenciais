@@ -97,6 +97,12 @@ def duracao_bate(seg: float, runtime: int | None, ano: int) -> bool:
     return lo * alvo - folga <= seg <= hi * alvo + folga
 
 
+def duracao_alvo(filme: dict[str, Any], c: dict[str, Any]) -> int | None:
+    """A duração que a cópia deve ter: a do TMDB ou, de filme que só sobreviveu em parte
+    ("duracao_copia_min" no JSON, como os 26 min de L'Uomo meccanico), a do que restou."""
+    return filme.get("duracao_copia_min") or c.get("runtime") or None
+
+
 def sobrenome(diretor: str) -> str:
     partes = normalizar(re.split(r",| e | & |/", diretor or "")[0]).split()
     return partes[-1] if partes else ""
@@ -115,6 +121,11 @@ def titulos_do_filme(filme: dict[str, Any]) -> list[str]:
 def radical_arquivo(nome: str) -> str:
     """O nome do vídeo original, sem extensão nem o sufixo das versões que o Archive deriva dele."""
     return re.sub(r"(\.ia|_512kb)$", "", Path(nome).stem)
+
+
+def ordem_natural(nome: str) -> list[Any]:
+    """Chave de ordenação em que 'parte 2' vem antes de 'parte 10'."""
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", nome)]
 
 
 def nota_nome(nome: str, filme: dict[str, Any]) -> int:
@@ -281,42 +292,90 @@ def candidata_ia(fontes: Fontes, ident: str, filme: dict[str, Any], runtime: int
         # melhor. Só com um dos dois, não dá para saber qual é o filme
         if melhor < 3 and len({radical_arquivo(a["arquivo"]) for a in bons}) > 1:
             return None, "vários vídeos com a duração do filme e nomes que não decidem"
+    base = {"fonte": "archive", "id": ident, "origem": origem, "titulo": titulo[:160],
+            "pagina": f"{IA}/details/{quote(ident)}", "idioma": texto(md.get("language"))[:30]}
     if not bons:
+        # Seriado em episódios ou longa em rolos: um vídeo por parte, que somados dão a duração do filme
+        partes = partes_do_item(ident, meta, arquivos, runtime, filme)
+        if partes:
+            primeira = partes[0]
+            meio = partes[len(partes) // 2]
+            quadros = quadros_do_video(meta, primeira["radical"], primeira["duracao"], (0.5,)) + \
+                quadros_do_video(meta, meio["radical"], meio["duracao"], (0.5,))
+            return {
+                **base, "fontes": primeira["fontes"], "duracao": round(sum(p["duracao"] for p in partes)),
+                # A cópia vale pela pior parte
+                "altura": min(p["altura"] for p in partes), "largura": min(p["largura"] for p in partes),
+                "rank": min(p["rank"] for p in partes),
+                "partes": [{"nome": p["nome"], "duracao": round(p["duracao"]), "fontes": p["fontes"]} for p in partes],
+                "quadros": [f"{IA}/download/{quote(ident)}/{quote(q)}" for q in quadros],
+            }, ""
         maior = max(a["duracao"] for a in arquivos)
         soma = sum(a["duracao"] for a in arquivos if a["rank"] == max(x["rank"] for x in arquivos))
         if duracao_bate(soma, runtime, int(filme["ano"])) and len({a["arquivo"] for a in arquivos}) > 1:
-            return None, f"em partes ({len(arquivos)} arquivos)"
+            return None, f"em partes que não deu para ordenar ({len(arquivos)} arquivos)"
         return None, f"duração {maior / 60:.0f} min (TMDB {runtime} min)"
     principal = max(bons, key=lambda a: (a["altura"], a["rank"]))
-    # Uma fonte por altura (a de formato preferido), da maior para a menor
+    quadros = quadros_do_video(meta, radical_arquivo(principal["arquivo"]), principal["duracao"], (0.25, 0.6))
+    return {
+        **base, "fontes": fontes_por_altura(ident, bons, principal),
+        "duracao": round(principal["duracao"]), "altura": principal["altura"], "largura": principal["largura"],
+        "rank": principal["rank"],
+        "quadros": [f"{IA}/download/{quote(ident)}/{quote(q)}" for q in quadros],
+    }, ""
+
+
+def fontes_por_altura(ident: str, versoes: list[dict[str, Any]], principal: dict[str, Any]) -> list[dict[str, Any]]:
+    """Uma fonte por altura (a de formato preferido), da maior para a menor, entre as versões com a
+    duração da principal (o Archive deriva H.264 e 512Kb do vídeo enviado)."""
     por_altura: dict[int, dict[str, Any]] = {}
-    for a in sorted(bons, key=lambda a: -a["rank"]):
+    for a in sorted(versoes, key=lambda a: -a["rank"]):
         if abs(a["duracao"] - principal["duracao"]) <= 5:
             por_altura.setdefault(a["altura"], a)
     tipos = {".webm": "video/webm"}
-    lista = [{"src": f"{IA}/download/{quote(ident)}/{quote(a['arquivo'])}",
-              "type": tipos.get(Path(a["arquivo"]).suffix.lower(), "video/mp4"), "altura": a["altura"]}
-             for a in sorted(por_altura.values(), key=lambda a: -a["altura"])]
-    # Quadros do próprio vídeo (o Archive tira um a cada minuto, mais ou menos), para a revisão
-    radical = radical_arquivo(principal["arquivo"])
+    return [{"src": f"{IA}/download/{quote(ident)}/{quote(a['arquivo'])}",
+             "type": tipos.get(Path(a["arquivo"]).suffix.lower(), "video/mp4"), "altura": a["altura"]}
+            for a in sorted(por_altura.values(), key=lambda a: -a["altura"])]
+
+
+def quadros_do_video(meta: dict[str, Any], radical: str, duracao: float, fracs: tuple[float, ...]) -> list[str]:
+    """Quadros do próprio vídeo (o Archive tira um a cada minuto, mais ou menos), para a revisão."""
+    nome_base = Path(radical).name
     todos = []
     for f in meta["files"]:
-        m = re.search(r"_(\d{6})\.jpg$", f.get("name", ""))
+        nome = Path(f.get("name", "")).name
+        m = re.search(r"_(\d{6})\.jpg$", nome)
         if f.get("format") == "Thumbnail" and m:
-            todos.append((int(m.group(1)), f["name"], Path(f["name"]).name.startswith(Path(radical).name)))
-    quadros = [(t, nome) for t, nome, do_arquivo in todos if do_arquivo] or [(t, nome) for t, nome, _ in todos]
-    escolhidos = []
-    for frac in (0.25, 0.6):
-        if quadros:
-            alvo = principal["duracao"] * frac
-            escolhidos.append(min(quadros, key=lambda q: abs(q[0] - alvo))[1])
-    return {
-        "fonte": "archive", "id": ident, "origem": origem, "titulo": titulo[:160],
-        "pagina": f"{IA}/details/{quote(ident)}", "fontes": lista,
-        "duracao": round(principal["duracao"]), "altura": principal["altura"], "largura": principal["largura"],
-        "idioma": texto(md.get("language"))[:30], "rank": principal["rank"],
-        "quadros": [f"{IA}/download/{quote(ident)}/{quote(q)}" for q in escolhidos],
-    }, ""
+            do_video = nome.startswith(nome_base) and re.fullmatch(r"(\.ia|_512kb)?_\d{6}\.jpg", nome[len(nome_base):])
+            todos.append((int(m.group(1)), f["name"], bool(do_video)))
+    quadros = [(t, nome) for t, nome, do_video in todos if do_video] or [(t, nome) for t, nome, _ in todos]
+    return [min(quadros, key=lambda q: abs(q[0] - duracao * frac))[1] for frac in fracs if quadros]
+
+
+def partes_do_item(ident: str, meta: dict[str, Any], arquivos: list[dict[str, Any]], runtime: int | None,
+                   filme: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """As partes do filme num item com um vídeo por episódio ou rolo, na ordem dos nomes dos arquivos,
+    se a soma bate com a duração do TMDB. Trailer, trecho e vinheta curta não contam como parte."""
+    grupos: dict[str, list[dict[str, Any]]] = {}
+    for a in arquivos:
+        radical = radical_arquivo(a["arquivo"])
+        if NAO_E_O_FILME.search(fora_do_titulo(Path(radical).name.replace("_", " "), filme)):
+            continue
+        grupos.setdefault(radical, []).append(a)
+    if not 2 <= len(grupos) <= 30:
+        return None
+    partes = []
+    for radical in sorted(grupos, key=ordem_natural):
+        versoes = grupos[radical]
+        principal = max(versoes, key=lambda a: (a["altura"], a["rank"]))
+        partes.append({"radical": radical, "nome": Path(radical).name, "duracao": principal["duracao"],
+                       "altura": principal["altura"], "largura": principal["largura"], "rank": principal["rank"],
+                       "fontes": fontes_por_altura(ident, versoes, principal)})
+    mediana = sorted(p["duracao"] for p in partes)[len(partes) // 2]
+    partes = [p for p in partes if p["duracao"] >= min(120, 0.1 * mediana)]
+    if len(partes) < 2 or not duracao_bate(sum(p["duracao"] for p in partes), runtime, int(filme["ano"])):
+        return None
+    return partes
 
 
 def candidata_commons(titulo: str, vi: dict[str, Any], filme: dict[str, Any], runtime: int | None) -> tuple[dict[str, Any] | None, str]:
@@ -414,7 +473,7 @@ def buscar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], ref
     for f in alvos:
         chave = f"{conf['id']}/{f['slug']}"
         c = cache.get(f["slug"]) or {}
-        runtime = c.get("runtime") or None
+        runtime = duracao_alvo(f, c)
         wd = wd_todos.get(c.get("imdb_id") or "", {"ia": [], "video": []})
         antiga = reg.get(chave) or {}
         recusadas = [x for x in antiga.get("candidatas", []) if x["status"] == "recusada"]
@@ -476,7 +535,7 @@ def revalidar(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
             if not entrada:
                 continue
             antes = escolhida(entrada)
-            runtime = (cache.get(f["slug"]) or {}).get("runtime") or None
+            runtime = duracao_alvo(f, cache.get(f["slug"]) or {})
             vivas, outras = [], []
             for c in entrada["candidatas"]:
                 if c["status"] not in ("aceita", "reserva"):
@@ -493,7 +552,8 @@ def revalidar(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
             vivas.sort(key=preferencia, reverse=True)
             for k, c in enumerate(vivas):
                 c["status"] = "aceita" if k == 0 else "reserva"
-                mesma = bool(antes) and chave_candidata(c) == chave_candidata(antes) and c["fontes"] == antes["fontes"]
+                mesma = bool(antes) and chave_candidata(c) == chave_candidata(antes) and c["fontes"] == antes["fontes"] \
+                    and c.get("partes") == antes.get("partes")
                 c["conferida"] = bool(k == 0 and mesma and antes.get("conferida"))
             entrada["candidatas"] = vivas + outras
             depois = escolhida(entrada)
@@ -544,7 +604,8 @@ def folhas(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
                     (f"{f['ano']} · {f.get('fotografia', '')} · {f.get('pais', '')}"[:44], fonte_p, (200, 200, 200)),
                     (f"{f['diretor']}"[:44], fonte_p, (200, 200, 200)),
                     (f"TMDB {c.get('runtime') or '?'} min · estreia {estreia or '?'}", fonte_p, (160, 160, 160)),
-                    (f"{e['fonte']} · {e['origem']} · {e['duracao'] / 60:.0f} min · {e['largura']}x{e['altura']}", fonte_p, (255, 220, 0)),
+                    (f"{e['fonte']} · {e['origem']} · {e['duracao'] / 60:.0f} min · {e['largura']}x{e['altura']}"
+                     + (f" · {len(e['partes'])} partes" if e.get("partes") else ""), fonte_p, (255, 220, 0)),
                     (f"idioma: {e.get('idioma') or '-'}", fonte_p, (255, 220, 0)),
                     (e["titulo"][:44], fonte_p, (255, 220, 0)),
                     (e["titulo"][44:88], fonte_p, (255, 220, 0)),

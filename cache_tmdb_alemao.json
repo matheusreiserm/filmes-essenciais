@@ -20,10 +20,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/lplE17AkAjLhQPXsST2YHnXWA1n.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/lplE17AkAjLhQPXsST2YHnXWA1n.jpg",
+        "motivo": "arte de cartaz"
       },
       {
         "file_path": "/mk2m1sOMEFeaS1iCwcEksqoVLYW.jpg",
@@ -154,10 +153,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/7PVniYBEvHyqiv4lfqzqz8NWWu3.jpg",
-        "width": 1800,
-        "height": 1012,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/7PVniYBEvHyqiv4lfqzqz8NWWu3.jpg",
+        "motivo": "repete o 01"
       },
       {
         "file_path": "/oWWPGLmIgQ3pyXNwOOkdGpjXX61.jpg",
@@ -285,10 +283,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/vn2PtsaFdur6YsYIjd0Du6WD0LM.jpg",
-        "width": 3840,
-        "height": 2160,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/vn2PtsaFdur6YsYIjd0Du6WD0LM.jpg",
+        "motivo": "repete o 02"
       }
     ]
   },
@@ -387,10 +384,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/qOHv2xgyyJUNiItZgYlWe5BEStM.jpg",
-        "width": 1280,
-        "height": 720,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/qOHv2xgyyJUNiItZgYlWe5BEStM.jpg",
+        "motivo": "repete o 02 com tarjas"
       }
     ]
   },
@@ -449,10 +445,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/r8pUcom5Mw8igtBpj3AHSAUvH0R.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/r8pUcom5Mw8igtBpj3AHSAUvH0R.jpg",
+        "motivo": "o 01 recolorido em azul"
       },
       {
         "file_path": "/GatEipZTKah0TRHuLLhwTykt6h.jpg",
@@ -522,10 +517,9 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/962mTIeJZEBtN8ceaxRCMrC9L85.jpg",
-        "width": 2065,
-        "height": 1162,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/962mTIeJZEBtN8ceaxRCMrC9L85.jpg",
+        "motivo": "arte colorizada"
       }
     ]
   },
@@ -618,16 +612,14 @@
         "iso_639_1": null
       },
       {
-        "file_path": "/vKFN25TQMeH8JdAC4TwTBMO0FNe.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/vKFN25TQMeH8JdAC4TwTBMO0FNe.jpg",
+        "motivo": "arte gráfica de capa"
       },
       {
-        "file_path": "/kLduOvu5E8qWa7pxc4JEzWMGTNm.jpg",
-        "width": 1920,
-        "height": 1080,
-        "iso_639_1": null
+        "file_path": null,
+        "recusado": "/kLduOvu5E8qWa7pxc4JEzWMGTNm.jpg",
+        "motivo": "arte gráfica de capa"
       }
     ]
   },

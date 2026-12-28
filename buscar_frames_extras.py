@@ -60,6 +60,8 @@ BLOQUEADOS = (
 # recoloridas ou em outra escala, e fica abaixo de 10 em quase todas as imagens diferentes
 DHASH_COPIA = 16
 ORB_COPIA = 120
+# Filme P&B tingido ou virado em sépia: o frame vem numa cor só, e a medida de cor não serve
+TINGIDO = re.compile(r"ting|tintad|s[ée]pia", re.IGNORECASE)
 
 # Sites que publicam stills de verdade (e não só pôsteres) de cinema de arte
 CONFIAVEIS = (
@@ -176,6 +178,7 @@ class Fontes:
         load_dotenv_file(BASE_DIR / ".env")
         self.s = requests.Session()
         self.s.headers["User-Agent"] = UA
+        self.wikimedia_pausa_ate = 0.0
         self.tmdb_key = os.environ.get("TMDB_API_KEY")
         self.tavily_key = self._chave_tavily() if usar_tavily else None
         if usar_tavily and not self.tavily_key:
@@ -268,10 +271,25 @@ class Fontes:
     def baixar(self, url: str):
         from PIL import Image
 
-        if "wikimedia.org" in urlparse(url).netloc:
-            # O Wikimedia responde 429 a quem baixa em sequência rápida
-            time.sleep(1.5)
-        r = self.s.get(url, timeout=30, stream=True)
+        wikimedia = "wikimedia.org" in urlparse(url).netloc
+        if wikimedia:
+            # O Wikimedia responde 429 a quem baixa em sequência rápida e diz quanto esperar (Retry-After):
+            # pausa de segundos, espera e tenta de novo; pausa longa (em geral 10 min) vale para a rodada
+            # inteira, porque insistir antes disso só prolonga o bloqueio
+            if time.time() < self.wikimedia_pausa_ate:
+                raise ValueError("HTTP 429 (Wikimedia em pausa nesta rodada)")
+            time.sleep(3)
+        for _ in range(3):
+            r = self.s.get(url, timeout=30, stream=True)
+            if not (wikimedia and r.status_code == 429):
+                break
+            espera = r.headers.get("retry-after") or ""
+            segundos = int(espera) if espera.isdigit() else 600
+            if segundos > 30:
+                self.wikimedia_pausa_ate = time.time() + segundos
+                print(f"  ! Wikimedia pediu pausa de {segundos} s; as imagens de lá ficam para a próxima rodada", file=sys.stderr)
+                break
+            time.sleep(segundos + 2)
         if not r.ok:
             raise ValueError(f"HTTP {r.status_code}")
         dados = r.raw.read(15_000_000, decode_content=True)
@@ -415,7 +433,7 @@ def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], 
                 motivo = f"pequena ({w}x{h})"
             elif not 1.2 <= w / h <= 2.8:
                 motivo = f"proporção {w / h:.2f}"
-            elif foto == "P&B" and colorido(im) > 22:
+            elif foto == "P&B" and not TINGIDO.search(filme.get("fotografia") or "") and colorido(im) > 22:
                 motivo = f"colorida num filme P&B ({colorido(im):.0f})"
             else:
                 assinatura = (dhash(im), pontos_orb(im))

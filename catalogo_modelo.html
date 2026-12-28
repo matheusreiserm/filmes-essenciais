@@ -20,6 +20,7 @@
   --neon: #c2185b;
   --musgo: #5b6b2f;
   --acafrao: #c26a0a;
+  --sepia: #8a5a30;
   --f-titulo: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
   --f-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-rotulo: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -40,6 +41,7 @@
     --neon: #f06292;
     --musgo: #a5b56a;
     --acafrao: #f2a14a;
+    --sepia: #c99a68;
     color-scheme: dark;
   }
 }
@@ -58,6 +60,7 @@
   --neon: #f06292;
   --musgo: #a5b56a;
   --acafrao: #f2a14a;
+  --sepia: #c99a68;
   color-scheme: dark;
 }
 
@@ -117,6 +120,9 @@ button, input, select { font: inherit; color: inherit; }
 /* Vanguardas Europeias: rotorrelevo de Duchamp (Anémic Cinéma), anéis fora do centro */
 .rotorrelevo { display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 50%; background: repeating-radial-gradient(circle at 36% 50%, currentColor 0 1.2px, transparent 1.2px 2.6px); box-shadow: inset 0 0 0 1px currentColor; }
 .colecao .rotorrelevo { width: 12px; height: 12px; }
+/* Era Muda: fotograma de película em sépia, com a fileira de perfurações em cima e embaixo */
+.pelicula { display: inline-block; width: 18px; height: 13px; flex: none; background: repeating-linear-gradient(to right, transparent 0 1px, var(--papel) 1px 3px, transparent 3px 4px) 0 1.5px / 100% 2px no-repeat, repeating-linear-gradient(to right, transparent 0 1px, var(--papel) 1px 3px, transparent 3px 4px) 0 calc(100% - 1.5px) / 100% 2px no-repeat, var(--sepia); }
+.colecao .pelicula { width: 16px; height: 12px; }
 .colecao .estrela { width: 12px; height: 12px; }
 .colecao .trilito { width: 14px; height: 10px; }
 .colecao .azulejo { width: 11px; height: 11px; }
@@ -740,6 +746,7 @@ window.iniciarCatalogo = (D, imagem) => {
     uk: '<span class="trilito"></span>',
     oa: '<span class="kilim"></span>',
     vg: '<span class="rotorrelevo"></span>',
+    mu: '<span class="pelicula"></span>',
   };
   const ROTULO_FOTO = { "Cores": "Cores", "P&B": "Preto e branco", "Mista": "Cores e P&B no mesmo filme" };
   const CHIP_FOTO = { "P&B": "P&amp;B", "Mista": "P&amp;B + cor" };
@@ -1052,7 +1059,8 @@ window.iniciarCatalogo = (D, imagem) => {
     let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span>${tocar}</div>`;
     if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
     if (livre) {
-      html += `<p class="ficha-video" id="fichaVideo"><span>Domínio público no Brasil · ${duracaoTexto(f.video.duracao)} · cópia do ` +
+      const partes = f.video.partes ? ` em ${f.video.partes.length} partes` : "";
+      html += `<p class="ficha-video" id="fichaVideo"><span>Domínio público no Brasil · ${duracaoTexto(f.video.duracao)}${partes} · cópia do ` +
         `<a href="${esc(f.video.pagina)}" target="_blank" rel="noopener">${esc(f.video.fonte)}</a></span></p>`;
     }
     $("#fichaFrames").innerHTML = html;
@@ -1105,13 +1113,15 @@ window.iniciarCatalogo = (D, imagem) => {
 
   // Vídeo na ficha: toma o lugar do frame principal. Cada cópia traz as fontes da melhor para a pior
   // (no Commons, a primeira é a HLS, que só o Safari toca); fica a primeira que o navegador aceita.
+  // Seriado em episódios ou longa em rolos vem em partes, que tocam uma depois da outra.
   function tocarVideo() {
     const f = col.porId.get(fichaId);
     if (!f || !assistivel(f)) return;
     const v = document.createElement("video");
-    const fontes = f.video.fontes.filter((s) => v.canPlayType(s.type) !== "");
+    const partes = (f.video.partes || [{ duracao: f.video.duracao, fontes: f.video.fontes }])
+      .map((p) => ({ duracao: p.duracao, fontes: p.fontes.filter((s) => v.canPlayType(s.type) !== "") }));
     const legenda = $("#fichaVideo");
-    if (!fontes.length) {
+    if (partes.some((p) => !p.fontes.length)) {
       legenda.append(" · este navegador não toca o formato desta cópia");
       return;
     }
@@ -1119,8 +1129,20 @@ window.iniciarCatalogo = (D, imagem) => {
     v.playsInline = true;
     v.preload = "auto";
     v.setAttribute("aria-label", `${f.titulo} (${f.ano})`);
+    let parte = 0;
+    let fontes = partes[0].fontes;
     let atual = 0;
     let escolha = null;
+    let aviso = null;
+    // O Internet Archive às vezes leva quase um minuto para começar a mandar o vídeo
+    const avisar = () => {
+      if (aviso) return;
+      aviso = document.createElement("span");
+      aviso.textContent = "carregando a cópia…";
+      legenda.append(aviso);
+    };
+    const tirarAviso = () => { if (aviso) aviso.remove(); aviso = null; };
+    v.addEventListener("canplay", tirarAviso);
     const carregar = (k, desde = 0) => {
       atual = k;
       if (escolha) escolha.value = String(k);
@@ -1137,23 +1159,45 @@ window.iniciarCatalogo = (D, imagem) => {
     v.addEventListener("error", () => {
       if (!v.getAttribute("src")) return;
       if (atual + 1 < fontes.length) carregar(atual + 1, v.currentTime);
-      else if (!legenda.querySelector(".falhou")) legenda.insertAdjacentHTML("beforeend", '<span class="falhou">não deu para tocar a cópia agora</span>');
+      else {
+        tirarAviso();
+        if (!legenda.querySelector(".falhou")) legenda.insertAdjacentHTML("beforeend", '<span class="falhou">não deu para tocar a cópia agora</span>');
+      }
     });
-    if (fontes.length > 1) {
+    const montarQualidade = () => {
+      if (escolha) escolha.remove();
+      escolha = null;
+      if (fontes.length < 2) return;
       escolha = document.createElement("select");
       escolha.setAttribute("aria-label", "Qualidade do vídeo");
       escolha.innerHTML = fontes.map((s, k) =>
         `<option value="${k}">${s.type.startsWith("application/vnd.apple.mpegurl") ? "Qualidade automática" : s.altura ? `${s.altura}p` : "Original"}</option>`).join("");
       escolha.addEventListener("change", () => carregar(Number(escolha.value), v.currentTime));
-      legenda.append(escolha);
+      legenda.insertBefore(escolha, aviso);
+    };
+    let seletorParte = null;
+    const irParaParte = (p) => {
+      // A parte nova começa na qualidade da anterior, quando a tem
+      const altura = fontes[atual].altura;
+      parte = p;
+      fontes = partes[p].fontes;
+      if (seletorParte) seletorParte.value = String(p);
+      legenda.querySelector(".falhou")?.remove();
+      montarQualidade();
+      avisar();
+      carregar(Math.max(0, fontes.findIndex((s) => s.altura === altura)));
+    };
+    if (partes.length > 1) {
+      seletorParte = document.createElement("select");
+      seletorParte.setAttribute("aria-label", "Parte do filme");
+      seletorParte.innerHTML = partes.map((p, k) =>
+        `<option value="${k}">Parte ${k + 1} de ${partes.length} · ${duracaoTexto(p.duracao)}</option>`).join("");
+      seletorParte.addEventListener("change", () => irParaParte(Number(seletorParte.value)));
+      legenda.append(seletorParte);
+      v.addEventListener("ended", () => { if (parte + 1 < partes.length) irParaParte(parte + 1); });
     }
-    // O Internet Archive às vezes leva quase um minuto para começar a mandar o vídeo
-    const aviso = document.createElement("span");
-    aviso.textContent = "carregando a cópia…";
-    legenda.append(aviso);
-    const tirarAviso = () => aviso.remove();
-    v.addEventListener("canplay", tirarAviso, { once: true });
-    v.addEventListener("error", () => { if (atual + 1 >= fontes.length) tirarAviso(); });
+    montarQualidade();
+    avisar();
     const q = $("#fichaFrames .quadro");
     q.classList.add("tocando");
     q.replaceChildren(v);

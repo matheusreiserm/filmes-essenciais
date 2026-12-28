@@ -458,14 +458,22 @@ def sync_movie_assets(
         cached_entry = cache.get(slug)
 
         if not skip_download and client is not None:
+            # Filme que não existe no TMDB ("sem_tmdb": true no JSON, com o "imdb_id" dele): não é buscado,
+            # senão casa com outro (Le Mort qui tue casava com o seriado Fantômas inteiro)
+            if filme.get("sem_tmdb") and (cached_entry is None or cached_entry.get("tmdb_id")):
+                cached_entry = {"tmdb_id": None, "imdb_id": filme.get("imdb_id"), "backdrops": []}
+                cache[slug] = cached_entry
+                cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             # Um tmdb_id fixado à mão no JSON corrige um casamento errado já gravado no cache
             pinned_id = filme.get("tmdb_id")
             id_changed = bool(
                 pinned_id and cached_entry is not None and cached_entry.get("tmdb_id") != int(pinned_id)
             )
             # Filme gravado como "não encontrado" é buscado de novo a cada execução
-            not_found = cached_entry is not None and not cached_entry.get("tmdb_id")
+            not_found = cached_entry is not None and not cached_entry.get("tmdb_id") and not filme.get("sem_tmdb")
             need_metadata = cached_entry is None or refresh_cache or id_changed or not_found
+            if filme.get("sem_tmdb"):
+                need_metadata = False
             redownload = force_download or id_changed
             need_frames = redownload or len(local_frames) < 3
 
@@ -542,6 +550,14 @@ def sync_movie_assets(
                     except Exception as exc:
                         print(f"  ! Erro ao baixar frame {frame_idx} de {slug}: {exc}", file=sys.stderr)
                 local_frames = collect_local_frames(filme, frames_dir)
+
+        # Duração corrigida à mão ("duracao_min" no JSON): o TMDB às vezes soma o seriado inteiro numa
+        # entrada só (Fantômas, 339 min) ou não tem duração. O livro, o catálogo e a busca de cópias em
+        # domínio público leem a do cache
+        if cached_entry is not None and filme.get("duracao_min") and cached_entry.get("runtime") != int(filme["duracao_min"]):
+            cached_entry["runtime"] = int(filme["duracao_min"])
+            cache[slug] = cached_entry
+            cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         frames_by_slug[slug] = local_frames
 
