@@ -555,7 +555,7 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
 .quadro > .tocar-acoes .tocar.secundario { background: rgba(10, 12, 18, 0.62); border: 1px solid rgba(255, 255, 255, 0.35); }
 .quadro > .tocar-acoes .tocar svg { width: 14px; height: 14px; }
 .quadro.tocando { background: #000; }
-.quadro > video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.quadro > video, .quadro > iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
 .player-hud {
   position: absolute;
   left: 50%;
@@ -875,6 +875,14 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
   const ANO_LIVRE = new Date().getFullYear() - 71;
   const assistivel = (f) => Boolean(f.video) && f.ano <= ANO_LIVRE;
+     const FRAMEXTV_ORIGIN = "https://framextv.app";
+  const temEmbed = (f) => Number.isInteger(f.tmdb);
+  const urlEmbed = (f) => {
+    if (!temEmbed(f)) return null;
+    return f.tmdbTipo === "tv"
+      ? `${FRAMEXTV_ORIGIN}/embed/tv/${f.tmdb}/1/1?autoplay=0&muted=0`
+      : `${FRAMEXTV_ORIGIN}/embed/${f.tmdb}?autoplay=0&muted=0`;
+  };
   const duracaoTexto = (s) => {
     const m = Math.round(s / 60);
     return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} min`;
@@ -965,8 +973,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(seg).padStart(2, "0")}` : `${m}:${String(seg).padStart(2, "0")}`;
   };
 
-  function pctProgresso(f, p) {
-    if (p && p.proprio) return Math.max(1, Math.min(100, Math.round(((p.tempo || 0) / (p.duracao || 1)) * 100)));
+    function pctProgresso(f, p) {
+    if (p && (p.proprio || p.embed)) return Math.max(1, Math.min(100, Math.round(((p.tempo || 0) / (p.duracao || 1)) * 100)));
     if (!p || !f?.video) return 0;
     const partes = f.video.partes || [{ duracao: f.video.duracao }];
     const durTotal = partes.reduce((acc, x) => acc + (x.duracao || 0), 0) || p.duracao || 1;
@@ -1032,12 +1040,25 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     }
     return null;
   }
-  // O ponto salvo que a ficha e "Continuar assistindo" mostram: o mais recente das duas fontes
+  const chaveProgressoEmbed = (c, id) => `progress:embed:${chave(c, id)}`;
+  function progressoEmbed(c, f) {
+    if (!temEmbed(f)) return null;
+    const p = local.ler(chaveProgressoEmbed(c, f.id));
+    if (p && Number.isFinite(p.currentTime) && retomavel(p.currentTime, p.duration)) {
+      return { embed: true, parte: 0, tempo: Math.floor(p.currentTime), duracao: Math.floor(p.duration), atualizado: p.savedAt || 0 };
+    }
+    return null;
+  }
+
+  // O ponto salvo que a ficha e "Continuar assistindo" mostram: o mais recente das fontes
   function progressoDoFilme(c, f) {
-    const dp = assistivel(f) ? progresso[chave(c, f.id)] : null;
-    const proprio = progressoProprio(f);
-    if (dp && proprio) return (proprio.atualizado || 0) > (dp.atualizado || 0) ? proprio : dp;
-    return dp || proprio;
+    const candidatos = [
+      assistivel(f) ? progresso[chave(c, f.id)] : null,
+      progressoProprio(f),
+      progressoEmbed(c, f),
+    ].filter(Boolean);
+    if (!candidatos.length) return null;
+    return candidatos.sort((a, b) => (b.atualizado || 0) - (a.atualizado || 0))[0];
   }
 
   // Aviso rápido sobre o vídeo (retomada, atalhos de teclado)
@@ -1303,9 +1324,9 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         const y = linhas > 1 ? Math.floor(f.mini / colunas) / (linhas - 1) * 100 : 0;
         mini = `<span class="mini" style="background-image:var(--mini);background-size:${colunas * 100}% ${linhas * 100}%;background-position:${x.toFixed(4)}% ${y.toFixed(4)}%"></span>`;
       }
-      const parteTxt = !p.proprio && f.video.partes && f.video.partes.length > 1 ? `Parte ${(p.parte || 0) + 1} · ` : "";
+      const parteTxt = !p.proprio && !p.embed && f.video?.partes && f.video.partes.length > 1 ? `Parte ${(p.parte || 0) + 1} · ` : "";
       const pct = pctProgresso(f, p);
-      const fonte = p.proprio ? `data-fonte="proprio" data-slug="${esc(p.slug)}"` : `data-fonte="dp"`;
+      const fonte = p.proprio ? `data-fonte="proprio" data-slug="${esc(p.slug)}"` : p.embed ? `data-fonte="embed"` : `data-fonte="dp"`;
       return `<article class="continuar-card" data-id="${f.id}">` +
         `<button type="button" class="continuar-remover" data-remover="${f.id}" ${fonte} aria-label="Remover ${esc(f.titulo)} de Continuar assistindo" title="Remover progresso">×</button>` +
         `<button type="button" class="card-abrir" data-retomar="${f.id}" ${fonte} aria-label="Continuar ${esc(f.titulo)} em ${parteTxt}${tempoTexto(p.tempo)}">` +
@@ -1486,31 +1507,44 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       return `<span class="fonte-info">Servidor próprio${docv.duration > 0 ? ` · ${duracaoTexto(docv.duration)}` : ""}` +
         `${legendas.length ? ` · legendas: ${esc(legendas.join(", "))}` : ""}</span>`;
     }
+    if (fonte === "embed") {
+      return `<span class="fonte-info">Player externo (frameXTV · TMDB ${f.tmdb})</span>`;
+    }
     const partes = f.video.partes ? ` em ${f.video.partes.length} partes` : "";
     return `<span class="fonte-info">Domínio público no Brasil · ${duracaoTexto(f.video.duracao)}${partes} · cópia do ` +
       `<a href="${esc(f.video.pagina)}" target="_blank" rel="noopener">${esc(f.video.fonte)}</a></span>`;
   }
 
   // O ponto salvo de uma fonte do filme (null se não há o que continuar)
-  const salvoDe = (f, fonte, docv) => (fonte === "dp" ? progresso[chave(col, f.id)] || null
-    : docv ? progressoProprio(f, [docv.slug]) : null);
+  const salvoDe = (f, fonte, docv) => {
+    if (fonte === "dp") return progresso[chave(col, f.id)] || null;
+    if (fonte === "proprio") return docv ? progressoProprio(f, [docv.slug]) : null;
+    if (fonte === "embed") return progressoEmbed(col, f);
+    return null;
+  };
 
   // Sobre o frame principal: "Assistir", ou "Continuar (mm:ss)" e "Do início" quando há ponto salvo
   function botoesTocar(f, fonte, salvo) {
     if (!salvo) return `<button type="button" class="tocar" data-fonte="${fonte}" data-modo="inicio">${ICONE_TOCAR}<span>Assistir</span></button>`;
-    const parteTxt = fonte === "dp" && f.video.partes && f.video.partes.length > 1 ? ` · Parte ${(salvo.parte || 0) + 1}` : "";
+    const parteTxt = fonte === "dp" && f.video?.partes && f.video.partes.length > 1 ? ` · Parte ${(salvo.parte || 0) + 1}` : "";
     return `<div class="tocar-acoes">` +
       `<button type="button" class="tocar" data-fonte="${fonte}" data-modo="continuar">${ICONE_TOCAR}<span>Continuar${parteTxt} (${tempoTexto(salvo.tempo)})</span></button>` +
       `<button type="button" class="tocar secundario" data-fonte="${fonte}" data-modo="inicio"><span>Do início</span></button>` +
       `</div>`;
   }
 
-  // Botões de assistir ao lado de Visto e Quero ver: o servidor próprio primeiro e, quando há, a cópia em
-  // domínio público como segunda opção. Os de cima do frame valem para a primeira. Com um vídeo tocando,
-  // só os botões ao lado de Visto mudam.
+  // Botões de assistir ao lado de Visto e Quero ver: servidor próprio -> domínio público -> player externo
   function pintarAssistir(f, docv) {
-    const fontes = [...(docv ? ["proprio"] : []), ...(assistivel(f) ? ["dp"] : [])];
-    const rotulo = { proprio: "Assistir (servidor próprio)", dp: docv ? "Domínio público" : "Assistir (domínio público)" };
+    const fontes = [
+      ...(docv ? ["proprio"] : []),
+      ...(assistivel(f) ? ["dp"] : []),
+      ...(!docv && !assistivel(f) && temEmbed(f) ? ["embed"] : []),
+    ];
+    const rotulo = {
+      proprio: "Assistir (servidor próprio)",
+      dp: docv ? "Domínio público" : "Assistir (domínio público)",
+      embed: "Assistir (player externo)",
+    };
     $("#fichaAssistir").innerHTML = fontes.map((fonte, i) =>
       `<button type="button" class="ac ac-assistir${i ? "" : " principal"}" data-fonte="${fonte}">${i ? "" : ICONE_TOCAR}${rotulo[fonte]}</button>`).join("");
     if (reproducao) return;
@@ -1830,6 +1864,109 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     if (r) r.parar();
   }
 
+  function tocarEmbed(c, f, doInicio = false) {
+    const url = urlEmbed(f);
+    if (!url) return null;
+
+    const legenda = $("#fichaVideo");
+    legenda.innerHTML = infoFonte("embed", f);
+    legenda.hidden = false;
+
+    const prog = chaveProgressoEmbed(c, f.id);
+    const salvo = doInicio ? null : local.ler(prog);
+    const inicio = salvo && retomavel(salvo.currentTime, salvo.duration) ? salvo.currentTime : 0;
+
+    const repintar = () => {
+      if (c !== col) return;
+      pintarCard(f.id);
+      renderContinuar();
+    };
+
+    if (doInicio && salvo) {
+      local.apagar(prog);
+      repintar();
+    }
+
+    const iframe = document.createElement("iframe");
+    iframe.src = url;
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.setAttribute("aria-label", `${f.titulo} (${f.ano})`);
+
+    const { el: hud, mostrar: mostrarHud } = criarHud();
+    const q = $("#fichaFrames .quadro");
+    q.classList.add("tocando");
+    q.replaceChildren(iframe, hud);
+
+    let parado = false;
+    let ultimoTempo = inicio;
+    let ultimaDuracao = 0;
+
+    const enviar = (payload) => {
+      iframe.contentWindow?.postMessage(payload, FRAMEXTV_ORIGIN);
+    };
+
+    const aoMensagem = (event) => {
+      if (parado || event.origin !== FRAMEXTV_ORIGIN) return;
+      const data = event.data;
+      if (!data?.event?.startsWith("frameXTV:")) return;
+
+      if (data.event === "frameXTV:ready") {
+        if (inicio > 0) {
+          enviar({ action: "seek", time: inicio });
+          mostrarHud(`Retomando em ${tempoTexto(inicio)}`);
+        }
+        enviar({ action: "play" });
+      }
+
+      if (data.event === "frameXTV:progress" && Number.isFinite(data.currentTime)) {
+        ultimoTempo = data.currentTime;
+        if (Number.isFinite(data.duration) && data.duration > 0) ultimaDuracao = data.duration;
+        if (ultimaDuracao > 0 && ultimoTempo > 10) {
+          local.gravar(prog, { currentTime: ultimoTempo, duration: ultimaDuracao, savedAt: Date.now() });
+          repintar();
+        }
+      }
+
+      if (data.event === "frameXTV:ended") {
+        local.apagar(prog);
+        repintar();
+        fimDoFilme(c, f, legenda);
+      }
+    };
+
+    window.addEventListener("message", aoMensagem);
+
+    const btnZerar = document.createElement("button");
+    btnZerar.type = "button";
+    btnZerar.className = "video-btn";
+    btnZerar.textContent = "Reiniciar";
+    btnZerar.addEventListener("click", () => {
+      local.apagar(prog);
+      repintar();
+      enviar({ action: "restart" });
+      mostrarHud("Reiniciado");
+    });
+    legenda.append(btnZerar);
+
+    return {
+      fonte: "embed",
+      video: iframe,
+      ativo: () => !parado,
+      salvar: () => {
+        if (!parado && ultimaDuracao > 0 && ultimoTempo > 10) {
+          local.gravar(prog, { currentTime: ultimoTempo, duration: ultimaDuracao, savedAt: Date.now() });
+        }
+      },
+      parar() {
+        parado = true;
+        window.removeEventListener("message", aoMensagem);
+        iframe.remove();
+        hud.remove();
+      },
+    };
+  }
+
   // Assistir, pelos botões da ficha, pelos de cima do frame ou por "Continuar assistindo". `modo` "inicio"
   // começa do zero; "continuar" retoma do ponto salvo. Clicar na fonte que já toca só dá play.
   function assistir(fonte, modo = "continuar") {
@@ -1837,8 +1974,16 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     if (!f) return;
     const doInicio = modo === "inicio";
     if (!doInicio && reproducao && reproducao.fonte === fonte && reproducao.ativo()) {
-      reproducao.video.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
-      reproducao.video.focus();
+      if (fonte !== "embed") {
+        reproducao.video.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
+        reproducao.video.focus();
+      }
+      return;
+    }
+    if (fonte === "embed") {
+      if (!temEmbed(f)) return;
+      pararVideo();
+      reproducao = tocarEmbed(col, f, doInicio);
       return;
     }
     if (fonte === "dp") {
@@ -2217,6 +2362,10 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         local.apagar(chaveProgressoProprio(rem.dataset.slug));
         pintarCard(id);
         renderContinuar();
+      } else if (rem.dataset.fonte === "embed") {
+        local.apagar(chaveProgressoEmbed(col, id));
+        pintarCard(id);
+        renderContinuar();
       } else {
         removerProgresso(col, id);
       }
@@ -2338,7 +2487,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   // Outra aba do catálogo mudou as marcações ou o progresso
   window.addEventListener("storage", (e) => {
     if (e.key === CHAVE_MARCAS) lerMarcas();
-    if (e.key === CHAVE_PROGRESSO || (e.key || "").startsWith("progress:local:")) lerProgresso();
+    if (e.key === CHAVE_PROGRESSO || (e.key || "").startsWith("progress:local:") || (e.key || "").startsWith("progress:embed:")) lerProgresso();
   });
   // Aba fechada, recarregada ou trocada no celular no meio do filme: o ponto fica salvo
   const gravarAoSair = () => {
