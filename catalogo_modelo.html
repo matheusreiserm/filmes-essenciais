@@ -871,6 +871,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   const ICONE_VISTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICONE_QUERO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const ICONE_TOCAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>';
+  const ICONE_AIRPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>';
   // Domínio público no Brasil: 70 anos contados de 1º de janeiro do ano seguinte ao lançamento (Lei 9.610/98,
   // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
   const ANO_LIVRE = new Date().getFullYear() - 71;
@@ -1087,6 +1088,115 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       hudTimer = setTimeout(() => el.classList.remove("visivel"), 900);
     };
     return { el, mostrar };
+  }
+
+  // "Enviar para TV (AirPlay)" num toque, sem tela cheia, e os controles da tela bloqueada e da central de
+  // controle do iPhone (Media Session): título, diretor e ano, tocar, pausar e voltar ou avançar 10 s.
+  // Só o Safari avisa que há TV na rede (pelo evento do próprio <video>); nos outros, o botão não aparece.
+  function controlesExternos(c, f, v, mostrarHud) {
+    let ativo = true;
+    const desfazer = [];
+    const ouvir = (evento, fn) => {
+      v.addEventListener(evento, fn);
+      desfazer.push(() => v.removeEventListener(evento, fn));
+    };
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "video-btn";
+    botao.title = "Escolher a TV ou a Apple TV";
+    botao.hidden = true;
+    if (window.WebKitPlaybackTargetAvailabilityEvent && typeof v.webkitShowPlaybackTargetPicker === "function") {
+      const rotular = () => {
+        const naTv = Boolean(v.webkitCurrentPlaybackTargetIsWireless);
+        botao.classList.toggle("ativo", naTv);
+        botao.innerHTML = `${ICONE_AIRPLAY}${naTv ? "Na TV (AirPlay)" : "Enviar para TV (AirPlay)"}`;
+      };
+      rotular();
+      botao.addEventListener("click", () => v.webkitShowPlaybackTargetPicker());
+      ouvir("webkitplaybacktargetavailabilitychanged", (e) => { botao.hidden = e.availability !== "available"; });
+      ouvir("webkitcurrentplaybacktargetiswirelesschanged", () => {
+        rotular();
+        mostrarHud(v.webkitCurrentPlaybackTargetIsWireless ? "Tocando na TV" : "De volta ao celular");
+      });
+    }
+
+    const ms = navigator.mediaSession;
+    if (ms && typeof MediaMetadata === "function") {
+      let capa = null;
+      const informar = () => {
+        ms.metadata = new MediaMetadata({
+          title: f.titulo,
+          artist: [f.diretor, f.ano].filter(Boolean).join(" · "),
+          album: c.nome || "Filmes Essenciais",
+          artwork: capa ? [{ src: capa, sizes: "640x360", type: "image/jpeg" }]
+            : [{ src: new URL("icon-512.png", location.href).href, sizes: "512x512", type: "image/png" }],
+        });
+      };
+      informar();
+      // Capa: o primeiro frame, recortado da imagem com os frames empilhados (a cópia local, aberta do
+      // disco, não deixa ler os pixels: fica o ícone)
+      if (f.frames > 0) {
+        imagem(srcFrames(c, f)).then((u) => new Promise((ok, falha) => {
+          const img = new Image();
+          img.onload = () => ok(img);
+          img.onerror = falha;
+          img.src = u;
+        })).then((img) => {
+          const tela = document.createElement("canvas");
+          tela.width = 640;
+          tela.height = 360;
+          tela.getContext("2d").drawImage(img, 0, 0, img.naturalWidth, img.naturalWidth * 9 / 16, 0, 0, 640, 360);
+          return new Promise((ok) => tela.toBlob(ok, "image/jpeg", 0.85));
+        }).then((blob) => {
+          if (!blob || !ativo) return;
+          capa = URL.createObjectURL(blob);
+          informar();
+        }).catch(() => { /* fica o ícone */ });
+      }
+      const pular = (s) => {
+        const fim = Number.isFinite(v.duration) ? v.duration - 0.5 : Infinity;
+        v.currentTime = Math.max(0, Math.min(fim, v.currentTime + s));
+      };
+      const acoes = {
+        play: () => { v.play().catch(() => { /* o navegador pode pedir um toque no vídeo */ }); },
+        pause: () => v.pause(),
+        seekbackward: (d) => pular(-(d.seekOffset || 10)),
+        seekforward: (d) => pular(d.seekOffset || 10),
+        seekto: (d) => { if (Number.isFinite(d.seekTime)) v.currentTime = d.seekTime; },
+      };
+      for (const [acao, fn] of Object.entries(acoes)) {
+        try { ms.setActionHandler(acao, fn); } catch { /* ação que este navegador não tem */ }
+      }
+      // A barra de tempo da tela bloqueada
+      const posicao = () => {
+        if (!ms.setPositionState || !(v.duration > 0) || !Number.isFinite(v.duration)) return;
+        try {
+          ms.setPositionState({ duration: v.duration, playbackRate: v.playbackRate || 1, position: Math.min(v.currentTime, v.duration) });
+        } catch { /* posição fora da duração enquanto o vídeo troca */ }
+      };
+      const estado = () => {
+        ms.playbackState = v.paused ? "paused" : "playing";
+        posicao();
+      };
+      for (const evento of ["play", "playing", "pause"]) ouvir(evento, estado);
+      for (const evento of ["loadedmetadata", "durationchange", "seeked", "ratechange"]) ouvir(evento, posicao);
+      desfazer.push(() => {
+        for (const acao of Object.keys(acoes)) {
+          try { ms.setActionHandler(acao, null); } catch { /* ignore */ }
+        }
+        ms.metadata = null;
+        ms.playbackState = "none";
+        if (capa) URL.revokeObjectURL(capa);
+      });
+    }
+    return {
+      botao,
+      parar() {
+        ativo = false;
+        for (const fn of desfazer.splice(0)) fn();
+      },
+    };
   }
 
   // Converte .srt para .vtt em memória para anexar legendas externas no <video>
@@ -1692,6 +1802,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     v.dataset.duracaoParte = String(partes[parte]?.duracao || f.video.duracao || 0);
     v._gravarProgresso = () => gravarAgora(true);
     v._hud = mostrarHud;
+    const externos = controlesExternos(colAtual, f, v, mostrarHud);
 
     const carregar = (k, desde = 0) => {
       atual = k;
@@ -1813,7 +1924,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     });
     legenda.append(inputLeg, btnLeg, btnRemoverLeg);
 
-    // Google Cast (Chromecast) — o AirPlay já funciona nativamente no Safari/iOS
+    // Google Cast (Chromecast); o AirPlay tem o botão dele, logo antes
     const btnCast = document.createElement("button");
     btnCast.type = "button";
     btnCast.className = "video-btn";
@@ -1826,7 +1937,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       if (ok) { v.pause(); mostrarHud("Transmitindo na TV"); }
       else mostrarHud("Chromecast indisponível");
     });
-    legenda.append(btnCast);
+    legenda.append(externos.botao, btnCast);
     garantirCastSdk().then((ok) => { if (ok && v.isConnected) btnCast.hidden = false; });
 
     // Botão para zerar progresso deste filme
@@ -1863,6 +1974,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       salvar: () => gravarAgora(true),
       parar() {
         gravarAgora(true);
+        externos.parar();
         v.pause();
         v.querySelectorAll("track").forEach((t) => t.remove());
         if (legendaUrlAtual) { URL.revokeObjectURL(legendaUrlAtual); legendaUrlAtual = null; }
@@ -2251,6 +2363,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     // O beforeunload e os atalhos de teclado do catálogo usam estes dois
     v._gravarProgresso = salvar;
     v._hud = mostrarHud;
+    const externos = controlesExternos(c, f, v, mostrarHud);
 
     const btnZerar = document.createElement("button");
     btnZerar.type = "button";
@@ -2267,7 +2380,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     const dica = document.createElement("span");
     dica.className = "video-dica";
     dica.textContent = "Atalhos: Espaço/K pausar · ←/→ ±10s · J/L ±15s · F tela cheia · M mudo";
-    legenda.append(btnZerar, dica);
+    legenda.append(externos.botao, btnZerar, dica);
 
     (async () => {
       try {
@@ -2302,6 +2415,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       parar() {
         salvar();
         parado = true;
+        externos.parar();
         clearInterval(timer);
         v.removeEventListener("canplay", tirarCarregando);
         v.removeEventListener("playing", aoTocar);
