@@ -1,0 +1,138 @@
+# Servidor próprio de vídeo (VOD) do catálogo Filmes Essenciais.
+#
+#   docker compose up -d --build                       worker + origin + gateway + borda (local)
+#   docker compose --profile tailscale up -d --build    + expõe o origin à tailnet (borda numa VPS)
+#   docker compose --profile cloudflare up -d --build   + publica a borda por um Cloudflare Tunnel
+#
+# Os valores vêm do .env (copie de .env.example). A conta de serviço do Firebase fica em
+# secrets/serviceAccountKey.json (veja o README).
+
+name: filmes-vod
+
+services:
+  media-worker:
+    build: ./worker
+    image: filmes-vod/media-worker:1.0
+    restart: unless-stopped
+    init: true
+    environment:
+      INPUT_DIR: /input
+      OUTPUT_DIR: /output
+      FIREBASE_CREDENTIALS: /run/secrets/firebase_service_account
+      EDGE_PUBLIC_BASE_URL: ${EDGE_PUBLIC_BASE_URL}
+      FIRESTORE_ENABLED: ${FIRESTORE_ENABLED:-true}
+      FIRESTORE_COLLECTION: ${FIRESTORE_COLLECTION:-videos}
+      HLS_SEGMENT_SECONDS: ${HLS_SEGMENT_SECONDS:-6}
+      HLS_SEGMENT_TYPE: ${HLS_SEGMENT_TYPE:-fmp4}
+      VIDEO_MAX_HEIGHT: ${VIDEO_MAX_HEIGHT:-0}
+      VIDEO_MAXRATE: ${VIDEO_MAXRATE:-}
+      COPY_MAX_MBPS: ${COPY_MAX_MBPS:-0}
+      X264_PRESET: ${X264_PRESET:-veryfast}
+      X264_CRF: ${X264_CRF:-20}
+      AUDIO_BITRATE: ${AUDIO_BITRATE:-192k}
+      WATCH_MODE: ${WATCH_MODE:-polling}
+      POLL_SECONDS: ${POLL_SECONDS:-5}
+      STABLE_CHECKS: ${STABLE_CHECKS:-3}
+      AFTER_SUCCESS: ${AFTER_SUCCESS:-move}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./input:/input
+      - ./output:/output
+    secrets:
+      - firebase_service_account
+
+  origin-server:
+    image: nginx:1.30.9-alpine
+    restart: unless-stopped
+    environment:
+      CORS_ORIGIN_REGEX: ${CORS_ORIGIN_REGEX}
+    volumes:
+      - ./output:/usr/share/nginx/hls:ro
+      - ./origin/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx-snippets:/etc/nginx/snippets:ro
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  auth-gateway:
+    build: ./auth
+    image: filmes-vod/auth-gateway:1.0
+    restart: unless-stopped
+    environment:
+      MEDIA_TOKEN_SECRET: ${MEDIA_TOKEN_SECRET}
+      MEDIA_TOKEN_TTL: ${MEDIA_TOKEN_TTL:-21600}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID}
+      FIREBASE_CREDENTIALS: /run/secrets/firebase_service_account
+    secrets:
+      - firebase_service_account
+    expose:
+      - "8081"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  edge-cache:
+    image: nginx:1.30.9-alpine
+    restart: unless-stopped
+    depends_on:
+      origin-server:
+        condition: service_healthy
+      auth-gateway:
+        condition: service_healthy
+    environment:
+      EDGE_LISTEN_PORT: "8080"
+      ORIGIN_UPSTREAM: origin-server:80
+      AUTH_UPSTREAM: auth-gateway:8081
+      EDGE_CACHE_MAX_SIZE: ${EDGE_CACHE_MAX_SIZE:-20g}
+      CORS_ORIGIN_REGEX: ${CORS_ORIGIN_REGEX}
+    ports:
+      # Só neste computador; para fora, use o Tailscale (VPS) ou o Cloudflare Tunnel
+      - "127.0.0.1:${EDGE_HOST_PORT:-8080}:8080"
+    volumes:
+      - ./edge/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx-snippets:/etc/nginx/snippets:ro
+      - edge_cache:/var/cache/nginx/hls
+
+  # Borda publicada pela Cloudflare, sem abrir porta no roteador (o túnel sai daqui para lá)
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: ["cloudflare"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - edge-cache
+
+  # O origin na tailnet, para a borda da VPS (vps/docker-compose.yml) chegar nele sem porta aberta
+  tailscale-origin:
+    image: tailscale/tailscale:v1.106.4
+    profiles: ["tailscale"]
+    restart: unless-stopped
+    hostname: ${TS_HOSTNAME:-filmes-vod-origin}
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY}
+      TS_EXTRA_ARGS: --advertise-tags=tag:vod-origin
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - ./tailscale/serve.json:/config/serve.json:ro
+    depends_on:
+      - origin-server
+
+secrets:
+  firebase_service_account:
+    file: ./secrets/serviceAccountKey.json
+
+volumes:
+  edge_cache:
+  tailscale_state:

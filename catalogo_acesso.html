@@ -126,6 +126,55 @@ function carregadorDeImagens(chave) {
   };
 }
 
+// Servidor próprio de vídeo (vod/): o documento de cada filme fica em videos/<slug> no Firestore, que só a conta
+// do dono lê. A borda troca o ID token do Firebase por um token de mídia, que vai no caminho de cada pedido.
+function servidorProprio(usuario) {
+  const base = `projects/${CONFIG.projectId}/databases/(default)/documents`;
+  const valor = (v) => {
+    if (!v || "nullValue" in v) return null;
+    if ("stringValue" in v) return v.stringValue;
+    if ("booleanValue" in v) return v.booleanValue;
+    if ("integerValue" in v) return Number(v.integerValue);
+    if ("doubleValue" in v) return v.doubleValue;
+    if ("timestampValue" in v) return v.timestampValue;
+    if ("arrayValue" in v) return (v.arrayValue.values || []).map(valor);
+    if ("mapValue" in v) return campos(v.mapValue.fields);
+    return null;
+  };
+  const campos = (fs) => Object.fromEntries(Object.entries(fs || {}).map(([k, v]) => [k, valor(v)]));
+  return {
+    // Primeiro slug que existe, na ordem pedida; null quando nenhum existe (ou a regra ainda não deixa ler)
+    async buscarVideo(slugs) {
+      const r = await fetch(`https://firestore.googleapis.com/v1/${base}:batchGet`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${await usuario.getIdToken()}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ documents: slugs.map((s) => `${base}/videos/${s}`) }),
+      });
+      if (r.status === 401 || r.status === 403 || r.status === 404) return null;
+      if (!r.ok) throw new Error(`Firestore: HTTP ${r.status}`);
+      const achados = new Map();
+      for (const item of await r.json()) {
+        if (item.found) achados.set(item.found.name.split("/").pop(), campos(item.found.fields));
+      }
+      const slug = slugs.find((s) => achados.has(s));
+      return slug ? { ...achados.get(slug), slug } : null;
+    },
+    async tokenDeMidia(slug, hlsUrl) {
+      const idToken = await usuario.getIdToken();
+      let r;
+      try {
+        r = await fetch(`${new URL(hlsUrl).origin}/auth/session?scope=${encodeURIComponent(slug)}`, {
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+      } catch {
+        throw new Error("o servidor de vídeo não respondeu");
+      }
+      if (!r.ok) throw new Error(`o servidor de vídeo recusou o acesso (HTTP ${r.status})`);
+      return r.json();
+    },
+  };
+}
+
 let aberto = false;
 onAuthStateChanged(auth, async (usuario) => {
   if (aberto) return;
@@ -140,7 +189,7 @@ onAuthStateChanged(auth, async (usuario) => {
     const chave = await lerChave(usuario);
     const D = await abrirDados(chave);
     aberto = true;
-    window.iniciarCatalogo(D, carregadorDeImagens(chave));
+    window.iniciarCatalogo(D, carregadorDeImagens(chave), { servidor: servidorProprio(usuario) });
     $("#acesso").remove();
     const botao = document.createElement("button");
     botao.type = "button";

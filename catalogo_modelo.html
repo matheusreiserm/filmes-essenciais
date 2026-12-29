@@ -647,6 +647,8 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
   color: var(--cinza);
 }
 .ficha-video a { color: var(--bleu); text-underline-offset: 3px; }
+.ficha-video .fonte-info + .fonte-info { flex-basis: 100%; }
+.ficha-video .marcado { color: var(--rouge); }
 .ficha-video select {
   font: 500 14px/1.2 var(--f-rotulo);
   padding: 4px 6px;
@@ -713,6 +715,12 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
 .ficha-tecnica dd { margin: 0; min-width: 0; }
 .ficha-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
 .ficha-acoes .ac { flex: 0 1 auto; font-size: 13px; padding: 9px 14px; min-height: 38px; }
+/* Assistir: servidor próprio primeiro, cópia em domínio público depois */
+.ficha-assistir { display: contents; }
+.ficha-acoes .ac-assistir { gap: 7px; }
+.ac-assistir svg { width: 11px; height: 11px; }
+.ac-assistir.principal { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.ac-assistir.principal:hover { background: var(--rouge); border-color: var(--rouge); color: var(--folha); }
 .ficha-resenha {
   margin: 0;
   padding-left: 12px;
@@ -834,6 +842,7 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
       <div class="ficha-acoes">
         <button type="button" class="ac ac-visto" id="fVisto" data-marca="visto" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Visto</button>
         <button type="button" class="ac ac-quero" id="fQuero" data-marca="quero" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Quero ver</button>
+        <span class="ficha-assistir" id="fichaAssistir"></span>
       </div>
       <p class="ficha-resenha" id="fichaResenha"></p>
       <section class="ficha-sinopse" id="fichaSinopse"><h3 id="fichaSinopseRotulo">Sinopse</h3><p id="fichaSinopseTexto"></p></section>
@@ -846,7 +855,9 @@ __DADOS__
 <script>
 // O catálogo recebe os dados e `imagem`, que entrega (numa Promise) o endereço de cada imagem:
 // na cópia local, o próprio caminho do .webp; no site publicado, a imagem já decifrada.
-window.iniciarCatalogo = (D, imagem) => {
+// Só no site publicado vem `opcoes.servidor`, o servidor próprio de vídeo (vod/), com buscarVideo(slugs)
+// e tokenDeMidia(slug, hlsUrl).
+window.iniciarCatalogo = (D, imagem, opcoes) => {
   "use strict";
 
   const $ = (sel) => document.querySelector(sel);
@@ -868,6 +879,27 @@ window.iniciarCatalogo = (D, imagem) => {
     const m = Math.round(s / 60);
     return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${m} min`;
   };
+  // Servidor próprio de vídeo: o filme toca de lá quando o worker já o empacotou. O documento fica em
+  // videos/<slug> no Firestore; o slug sai do título e do ano, pelo mesmo algoritmo do worker (slugify).
+  const servidor = (opcoes && opcoes.servidor) || null;
+  const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.mjs";
+  const ESPECIAIS = { "ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "đ": "d", "ł": "l", "þ": "th", "ð": "d", "ı": "i" };
+  const slugVideo = (texto) => String(texto).normalize("NFKD").toLowerCase().replace(/[̀-ͯ]/g, "")
+    .replace(/[ßæœøđłþðı]/g, (c) => ESPECIAIS[c]).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+    .slice(0, 80).replace(/-+$/, "") || "video";
+  // O arquivo se chama "Título original (ano).mkv"; valem também os títulos em português e em inglês
+  const slugsDoFilme = (f) => [...new Set([f.original, f.titulo, f.ingles, f.nativo]
+    .filter((t) => t && slugVideo(t) !== "video").map((t) => slugVideo(`${t} ${f.ano}`)))];
+  // /<slug>/... na borda vira /s/<token>/<slug>/...: os endereços relativos das playlists herdam o token
+  const comToken = (url, token) => {
+    const u = new URL(url);
+    return `${u.origin}/s/${token}${u.pathname}`;
+  };
+  // Safari (no Mac e em qualquer navegador do iPhone) toca HLS sozinho, com AirPlay e os menus de áudio e
+  // legendas do sistema; nos outros navegadores, o hls.js, carregado só na primeira vez que precisa
+  const nativoPrimeiro = (v) => (navigator.vendor || "").startsWith("Apple") && v.canPlayType("application/vnd.apple.mpegurl") !== "";
+  let moduloHls = null;
+  const carregarHls = () => (moduloHls ??= import(HLS_JS).then((m) => m.default, (e) => { moduloHls = null; throw e; }));
   const EMBLEMA = {
     fr: '<span class="tricolor"><i></i><i></i><i></i></span>',
     ja: '<span class="hinomaru"></span>',
@@ -917,6 +949,7 @@ window.iniciarCatalogo = (D, imagem) => {
   const local = {
     ler(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
     gravar(k, valor) { try { localStorage.setItem(k, JSON.stringify(valor)); } catch { /* sem armazenamento */ } },
+    apagar(k) { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } },
   };
   let marcas = {};
   let progresso = {};
@@ -933,6 +966,7 @@ window.iniciarCatalogo = (D, imagem) => {
   };
 
   function pctProgresso(f, p) {
+    if (p && p.proprio) return Math.max(1, Math.min(100, Math.round(((p.tempo || 0) / (p.duracao || 1)) * 100)));
     if (!p || !f?.video) return 0;
     const partes = f.video.partes || [{ duracao: f.video.duracao }];
     const durTotal = partes.reduce((acc, x) => acc + (x.duracao || 0), 0) || p.duracao || 1;
@@ -981,6 +1015,42 @@ window.iniciarCatalogo = (D, imagem) => {
     progresso = salvo && typeof salvo === "object" ? salvo : {};
     for (const f of col.filmes) pintarCard(f.id);
     renderContinuar();
+  }
+
+  // Progresso do servidor próprio: progress:local:<slug>, a cada 5 s ({ currentTime, duration, savedAt }).
+  // O filme continua quando o ponto salvo fica entre 10 s e 95% da duração.
+  const SALVAR_A_CADA_MS = 5000;
+  const chaveProgressoProprio = (slug) => `progress:local:${slug}`;
+  const retomavel = (ponto, total) => ponto > 10 && total > 0 && ponto < 0.95 * total;
+  // No formato do `progresso` (para a ficha, os cartões e "Continuar assistindo"), com proprio: true
+  function progressoProprio(f, slugs = servidor ? slugsDoFilme(f) : []) {
+    for (const slug of slugs) {
+      const p = local.ler(chaveProgressoProprio(slug));
+      if (p && Number.isFinite(p.currentTime) && retomavel(p.currentTime, p.duration)) {
+        return { proprio: true, slug, parte: 0, tempo: Math.floor(p.currentTime), duracao: Math.floor(p.duration), atualizado: p.savedAt || 0 };
+      }
+    }
+    return null;
+  }
+  // O ponto salvo que a ficha e "Continuar assistindo" mostram: o mais recente das duas fontes
+  function progressoDoFilme(c, f) {
+    const dp = assistivel(f) ? progresso[chave(c, f.id)] : null;
+    const proprio = progressoProprio(f);
+    if (dp && proprio) return (proprio.atualizado || 0) > (dp.atualizado || 0) ? proprio : dp;
+    return dp || proprio;
+  }
+
+  // Aviso rápido sobre o vídeo (retomada, atalhos de teclado)
+  function criarHud() {
+    const el = document.createElement("div");
+    el.className = "player-hud";
+    const mostrar = (texto) => {
+      el.textContent = texto;
+      el.classList.add("visivel");
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => el.classList.remove("visivel"), 900);
+    };
+    return { el, mostrar };
   }
 
   // Converte .srt para .vtt em memória para anexar legendas externas no <video>
@@ -1044,6 +1114,8 @@ window.iniciarCatalogo = (D, imagem) => {
 
   let atual = [];
   let fichaId = null;
+  // O vídeo que toca na ficha: { fonte, video, ativo(), salvar(), parar() }
+  let reproducao = null;
   const lista = $("#lista");
   const dlg = $("#ficha");
 
@@ -1196,8 +1268,8 @@ window.iniciarCatalogo = (D, imagem) => {
     if (!quadro) return;
     let barra = quadro.querySelector(".progresso-barra");
     const f = col.porId.get(id);
-    const p = progresso[chave(col, id)];
-    if (f && assistivel(f) && p) {
+    const p = f ? progressoDoFilme(col, f) : null;
+    if (p) {
       if (!barra) {
         barra = document.createElement("span");
         barra.className = "progresso-barra";
@@ -1215,8 +1287,8 @@ window.iniciarCatalogo = (D, imagem) => {
     const trilho = $("#continuarTrilho");
     if (!sec || !trilho) return;
     const itens = col.filmes
-      .filter((f) => assistivel(f) && progresso[chave(col, f.id)])
-      .map((f) => ({ f, p: progresso[chave(col, f.id)] }))
+      .map((f) => ({ f, p: progressoDoFilme(col, f) }))
+      .filter((x) => x.p)
       .sort((a, b) => (b.p.atualizado || 0) - (a.p.atualizado || 0));
     if (!itens.length) {
       sec.hidden = true;
@@ -1231,11 +1303,12 @@ window.iniciarCatalogo = (D, imagem) => {
         const y = linhas > 1 ? Math.floor(f.mini / colunas) / (linhas - 1) * 100 : 0;
         mini = `<span class="mini" style="background-image:var(--mini);background-size:${colunas * 100}% ${linhas * 100}%;background-position:${x.toFixed(4)}% ${y.toFixed(4)}%"></span>`;
       }
-      const parteTxt = f.video.partes && f.video.partes.length > 1 ? `Parte ${(p.parte || 0) + 1} · ` : "";
+      const parteTxt = !p.proprio && f.video.partes && f.video.partes.length > 1 ? `Parte ${(p.parte || 0) + 1} · ` : "";
       const pct = pctProgresso(f, p);
+      const fonte = p.proprio ? `data-fonte="proprio" data-slug="${esc(p.slug)}"` : `data-fonte="dp"`;
       return `<article class="continuar-card" data-id="${f.id}">` +
-        `<button type="button" class="continuar-remover" data-remover="${f.id}" aria-label="Remover ${esc(f.titulo)} de Continuar assistindo" title="Remover progresso">×</button>` +
-        `<button type="button" class="card-abrir" data-retomar="${f.id}" aria-label="Continuar ${esc(f.titulo)} em ${parteTxt}${tempoTexto(p.tempo)}">` +
+        `<button type="button" class="continuar-remover" data-remover="${f.id}" ${fonte} aria-label="Remover ${esc(f.titulo)} de Continuar assistindo" title="Remover progresso">×</button>` +
+        `<button type="button" class="card-abrir" data-retomar="${f.id}" ${fonte} aria-label="Continuar ${esc(f.titulo)} em ${parteTxt}${tempoTexto(p.tempo)}">` +
           `<span class="quadro">${mini}<span class="selo-assistir">${ICONE_TOCAR}</span><span class="progresso-barra"><span style="width:${pct}%"></span></span></span>` +
           `<span class="card-txt">` +
             `<span class="continuar-info">${parteTxt}${tempoTexto(p.tempo)} (${pct}%)</span>` +
@@ -1317,6 +1390,16 @@ window.iniciarCatalogo = (D, imagem) => {
     atualizarMarcas();
   }
 
+  // O fim do filme marca como visto; ao contrário do botão, nunca desmarca
+  function marcarVisto(c, id) {
+    const k = chave(c, id);
+    if (marcas[k] === "visto") return false;
+    marcas = { ...marcas, [k]: "visto" };
+    local.gravar(CHAVE_MARCAS, marcas);
+    atualizarMarcas();
+    return true;
+  }
+
   // Leva as marcações (e o progresso) para outro aparelho: um arquivo JSON que o outro navegador importa
   function exportarMarcas() {
     const arq = new Blob([JSON.stringify({ catalogo: "filmes-essenciais", versao: 1, marcas, progresso }, null, 1)], { type: "application/json" });
@@ -1373,32 +1456,88 @@ window.iniciarCatalogo = (D, imagem) => {
     $("#fQuero").setAttribute("aria-pressed", String(m === "quero"));
   }
 
+  // Documento do filme no servidor próprio, ou null. Fica guardado; o que não estava lá é procurado de novo
+  // depois de um minuto (o worker pode ter acabado de empacotar), e um erro não fica guardado.
+  const docsProprios = new Map();
+  function videoProprio(f) {
+    const slugs = servidor ? slugsDoFilme(f) : [];
+    if (!slugs.length) return Promise.resolve(null);
+    const k = slugs.join(" ");
+    const guardado = docsProprios.get(k);
+    if (guardado && (guardado.doc || Date.now() - guardado.quando < 60000)) return guardado.p;
+    const entrada = { quando: Date.now(), doc: null, p: null };
+    entrada.p = servidor.buscarVideo(slugs).then((doc) => {
+      entrada.doc = doc && (doc.status ?? "ready") === "ready" && /^https?:\/\//.test(doc.hlsUrl || "") ? doc : null;
+      return entrada.doc;
+    }, (e) => {
+      if (docsProprios.get(k) === entrada) docsProprios.delete(k);
+      console.warn("Servidor próprio de vídeo:", e);
+      return null;
+    });
+    docsProprios.set(k, entrada);
+    return entrada.p;
+  }
+  const docProprioJaLido = (f) => (servidor && docsProprios.get(slugsDoFilme(f).join(" "))?.doc) || null;
+
+  // O que cada fonte traz, na linha abaixo dos frames
+  function infoFonte(fonte, f, docv) {
+    if (fonte === "proprio") {
+      const legendas = (docv.subtitles || []).map((s) => s.label || s.lang).filter(Boolean);
+      return `<span class="fonte-info">Servidor próprio${docv.duration > 0 ? ` · ${duracaoTexto(docv.duration)}` : ""}` +
+        `${legendas.length ? ` · legendas: ${esc(legendas.join(", "))}` : ""}</span>`;
+    }
+    const partes = f.video.partes ? ` em ${f.video.partes.length} partes` : "";
+    return `<span class="fonte-info">Domínio público no Brasil · ${duracaoTexto(f.video.duracao)}${partes} · cópia do ` +
+      `<a href="${esc(f.video.pagina)}" target="_blank" rel="noopener">${esc(f.video.fonte)}</a></span>`;
+  }
+
+  // O ponto salvo de uma fonte do filme (null se não há o que continuar)
+  const salvoDe = (f, fonte, docv) => (fonte === "dp" ? progresso[chave(col, f.id)] || null
+    : docv ? progressoProprio(f, [docv.slug]) : null);
+
+  // Sobre o frame principal: "Assistir", ou "Continuar (mm:ss)" e "Do início" quando há ponto salvo
+  function botoesTocar(f, fonte, salvo) {
+    if (!salvo) return `<button type="button" class="tocar" data-fonte="${fonte}" data-modo="inicio">${ICONE_TOCAR}<span>Assistir</span></button>`;
+    const parteTxt = fonte === "dp" && f.video.partes && f.video.partes.length > 1 ? ` · Parte ${(salvo.parte || 0) + 1}` : "";
+    return `<div class="tocar-acoes">` +
+      `<button type="button" class="tocar" data-fonte="${fonte}" data-modo="continuar">${ICONE_TOCAR}<span>Continuar${parteTxt} (${tempoTexto(salvo.tempo)})</span></button>` +
+      `<button type="button" class="tocar secundario" data-fonte="${fonte}" data-modo="inicio"><span>Do início</span></button>` +
+      `</div>`;
+  }
+
+  // Botões de assistir ao lado de Visto e Quero ver: o servidor próprio primeiro e, quando há, a cópia em
+  // domínio público como segunda opção. Os de cima do frame valem para a primeira. Com um vídeo tocando,
+  // só os botões ao lado de Visto mudam.
+  function pintarAssistir(f, docv) {
+    const fontes = [...(docv ? ["proprio"] : []), ...(assistivel(f) ? ["dp"] : [])];
+    const rotulo = { proprio: "Assistir (servidor próprio)", dp: docv ? "Domínio público" : "Assistir (domínio público)" };
+    $("#fichaAssistir").innerHTML = fontes.map((fonte, i) =>
+      `<button type="button" class="ac ac-assistir${i ? "" : " principal"}" data-fonte="${fonte}">${i ? "" : ICONE_TOCAR}${rotulo[fonte]}</button>`).join("");
+    if (reproducao) return;
+    const q = $("#fichaFrames .quadro");
+    for (const velho of q.querySelectorAll(":scope > .tocar, :scope > .tocar-acoes")) velho.remove();
+    if (fontes.length) q.insertAdjacentHTML("beforeend", botoesTocar(f, fontes[0], salvoDe(f, fontes[0], docv)));
+    const legenda = $("#fichaVideo");
+    legenda.innerHTML = fontes.map((fonte) => infoFonte(fonte, f, docv)).join("");
+    legenda.hidden = fontes.length === 0;
+  }
+
   function preencherFicha() {
     const f = col.porId.get(fichaId);
     if (!f) return;
     pararVideo();
     const n = f.frames;
     const vagas = col.vagas;
-    const livre = assistivel(f);
-    const salvo = livre ? progresso[chave(col, f.id)] : null;
-    const parteTxt = salvo && f.video.partes && f.video.partes.length > 1 ? ` · Parte ${(salvo.parte || 0) + 1}` : "";
-    const tocar = livre
-      ? salvo
-        ? `<div class="tocar-acoes">` +
-            `<button type="button" class="tocar" data-modo="continuar">${ICONE_TOCAR}<span>Continuar${parteTxt} (${tempoTexto(salvo.tempo)})</span></button>` +
-            `<button type="button" class="tocar secundario" data-modo="inicio"><span>Do início</span></button>` +
-          `</div>`
-        : `<button type="button" class="tocar" data-modo="inicio">${ICONE_TOCAR}<span>Assistir</span></button>`
-      : "";
-    const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}">${k === 0 ? tocar : ""}</div>`;
-    let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span>${tocar}</div>`;
+    // Os botões de assistir (sobre o frame e ao lado de Visto) e a linha do vídeo vêm do pintarAssistir
+    const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}"></div>`;
+    let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span></div>`;
     if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
-    if (livre) {
-      const partes = f.video.partes ? ` em ${f.video.partes.length} partes` : "";
-      html += `<p class="ficha-video" id="fichaVideo"><span>Domínio público no Brasil · ${duracaoTexto(f.video.duracao)}${partes} · cópia do ` +
-        `<a href="${esc(f.video.pagina)}" target="_blank" rel="noopener">${esc(f.video.fonte)}</a></span></p>`;
-    }
+    html += `<p class="ficha-video" id="fichaVideo" hidden></p>`;
     $("#fichaFrames").innerHTML = html;
+    pintarAssistir(f, docProprioJaLido(f));
+    videoProprio(f).then((docv) => {
+      if (docv && fichaId === f.id && dlg.open) pintarAssistir(f, docv);
+    });
     if (n > 0) {
       imagem(srcFrames(col, f)).then((u) => {
         if (fichaId !== f.id) return;
@@ -1451,14 +1590,16 @@ window.iniciarCatalogo = (D, imagem) => {
   // Seriado em episódios ou longa em rolos vem em partes, que tocam uma depois da outra.
   function tocarVideo(doInicio = false) {
     const f = col.porId.get(fichaId);
-    if (!f || !assistivel(f)) return;
+    if (!f || !assistivel(f)) return null;
     const v = document.createElement("video");
     const partes = (f.video.partes || [{ duracao: f.video.duracao, fontes: f.video.fontes }])
       .map((p) => ({ duracao: p.duracao, fontes: p.fontes.filter((s) => v.canPlayType(s.type) !== "") }));
     const legenda = $("#fichaVideo");
+    legenda.innerHTML = infoFonte("dp", f);
+    legenda.hidden = false;
     if (partes.some((p) => !p.fontes.length)) {
       legenda.append(" · este navegador não toca o formato desta cópia");
-      return;
+      return null;
     }
     const colAtual = col;
     const idAtual = f.id;
@@ -1477,14 +1618,7 @@ window.iniciarCatalogo = (D, imagem) => {
     let escolha = null;
     let aviso = null;
     let ultimoSalvo = 0;
-    const hud = document.createElement("div");
-    hud.className = "player-hud";
-    const mostrarHud = (texto) => {
-      hud.textContent = texto;
-      hud.classList.add("visivel");
-      clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => hud.classList.remove("visivel"), 900);
-    };
+    const { el: hud, mostrar: mostrarHud } = criarHud();
     // O Internet Archive às vezes leva quase um minuto para começar a mandar o vídeo
     const avisar = () => {
       if (aviso) return;
@@ -1568,10 +1702,16 @@ window.iniciarCatalogo = (D, imagem) => {
       legenda.append(seletorParte);
       v.addEventListener("ended", () => {
         if (parte + 1 < partes.length) irParaParte(parte + 1, 0);
-        else removerProgresso(colAtual, idAtual);
+        else {
+          removerProgresso(colAtual, idAtual);
+          fimDoFilme(colAtual, f, legenda);
+        }
       });
     } else {
-      v.addEventListener("ended", () => removerProgresso(colAtual, idAtual));
+      v.addEventListener("ended", () => {
+        removerProgresso(colAtual, idAtual);
+        fimDoFilme(colAtual, f, legenda);
+      });
     }
 
     // Legenda externa (.vtt ou .srt local)
@@ -1666,17 +1806,339 @@ window.iniciarCatalogo = (D, imagem) => {
     carregar(0, tempoInicial);
     if (tempoInicial > 0) mostrarHud(`Retomando em ${tempoTexto(tempoInicial)}`);
     v.focus();
+    return {
+      fonte: "dp",
+      video: v,
+      ativo: () => !legenda.querySelector(".falhou"),
+      salvar: () => gravarAgora(true),
+      parar() {
+        gravarAgora(true);
+        v.pause();
+        v.querySelectorAll("track").forEach((t) => t.remove());
+        if (legendaUrlAtual) { URL.revokeObjectURL(legendaUrlAtual); legendaUrlAtual = null; }
+        v.removeAttribute("src");
+        v.load();
+        v.remove();
+        hud.remove();
+      },
+    };
   }
 
   function pararVideo() {
-    const v = $("#fichaFrames video");
-    if (!v) return;
-    if (typeof v._gravarProgresso === "function") v._gravarProgresso();
-    v.pause();
-    v.querySelectorAll("track").forEach((t) => t.remove());
-    if (legendaUrlAtual) { URL.revokeObjectURL(legendaUrlAtual); legendaUrlAtual = null; }
-    v.removeAttribute("src");
-    v.load();
+    const r = reproducao;
+    reproducao = null;
+    if (r) r.parar();
+  }
+
+  // Assistir, pelos botões da ficha, pelos de cima do frame ou por "Continuar assistindo". `modo` "inicio"
+  // começa do zero; "continuar" retoma do ponto salvo. Clicar na fonte que já toca só dá play.
+  function assistir(fonte, modo = "continuar") {
+    const f = col.porId.get(fichaId);
+    if (!f) return;
+    const doInicio = modo === "inicio";
+    if (!doInicio && reproducao && reproducao.fonte === fonte && reproducao.ativo()) {
+      reproducao.video.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
+      reproducao.video.focus();
+      return;
+    }
+    if (fonte === "dp") {
+      if (!assistivel(f)) return;
+      pararVideo();
+      reproducao = tocarVideo(doInicio);
+      return;
+    }
+    if (fonte !== "proprio") return;
+    const docv = docProprioJaLido(f);
+    if (docv) {
+      pararVideo();
+      reproducao = tocarProprio(col, f, docv, doInicio);
+      return;
+    }
+    // Vindo de "Continuar assistindo", o documento ainda pode estar a caminho
+    const c = col;
+    videoProprio(f).then((d) => {
+      if (!d || fichaId !== f.id || !dlg.open || col !== c) return;
+      pararVideo();
+      reproducao = tocarProprio(c, f, d, doInicio);
+    });
+  }
+
+  // Fim do filme (da última parte): marca como visto e avisa na linha do vídeo
+  function fimDoFilme(c, f, legenda) {
+    if (!marcarVisto(c, f.id) || legenda.querySelector(".marcado")) return;
+    legenda.insertAdjacentHTML("beforeend", '<span class="marcado">marcado como visto</span>');
+  }
+
+  // Servidor próprio (vod/): HLS da borda, com o token de mídia no caminho de cada pedido, faixas de áudio
+  // e legendas .vtt. Toma o lugar do frame principal, como a cópia em domínio público.
+  function tocarProprio(c, f, docv, doInicio = false) {
+    const legenda = $("#fichaVideo");
+    legenda.innerHTML = infoFonte("proprio", f, docv);
+    legenda.hidden = false;
+    const v = document.createElement("video");
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.setAttribute("x-webkit-airplay", "allow");
+    // Vídeo, legendas e pôster vêm de outra origem (a borda): o <video> pede tudo em modo CORS
+    v.crossOrigin = "anonymous";
+    v.setAttribute("aria-label", `${f.titulo} (${f.ano})`);
+    const { el: hud, mostrar: mostrarHud } = criarHud();
+    const q = $("#fichaFrames .quadro");
+    q.classList.add("tocando");
+    q.replaceChildren(v, hud);
+    // Ainda dentro do clique: o Safari só deixa tocar sozinho o vídeo que recebeu um play() no gesto
+    v.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
+    v.focus();
+
+    const prog = chaveProgressoProprio(docv.slug);
+    const salvo = doInicio ? null : local.ler(prog);
+    const inicio = salvo && retomavel(salvo.currentTime, salvo.duration) ? salvo.currentTime : 0;
+    let Hls = null;
+    let hls = null;
+    let sessao = null;
+    let parado = false;
+    let falhou = false;
+    let renovando = false;
+    let renovacoes = 0;
+    let ultimaRenovacao = 0;
+    let recuperacoes = 0;
+    let audioEscolhido = null;
+    let seletorAudio = null;
+    let carregando = document.createElement("span");
+    carregando.textContent = "abrindo o vídeo…";
+    legenda.append(carregando);
+    const tirarCarregando = () => {
+      if (carregando) carregando.remove();
+      carregando = null;
+    };
+    const falhar = (texto) => {
+      falhou = true;
+      tirarCarregando();
+      legenda.querySelector(".falhou")?.remove();
+      const s = document.createElement("span");
+      s.className = "falhou";
+      s.textContent = texto;
+      legenda.append(s);
+    };
+    // Cartões e "Continuar assistindo" acompanham o progresso
+    const repintar = () => {
+      if (c !== col) return;
+      pintarCard(f.id);
+      renderContinuar();
+    };
+    if (doInicio && salvoDe(f, "proprio", docv)) {
+      local.apagar(prog);
+      repintar();
+    }
+
+    // Legenda marcada como padrão no arquivo; sem ela, a em português quando o áudio é de outra língua.
+    // Ao renovar o token, as faixas voltam com o novo endereço e a que estava na tela continua. Quem liga a
+    // faixa é o atributo default: impor o modo "showing" logo ao anexar faz o Chrome ligar outra junto.
+    const legendaPadrao = () => {
+      const subs = docv.subtitles || [];
+      const marcada = subs.findIndex((s) => s.default && !s.forced);
+      if (marcada >= 0) return marcada;
+      const audios = docv.audioTracks || [];
+      const audio = audios.find((a) => a.default) || audios[0];
+      if (audio && /^pt\b/i.test(audio.lang || "")) return -1;
+      return subs.findIndex((s) => /^pt\b/i.test(s.lang || "") && !s.forced);
+    };
+    const legendas = () => {
+      const antes = Array.from(v.querySelectorAll("track"));
+      const naTela = antes.length ? antes.findIndex((t) => t.track.mode === "showing") : legendaPadrao();
+      for (const t of antes) t.remove();
+      (docv.subtitles || []).forEach((s, i) => {
+        const t = document.createElement("track");
+        t.kind = "subtitles";
+        t.label = s.label || s.lang;
+        t.srclang = s.lang;
+        t.src = comToken(s.url, sessao.token);
+        if (i === naTela) t.default = true;
+        v.append(t);
+      });
+    };
+
+    const faixasDeAudio = () => (hls
+      ? hls.audioTracks.map((a, i) => ({ id: i, nome: a.name || a.lang || `Áudio ${i + 1}` }))
+      : Array.from(v.audioTracks || [], (a, i) => ({ id: i, nome: a.label || a.language || `Áudio ${i + 1}` })));
+    const audioAtual = () => (hls ? hls.audioTrack : Array.from(v.audioTracks || []).findIndex((a) => a.enabled));
+    const escolherAudio = (id) => {
+      if (hls) hls.audioTrack = id;
+      else Array.from(v.audioTracks || []).forEach((a, i) => { a.enabled = i === id; });
+    };
+    const montarAudio = () => {
+      if (seletorAudio) seletorAudio.remove();
+      seletorAudio = null;
+      const faixas = faixasDeAudio();
+      if (faixas.length < 2) return;
+      if (audioEscolhido !== null && audioEscolhido < faixas.length && audioEscolhido !== audioAtual()) escolherAudio(audioEscolhido);
+      seletorAudio = document.createElement("select");
+      seletorAudio.setAttribute("aria-label", "Áudio");
+      seletorAudio.append(...faixas.map((a) => new Option(a.nome, String(a.id))));
+      seletorAudio.value = String(audioEscolhido ?? Math.max(0, audioAtual()));
+      seletorAudio.addEventListener("change", () => {
+        audioEscolhido = Number(seletorAudio.value);
+        escolherAudio(audioEscolhido);
+      });
+      legenda.querySelector(".fonte-info").after(seletorAudio);
+    };
+
+    const desmontar = () => {
+      if (hls) hls.destroy();
+      hls = null;
+      v.removeAttribute("src");
+      v.load();
+    };
+    const montar = (desde) => {
+      legendas();
+      const endereco = comToken(docv.hlsUrl, sessao.token);
+      if (Hls) {
+        hls = new Hls({ startPosition: desde > 0 ? desde : -1, maxBufferLength: 60 });
+        hls.on(Hls.Events.ERROR, aoErroHls);
+        hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, montarAudio);
+        hls.loadSource(endereco);
+        hls.attachMedia(v);
+      } else {
+        v.src = endereco;
+        if (desde > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = desde; }, { once: true });
+      }
+      v.play().catch(() => { /* o navegador pode pedir um clique no próprio vídeo */ });
+    };
+    // Token vencido (vale 6 h) ou recusado: pede outro e continua do mesmo ponto. Mais de três seguidos,
+    // sem cinco minutos de filme entre eles, é recusa de verdade.
+    const renovar = () => {
+      if (renovando || parado || falhou) return;
+      if (Date.now() - ultimaRenovacao > 300000) renovacoes = 0;
+      if (++renovacoes > 3) {
+        falhar("o servidor de vídeo recusou o acesso");
+        return;
+      }
+      ultimaRenovacao = Date.now();
+      renovando = true;
+      const ponto = v.currentTime > 0 ? v.currentTime : inicio;
+      servidor.tokenDeMidia(docv.slug, docv.hlsUrl).then((s) => {
+        if (parado) return;
+        sessao = s;
+        desmontar();
+        montar(ponto);
+      }, (e) => {
+        if (!parado) falhar(e.message || "o servidor de vídeo recusou o acesso");
+      }).finally(() => { renovando = false; });
+    };
+    function aoErroHls(_evento, d) {
+      const codigo = d.response && d.response.code;
+      if (codigo === 401 || codigo === 403) {
+        renovar();
+        return;
+      }
+      if (!d.fatal || parado) return;
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && recuperacoes < 2) {
+        recuperacoes++;
+        hls.recoverMediaError();
+      } else if (d.type === Hls.ErrorTypes.NETWORK_ERROR && !String(d.details).startsWith("manifest") && recuperacoes < 3) {
+        recuperacoes++;
+        hls.startLoad();
+      } else {
+        falhar(codigo === 404 ? "o vídeo não está mais no servidor" : "não deu para tocar o vídeo agora");
+      }
+    }
+    // No HLS nativo não vem o código HTTP: erro de rede ou de fonte pode ser o token vencido
+    const aoErroNativo = () => {
+      if (parado || !v.getAttribute("src")) return;
+      const codigo = v.error && v.error.code;
+      if (codigo === MediaError.MEDIA_ERR_NETWORK || codigo === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) renovar();
+      else falhar("não deu para tocar o vídeo agora");
+    };
+
+    const salvar = () => {
+      if (parado || v.ended || !(v.currentTime > 0)) return;
+      const duracao = Number.isFinite(v.duration) ? v.duration : docv.duration;
+      if (!(duracao > 0)) return;
+      local.gravar(prog, { currentTime: v.currentTime, duration: duracao, savedAt: Date.now() });
+      repintar();
+    };
+    const aoTocar = () => {
+      tirarCarregando();
+      recuperacoes = 0;
+    };
+    const aoFim = () => {
+      local.apagar(prog);
+      repintar();
+      fimDoFilme(c, f, legenda);
+    };
+    const timer = setInterval(salvar, SALVAR_A_CADA_MS);
+    v.addEventListener("canplay", tirarCarregando);
+    v.addEventListener("playing", aoTocar);
+    v.addEventListener("pause", salvar);
+    v.addEventListener("ended", aoFim);
+    // O beforeunload e os atalhos de teclado do catálogo usam estes dois
+    v._gravarProgresso = salvar;
+    v._hud = mostrarHud;
+
+    const btnZerar = document.createElement("button");
+    btnZerar.type = "button";
+    btnZerar.className = "video-btn";
+    btnZerar.textContent = "Reiniciar";
+    btnZerar.title = "Voltar ao início e limpar progresso";
+    btnZerar.addEventListener("click", () => {
+      local.apagar(prog);
+      repintar();
+      v.currentTime = 0;
+      v.play().catch(() => {});
+      mostrarHud("Reiniciado");
+    });
+    const dica = document.createElement("span");
+    dica.className = "video-dica";
+    dica.textContent = "Atalhos: Espaço/K pausar · ←/→ ±10s · J/L ±15s · F tela cheia · M mudo";
+    legenda.append(btnZerar, dica);
+
+    (async () => {
+      try {
+        const [s, modulo] = await Promise.all([
+          servidor.tokenDeMidia(docv.slug, docv.hlsUrl),
+          nativoPrimeiro(v) ? null : carregarHls().catch(() => null),
+        ]);
+        if (parado) return;
+        sessao = s;
+        Hls = modulo && modulo.isSupported() ? modulo : null;
+        if (!Hls && v.canPlayType("application/vnd.apple.mpegurl") === "") {
+          falhar(modulo ? "este navegador não toca HLS" : "não deu para carregar o player (hls.js)");
+          return;
+        }
+        if (!Hls) {
+          v.addEventListener("error", aoErroNativo);
+          v.addEventListener("loadedmetadata", montarAudio);
+        }
+        if (docv.posterUrl) v.poster = comToken(docv.posterUrl, s.token);
+        montar(inicio);
+        if (inicio > 0) mostrarHud(`Retomando em ${tempoTexto(inicio)}`);
+      } catch (e) {
+        if (!parado) falhar(e.message || String(e));
+      }
+    })();
+
+    return {
+      fonte: "proprio",
+      video: v,
+      ativo: () => !falhou,
+      salvar,
+      parar() {
+        salvar();
+        parado = true;
+        clearInterval(timer);
+        v.removeEventListener("canplay", tirarCarregando);
+        v.removeEventListener("playing", aoTocar);
+        v.removeEventListener("pause", salvar);
+        v.removeEventListener("ended", aoFim);
+        v.removeEventListener("error", aoErroNativo);
+        v.removeEventListener("loadedmetadata", montarAudio);
+        desmontar();
+        for (const t of v.querySelectorAll("track")) t.remove();
+        v.remove();
+        hud.remove();
+      },
+    };
   }
 
   function abrirFicha(id) {
@@ -1750,18 +2212,28 @@ window.iniciarCatalogo = (D, imagem) => {
     const rem = e.target.closest("[data-remover]");
     if (rem) {
       e.stopPropagation();
-      removerProgresso(col, Number(rem.dataset.remover));
+      const id = Number(rem.dataset.remover);
+      if (rem.dataset.fonte === "proprio") {
+        local.apagar(chaveProgressoProprio(rem.dataset.slug));
+        pintarCard(id);
+        renderContinuar();
+      } else {
+        removerProgresso(col, id);
+      }
       return;
     }
     const ret = e.target.closest("[data-retomar]");
     if (ret) {
       abrirFicha(Number(ret.dataset.retomar));
-      tocarVideo(false);
+      assistir(ret.dataset.fonte || "dp", "continuar");
     }
   });
   $(".ficha-acoes").addEventListener("click", (e) => {
-    const ac = e.target.closest(".ac");
-    if (ac && fichaId != null) definirMarca(fichaId, ac.dataset.marca);
+    if (fichaId == null) return;
+    const marca = e.target.closest("[data-marca]");
+    const fonte = e.target.closest("[data-fonte]");
+    if (marca) definirMarca(fichaId, marca.dataset.marca);
+    else if (fonte) assistir(fonte.dataset.fonte);
   });
   $("#fAnterior").addEventListener("click", () => passo(-1));
   $("#fProximo").addEventListener("click", () => passo(1));
@@ -1813,7 +2285,7 @@ window.iniciarCatalogo = (D, imagem) => {
   });
   $("#fichaFrames").addEventListener("click", (e) => {
     const btn = e.target.closest(".tocar");
-    if (btn) tocarVideo(btn.dataset.modo === "inicio");
+    if (btn) assistir(btn.dataset.fonte || "dp", btn.dataset.modo === "inicio" ? "inicio" : "continuar");
   });
   dlg.addEventListener("close", () => {
     pararVideo();
@@ -1866,12 +2338,16 @@ window.iniciarCatalogo = (D, imagem) => {
   // Outra aba do catálogo mudou as marcações ou o progresso
   window.addEventListener("storage", (e) => {
     if (e.key === CHAVE_MARCAS) lerMarcas();
-    if (e.key === CHAVE_PROGRESSO) lerProgresso();
+    if (e.key === CHAVE_PROGRESSO || (e.key || "").startsWith("progress:local:")) lerProgresso();
   });
-  window.addEventListener("beforeunload", () => {
+  // Aba fechada, recarregada ou trocada no celular no meio do filme: o ponto fica salvo
+  const gravarAoSair = () => {
     const v = $("#fichaFrames video");
     if (v && typeof v._gravarProgresso === "function") v._gravarProgresso();
-  });
+  };
+  window.addEventListener("beforeunload", gravarAoSair);
+  window.addEventListener("pagehide", gravarAoSair);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) gravarAoSair(); });
   $("#btnExportar").addEventListener("click", exportarMarcas);
   $("#arqImportar").addEventListener("change", (e) => {
     const arq = e.target.files && e.target.files[0];

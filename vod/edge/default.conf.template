@@ -1,0 +1,126 @@
+# edge-cache: proxy reverso com cache na frente do origin-server, a camada que o navegador vê.
+#
+#   /auth/session?scope=<slug>   troca o ID token do Firebase por um token de mídia (auth-gateway)
+#   /s/<token>/<slug>/...        playlists, segmentos, legendas e pôster; cada pedido passa pelo
+#                                auth_request, inclusive os que saem do cache
+#
+# Segmentos (.ts, .m4s, init .mp4), legendas (.vtt) e pôster ficam 60 minutos no cache, em disco (veja o
+# README para pôr em RAM); playlists (.m3u8) não ficam em cache. A chave do cache é o caminho sem o token.
+# Variáveis (envsubst da imagem oficial do nginx): EDGE_LISTEN_PORT, ORIGIN_UPSTREAM, AUTH_UPSTREAM,
+# EDGE_CACHE_MAX_SIZE, CORS_ORIGIN_REGEX.
+
+proxy_cache_path /var/cache/nginx/hls levels=1:2 keys_zone=hls_cache:64m
+                 max_size=${EDGE_CACHE_MAX_SIZE} inactive=60m use_temp_path=off;
+
+upstream hls_origin {
+    server ${ORIGIN_UPSTREAM};
+    keepalive 16;
+}
+
+upstream media_auth {
+    server ${AUTH_UPSTREAM};
+    keepalive 8;
+}
+
+# CORS: só o site do catálogo lê pelo navegador. Isso não protege o conteúdo (quem pede direto ignora
+# o CORS); quem protege é o token de mídia conferido em /_verify.
+map $http_origin $cors_origin {
+    default "";
+    "~${CORS_ORIGIN_REGEX}" $http_origin;
+}
+
+# O token não vai para o log
+map $request_uri $uri_sem_token {
+    "~^/s/[^/]+(?<resto>/.*)$" "/s/-$resto";
+    default $request_uri;
+}
+
+log_format edge '$remote_addr [$time_local] "$request_method $uri_sem_token" $status $body_bytes_sent '
+                'cache=$upstream_cache_status tempo=$request_time';
+
+server {
+    listen ${EDGE_LISTEN_PORT};
+    server_name _;
+    server_tokens off;
+    access_log /var/log/nginx/access.log edge;
+    client_max_body_size 1k;
+
+    gzip on;
+    gzip_types application/vnd.apple.mpegurl text/vtt application/json;
+
+    if ($request_method !~ ^(GET|HEAD|OPTIONS)$) {
+        return 405;
+    }
+
+    location = /auth/session {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "no-store" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        proxy_pass http://media_auth/session$is_args$args;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_hide_header Cache-Control;
+    }
+
+    # Playlists: conferidas e sempre buscadas no origin
+    location ~ "^/s/(?<media_token>[A-Za-z0-9_.-]+)/(?<media_path>[a-z0-9][a-z0-9-]*/[A-Za-z0-9_./-]+\.m3u8)$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "no-cache" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        auth_request /_verify;
+        proxy_cache off;
+        proxy_pass http://hls_origin/$media_path;
+        include /etc/nginx/snippets/proxy-origin.conf;
+    }
+
+    # Segmentos, init do fMP4, legendas e pôster: 60 minutos no cache da borda
+    location ~ "^/s/(?<media_token>[A-Za-z0-9_.-]+)/(?<media_path>[a-z0-9][a-z0-9-]*/[A-Za-z0-9_./-]+\.(?:ts|m4s|mp4|vtt|jpg))$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "private, max-age=3600" always;
+        add_header X-Cache-Status $upstream_cache_status always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        auth_request /_verify;
+        proxy_cache hls_cache;
+        proxy_cache_key $media_path;
+        proxy_cache_valid 200 206 60m;
+        proxy_cache_valid 404 10s;
+        proxy_cache_lock on;
+        proxy_cache_lock_timeout 30s;
+        proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+        proxy_cache_background_update on;
+        # O Vary: Origin do origin faria uma cópia por Origin; o corpo é o mesmo e o CORS quem põe é a borda
+        proxy_ignore_headers Cache-Control Expires Set-Cookie Vary;
+        proxy_pass http://hls_origin/$media_path;
+        include /etc/nginx/snippets/proxy-origin.conf;
+    }
+
+    # Subpedido do auth_request: o gateway lê o token e o caminho no X-Original-URI
+    location = /_verify {
+        internal;
+        proxy_pass http://media_auth/verify;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Original-URI $request_uri;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+    }
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location / {
+        include /etc/nginx/snippets/cors.conf;
+        return 404;
+    }
+}

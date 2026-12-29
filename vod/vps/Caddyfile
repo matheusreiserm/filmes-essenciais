@@ -1,0 +1,4 @@
+# HTTPS automático (Let's Encrypt) para o domínio da borda; o resto é com o nginx do edge-cache
+{$EDGE_DOMAIN} {
+	reverse_proxy edge-cache:8080
+}

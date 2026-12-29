@@ -1,0 +1,85 @@
+# origin-server: serve os HLS prontos de /usr/share/nginx/hls (o output/ do worker), sem estado e sem
+# autenticação. Por isso ele nunca fica exposto: só a borda (edge-cache) chega nele, pela rede do Docker
+# ou pela tailnet. Variável (envsubst da imagem oficial do nginx): CORS_ORIGIN_REGEX.
+
+map $http_origin $cors_origin {
+    default "";
+    "~${CORS_ORIGIN_REGEX}" $http_origin;
+}
+
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+    root /usr/share/nginx/hls;
+    autoindex off;
+    access_log /var/log/nginx/access.log;
+
+    if ($request_method !~ ^(GET|HEAD|OPTIONS)$) {
+        return 405;
+    }
+
+    # .staging (vídeo em preparo), .falhas e qualquer outro arquivo oculto; o meta.json é interno
+    location ~ "(^|/)\." {
+        return 404;
+    }
+    location ~ "/meta\.json$" {
+        return 404;
+    }
+
+    location ~ "\.m3u8$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "no-cache" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        types { application/vnd.apple.mpegurl m3u8; }
+    }
+
+    location ~ "\.(m4s|mp4)$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "public, max-age=3600" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        types { video/mp4 m4s mp4; }
+    }
+
+    location ~ "\.ts$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "public, max-age=3600" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        types { video/mp2t ts; }
+    }
+
+    location ~ "\.vtt$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "public, max-age=3600" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        types { text/vtt vtt; }
+        charset utf-8;
+    }
+
+    location ~ "\.jpg$" {
+        include /etc/nginx/snippets/cors.conf;
+        add_header Cache-Control "public, max-age=3600" always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        types { image/jpeg jpg; }
+    }
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location / {
+        return 404;
+    }
+}

@@ -29,6 +29,8 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
 - `firebase.json`, `.firebaserc`, `firestore.rules` e `gravar_chave_firestore.js`: o projeto
   Firebase `filmes-essenciais` (Hosting, Firestore e login Google).
 - `gerar_catalogo_mestre.py`: índice único de todos os volumes, para uso no computador.
+- `vod/`: o servidor próprio de vídeo (Docker: FFmpeg, nginx com cache e tokens de mídia). Os filmes que
+  passam por ele tocam na ficha antes da cópia em domínio público; veja `vod/README.md`.
 
 As pastas `frames*/` (imagens originais, perto de 1 GB), `dist*/` (livros), `catalogo_local/` e
 `site/` ficam só no computador.
@@ -93,6 +95,11 @@ O `--igualar` só compara cópias já conferidas: rode-o depois do `--conferido`
 episódios e longa em rolos vêm em partes, e a ficha passa sozinha de uma para a outra. Filme que
 sobreviveu só em parte leva no JSON `duracao_copia_min`, a duração do que restou, para a busca aceitar
 a cópia.
+
+O ponto em que cada filme parou fica no navegador (`catalogo-filmes-progresso-v1`, a cada 5 s): a ficha
+oferece continuar dali, os filmes começados aparecem em "Continuar assistindo" e, no fim da última parte,
+o filme é marcado como visto. O mesmo vale para os filmes do servidor próprio (`vod/`), cujo ponto fica em
+`progress:local:<slug>`.
 
 ## Chaves
 

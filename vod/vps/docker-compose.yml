@@ -1,0 +1,65 @@
+# Camada de borda numa VPS: Caddy (HTTPS com Let's Encrypt) -> edge-cache -> origin de casa pela tailnet.
+# A VPS precisa do Tailscale instalado no próprio sistema (tailscale up --advertise-tags=tag:vod-edge);
+# os contêineres chegam ao IP 100.x do origin pela rota que ele cria. Em casa, rode o perfil tailscale.
+#
+#   cp vps/.env.example vps/.env   (e preencha)
+#   docker compose -f vps/docker-compose.yml --env-file vps/.env up -d --build
+
+name: filmes-vod-borda
+
+services:
+  auth-gateway:
+    build: ../auth
+    image: filmes-vod/auth-gateway:1.0
+    restart: unless-stopped
+    environment:
+      MEDIA_TOKEN_SECRET: ${MEDIA_TOKEN_SECRET}
+      MEDIA_TOKEN_TTL: ${MEDIA_TOKEN_TTL:-21600}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID}
+    expose:
+      - "8081"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  edge-cache:
+    image: nginx:1.30.9-alpine
+    restart: unless-stopped
+    depends_on:
+      auth-gateway:
+        condition: service_healthy
+    environment:
+      EDGE_LISTEN_PORT: "8080"
+      ORIGIN_UPSTREAM: ${ORIGIN_TAILNET_ADDR}:80
+      AUTH_UPSTREAM: auth-gateway:8081
+      EDGE_CACHE_MAX_SIZE: ${EDGE_CACHE_MAX_SIZE:-20g}
+      CORS_ORIGIN_REGEX: ${CORS_ORIGIN_REGEX}
+    volumes:
+      - ../edge/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ../nginx-snippets:/etc/nginx/snippets:ro
+      - edge_cache:/var/cache/nginx/hls
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      - edge-cache
+    environment:
+      EDGE_DOMAIN: ${EDGE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  edge_cache:
+  caddy_data:
+  caddy_config:

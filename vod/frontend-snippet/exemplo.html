@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor de vídeo</title>
+<style>
+  :root { --papel: #f1f2f5; --tinta: #131826; --cinza: #566072; --fio: #d8dce4; --rouge: #b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --papel: #0c101b; --tinta: #ebe8e1; --cinza: #9ba3b4; --fio: #2a3245; --rouge: #e5675c; }
+  }
+  body { margin: 0; padding: 24px 16px; background: var(--papel); color: var(--tinta); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; display: grid; gap: 12px; }
+  .tela { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+  .tela video { width: 100%; height: 100%; object-fit: contain; }
+  form, .controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select, button { font: inherit; padding: 8px 10px; border: 1px solid var(--fio); border-radius: 4px; background: transparent; color: inherit; }
+  button { cursor: pointer; }
+  #status { color: var(--cinza); margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Servidor de vídeo</h1>
+  <form id="form">
+    <input id="slug" placeholder="slug, por exemplo le-samourai-1967" size="34" required>
+    <button type="submit">Assistir</button>
+    <button type="button" id="entrar">Entrar com Google</button>
+  </form>
+  <div class="tela"><video id="video" controls playsinline></video></div>
+  <div class="controles"><select id="audio" hidden aria-label="Áudio"></select></div>
+  <p id="status" role="status"></p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { abrirVideo } from "./vod-player.js";
+
+// Configuração web do projeto (pública por natureza; quem protege são as regras do Firestore e a borda)
+const app = initializeApp({
+  apiKey: "AIzaSyAxnhA4LVU_GHv9GiJfrR7QxvnsdEwUOUg",
+  authDomain: "filmes-essenciais.firebaseapp.com",
+  projectId: "filmes-essenciais",
+  appId: "1:89371605238:web:d21844d060fccd407294d7",
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (s) => document.querySelector(s);
+const status = (t) => { $("#status").textContent = t; };
+let player = null;
+
+onAuthStateChanged(auth, (u) => {
+  $("#entrar").hidden = Boolean(u);
+  status(u ? `Conectado como ${u.email}.` : "Entre com a conta Google para assistir.");
+});
+$("#entrar").addEventListener("click", () => signInWithPopup(auth, new GoogleAuthProvider()));
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  player?.destruir();
+  player = null;
+  $("#audio").hidden = true;
+  status("Abrindo…");
+  try {
+    player = await abrirVideo({
+      video: $("#video"), db, auth, slug: $("#slug").value.trim(),
+      aoTerminar: () => status("Fim do filme."),
+      aoErro: (erro) => status(`Erro na reprodução: ${erro?.details || erro?.message || erro}`),
+    });
+    if (!player) { status("Este vídeo não está no servidor próprio."); return; }
+    status("");
+    $("#video").addEventListener("loadedmetadata", () => {
+      const faixas = player.audios();
+      if (faixas.length < 2) return;
+      $("#audio").replaceChildren(...faixas.map((a) => new Option(a.nome, String(a.id))));
+      $("#audio").hidden = false;
+    }, { once: true });
+  } catch (erro) {
+    status(erro.message || String(erro));
+  }
+});
+$("#audio").addEventListener("change", (e) => player?.escolherAudio(Number(e.target.value)));
+</script>
+</body>
+</html>

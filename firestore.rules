@@ -13,5 +13,13 @@ service cloud.firestore {
         && request.auth.token.email == "matheusreiserm@gmail.com"
         && request.auth.token.email_verified == true;
     }
+
+    // Vídeos do servidor próprio (vod/): endereço HLS, legendas e faixas de áudio de cada filme.
+    // Só a conta do dono lê; quem grava é o media-worker, com a conta de serviço (que não passa pelas regras).
+    match /videos/{slug} {
+      allow read: if request.auth != null
+        && request.auth.token.email == "matheusreiserm@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
   }
 }

@@ -1,0 +1,6 @@
+# Segredos e mídia ficam só no computador
+.env
+vps/.env
+secrets/
+input/
+output/
