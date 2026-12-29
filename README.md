@@ -11,10 +11,13 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
 
 - `catalogo_filmes.json`: catálogo unificado dos 14 acervos (3.500 filmes, em `acervos.<id>`), com
   seções, resenhas e as sinopses traduzidas quando o TMDB não tinha versão em português. Campos
-  postos à mão: `tmdb_id` fixa o casamento com o TMDB; `sem_tmdb`, com o `imdb_id`, marca filme que
-  não existe lá; `duracao_min` corrige a duração do TMDB.
+  postos à mão: `tmdb_id` fixa o casamento com o TMDB; `imdb_id` (`tt0012345`, ou o link da página
+  do IMDb) também fixa, pelo IMDb; `sem_tmdb`, com o `imdb_id`, marca filme que não existe no TMDB;
+  `duracao_min` corrige a duração do TMDB.
 - `cache_tmdb.json`: cache unificado do que veio do TMDB para os 14 acervos (em `acervos.<id>`),
   para não buscar tudo de novo.
+- `buscar_tmdb.py`: busca no TMDB os filmes que ainda não estão no cache (dados, sinopse e até 3
+  frames, em `frames_<acervo>/<slug>/`) e aponta no fim os casamentos para conferir.
 - `buscar_frames_extras.py`: completa os frames que o TMDB não tem, com o próprio TMDB sem filtro
   de idioma, o Wikimedia Commons, a MUBI (pelo Wikidata) e, se pedido, a busca de imagens do
   Tavily. O registro do que foi aceito ou recusado fica em `frames_extras.json`.
@@ -35,10 +38,13 @@ computador.
 ## Atualizar o site
 
 ```bash
+python buscar_tmdb.py               # só quando entra filme novo no catalogo_filmes.json
 python gerar_catalogo.py --publicar
 ```
 
 Gera a cópia local e o site cifrado e publica no Firebase Hosting; só sobem os arquivos que mudaram.
+O site não acompanha o GitHub: ele é montado neste computador, com os frames e a chave do `.env`, que
+não vão para o repositório. Um commit no GitHub só chega ao site quando o `--publicar` roda aqui.
 Usa o Node (`npx firebase-tools`) com o login do Firebase CLI (`npx firebase-tools login`, uma vez
 por computador).
 

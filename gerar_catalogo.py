@@ -20,7 +20,8 @@ As marcações "visto" e "quero ver" ficam guardadas no navegador; os botões Ex
 levam as marcações de um aparelho para outro.
 
 Só as imagens de filmes cujos frames mudaram são refeitas (manifestos em .catalogo_manifestos/).
-Se quiser completar frames faltantes, rode buscar_frames_extras.py antes.
+Filme novo no catalogo_filmes.json: rode antes buscar_tmdb.py (dados e frames do TMDB) e, se quiser
+completar frames faltantes, buscar_frames_extras.py.
 
     python gerar_catalogo.py
     python gerar_catalogo.py --refazer-imagens
@@ -117,6 +118,12 @@ def clean_overview(text: str) -> str:
     ou "(e Livre - Estimado Livre)"."""
     text = re.sub(r"\s*\(\s*e\s+[^()]*?-\s*Estimado\b[^()]*\)\.?\s*$", "", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def id_imdb(valor: Any) -> str | None:
+    """O ID do IMDb (tt0012345) posto à mão no JSON, que pode vir também como o link da página do filme."""
+    achado = re.search(r"tt\d{7,}", str(valor or ""))
+    return achado.group(0) if achado else None
 
 
 def collect_local_frames(filme: dict[str, Any], frames_dir: Path) -> list[Path]:
@@ -361,7 +368,7 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
             "tmdb_id": tmdb_id,
             # Minisséries de TV (Welt am Draht) ficam em /tv/ no TMDB
             "tmdbTipo": filme.get("tmdb_tipo") or c.get("tmdb_tipo") or "",
-            "imdb": c.get("imdb_id"),
+            "imdb": id_imdb(filme.get("imdb_id")) or c.get("imdb_id"),
             "frames": min(len(frames), VAGAS),
             "mini": i if frames else -1,
         })
