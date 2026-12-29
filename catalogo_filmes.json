@@ -6,7 +6,6 @@
       "pasta": "f",
       "prefixo": "",
       "ancora": "f",
-      "volume_key": "franceses",
       "livro": {
         "titulo": "250 Filmes Franceses Essenciais (1924–2000)",
         "subtitulo": "Clássicos em Cores e Preto e Branco, Cinema de Autor, Terror, Fantástico, Giallo Francês, Suspense e Mestres Redescobertos",
@@ -3968,7 +3967,6 @@
       "pasta": "j",
       "prefixo": "ja-",
       "ancora": "j",
-      "volume_key": "japoneses",
       "livro": {
         "titulo": "250 Filmes Japoneses Essenciais (1926–2010)",
         "subtitulo": "Pilares Clássicos, Nūberu Bāgu, Vanguarda ATG, Terror, Noir/Yakuza, Estranho com Bom Gosto e Mestres Redescobertos",
@@ -8199,7 +8197,6 @@
       "pasta": "i",
       "prefixo": "it-",
       "ancora": "i",
-      "volume_key": "italianos",
       "livro": {
         "titulo": "250 Filmes Italianos Essenciais (1911–2000)",
         "subtitulo": "Neorrealismo, Modernidade, Cinema Político, Vanguarda, Giallo, Terror Gótico, Erotismo, Poliziottesco, Spaghetti Western e Mestres Redescobertos",
@@ -12392,7 +12389,6 @@
       "pasta": "l",
       "prefixo": "le-",
       "ancora": "l",
-      "volume_key": "leste_europeu",
       "livro": {
         "titulo": "250 Filmes Essenciais do Leste Europeu e Soviético (1924–2000)",
         "subtitulo": "Vanguarda Soviética, Nova Onda Tchecoslovaca, Escola Polonesa, Weird Barroco, Ascetismo Húngaro, Onda Negra Iugoslava, Terror/Sci-Fi, Noir, Chernukha e Mestres Redescobertos",
@@ -16878,7 +16874,6 @@
       "pasta": "a",
       "prefixo": "de-",
       "ancora": "a",
-      "volume_key": "alemao",
       "livro": {
         "titulo": "250 Filmes Essenciais de Língua Alemã (1913–2000)",
         "subtitulo": "Expressionismo de Weimar, Escombros do Pós-Guerra, Novo Cinema Alemão, Vanguarda Barroca, Underground de Berlim, Frieza Austríaca, Rigor Suíço, Krimi, Terror/Sci-Fi, DEFA e Mestres Redescobertos",
@@ -21394,7 +21389,6 @@
       "pasta": "n",
       "prefixo": "no-",
       "ancora": "n",
-      "volume_key": "nordico",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Nórdico (1910–2000)",
         "subtitulo": "Mudo Escandinavo, Carl Theodor Dreyer, Ingmar Bergman, Revolução Erótica Sueca, Roy Andersson, Lars von Trier, Dogma 95, Aki Kaurismäki, Noir Ártico, Sagas Islandesas e Mestres Redescobertos",
@@ -25898,7 +25892,6 @@
       "pasta": "t",
       "prefixo": "la-",
       "ancora": "t",
-      "volume_key": "latam",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Latino-Americano Radical (1931–2025)",
         "subtitulo": "Cinema Novo, Udigrudi, Walter Hugo Khoury, Arnaldo Jabor, Pornochanchada Autoral, Kleber Mendonça Filho, Novo Horror, Argentina (de Torre Nilsson e Rejtman a Martel e El Pampero), Buñuel, Ripstein, Jodorowsky, Raúl Ruiz, Gótico Tropical e Mestres Redescobertos",
@@ -30303,7 +30296,6 @@
       "pasta": "b",
       "prefixo": "ib-",
       "ancora": "b",
-      "volume_key": "iberico",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Ibérico & Mediterrâneo Radical (1930–2024)",
         "subtitulo": "Manoel de Oliveira, João César Monteiro, Pedro Costa, João Pedro Rodrigues, Miguel Gomes, Buñuel, Berlanga, Erice, Cine Quinqui, Almodóvar Punk, Terror Ibérico, Albert Serra, Angelopoulos, Nikos Nikolaidis, Greek Weird Wave e Mestres Redescobertos",
@@ -34757,7 +34749,6 @@
       "pasta": "s",
       "prefixo": "as-",
       "ancora": "s",
-      "volume_key": "asia",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Asiático Radical Além do Japão (1934–2024)",
         "subtitulo": "Taiwan (King Hu, Yang, Hou, Tsai Ming-liang), Coreia do Sul (Kim Ki-young, Hong Sang-soo, Park, Bong, Lee Chang-dong, Na Hong-jin), Hong Kong (Wong Kar-wai, Johnnie To, Categoria III), China (Quinta/Sexta Gerações, Bi Gan, Hu Bo), Sudeste Asiático (Apichatpong, Filipinas, Indonésia), Índia Radical e Mestres Redescobertos",
@@ -39174,7 +39165,6 @@
       "pasta": "u",
       "prefixo": "us-",
       "ancora": "u",
-      "volume_key": "eua",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Subterrâneo dos EUA & Canadá (1932–2024)",
         "subtitulo": "Vanguarda Pura, Noir Maldito, Cassavetes, Warhol/Morrissey, David Cronenberg, David Lynch, Erotismo Autoral, John Waters, New Queer Cinema, Grindhouse, Horror Subterrâneo, Humor Seco, Canadá Radical e Mestres Redescobertos",
@@ -43561,7 +43551,6 @@
       "pasta": "k",
       "prefixo": "uk-",
       "ancora": "k",
-      "volume_key": "britanico_antipodas",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema das Ilhas Britânicas & Antípodas Sombrias (1927–2024)",
         "subtitulo": "Reino Unido (Gótico, Folk Horror, Powell, Hammer, Ken Russell, Roeg, Greenaway, Jarman, Punk, Glazer, Wheatley, Strickland), Irlanda & Escócia Sombria, Austrália (Ozploitation, Deserto Alucinado, Horror Atual), Nova Zelândia (Gótico Antípoda, Peter Jackson Splatter, Jane Campion) e Mestres Redescobertos",
@@ -47961,7 +47950,6 @@
       "pasta": "o",
       "prefixo": "oa-",
       "ancora": "o",
-      "volume_key": "oriente_africa",
       "livro": {
         "titulo": "250 Filmes Essenciais do Cinema Radical do Oriente Médio, Cáucaso & África (1953–2024)",
         "subtitulo": "Irã (Nova Onda Pré-Revolução, Kiarostami, Makhmalbaf, Panahi, Terror & Sátira Punk), Turquia (Yeşilçam, Psych-Cult, Noir & Horror Turco), Cáucaso & Ásia Central (Parajanov, Geórgia Surrealista, Cazaquistão Punk), Levante, Egito & Magrebe (Chahine, Elia Suleiman, Horror Árabe), África Subsaariana (Mambéty, Sembène, Wakaliwood, Cyberpunk & Afrofuturismo) e Mestres Redescobertos",
@@ -52460,7 +52448,6 @@
       "pasta": "v",
       "prefixo": "vg-",
       "ancora": "v",
-      "volume_key": "vanguarda_europeia",
       "livro": {
         "titulo": "250 Filmes Essenciais das Vanguardas Históricas & Vanguarda Europeia Pura (1915–1979)",
         "subtitulo": "Futurismo, Dadaísmo, Impressionismo Francês, Sinfonias Urbanas, Montagem Soviética, Surrealismo Puro, Letrismo, Situacionismo, Rive Gauche, Maio de 68, Grupo Zanzibar, Carmelo Bene, Acionismo Vienense, Werner Schroeter, Ulrike Ottinger, Leste Europeu Incendiário e Pioneiros Redescobertos",
@@ -56941,7 +56928,6 @@
       "pasta": "m",
       "prefixo": "mu-",
       "ancora": "m",
-      "volume_key": "era_muda",
       "livro": {
         "titulo": "250 Filmes Essenciais da Era Muda Sombria & Surreal (1896–1931)",
         "subtitulo": "Trucagem Diabólica (Méliès, Chomón), Seriados Mascarados (Feuillade), Expressionismo Alemão & Weimar (Caligari, Nosferatu, Metrópolis, Pabst), Gótico Nórdico (Häxan, Sjöström, Dreyer), Hollywood Grotesca (Lon Chaney, Tod Browning, Stroheim), Slapstick Surreal (Keaton, Chaplin, Laurel & Hardy), Silencioso Global (Bauer, Kinugasa, Ozu, Xangai, Limite) e Pioneiros Redescobertos",

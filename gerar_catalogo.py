@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Gera o catálogo interativo dos filmes, a partir dos mesmos JSONs, caches e frames dos livros.
+Gera o catálogo interativo dos filmes a partir de catalogo_filmes.json, cache_tmdb.json e dos frames locais.
 Cada acervo (França, Japão, Itália, Leste Europeu, Língua Alemã, Nórdico, América Latina, Ibérico &
 Mediterrâneo, Ásia, EUA & Canadá, Britânico & Antípodas, Oriente Médio & África, Vanguardas Europeias,
 Era Muda) vira uma coleção da mesma página, com troca no topo.
@@ -20,8 +20,7 @@ As marcações "visto" e "quero ver" ficam guardadas no navegador; os botões Ex
 levam as marcações de um aparelho para outro.
 
 Só as imagens de filmes cujos frames mudaram são refeitas (manifestos em .catalogo_manifestos/).
-Rode antes os geradores dos livros, que buscam os dados no TMDB e baixam os frames, e, se quiser,
-buscar_frames_extras.py, que completa os frames que faltam no TMDB.
+Se quiser completar frames faltantes, rode buscar_frames_extras.py antes.
 
     python gerar_catalogo.py
     python gerar_catalogo.py --refazer-imagens
@@ -168,94 +167,30 @@ FIREBASE_CONFIG = {
 ENTRADA_LOCAL = ('<script>iniciarCatalogo(JSON.parse(document.getElementById("dados").textContent), '
                  "(u) => Promise.resolve(u));</script>\n")
 
-# Um acervo por livro (todos unificados em catalogo_filmes.json e cache_tmdb.json).
+# Um acervo por coleção (todos unificados em catalogo_filmes.json e cache_tmdb.json).
 # `prefixo` entra na chave das marcações; `ancora`, no link direto (#f055, #j055).
 # O acervo francês usa prefixo vazio para manter as marcações já feitas.
 COLECOES = [
     {
-        "id": "fr", "nome": "França", "pasta": "f", "prefixo": "", "ancora": "f",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames",
-    },
-    {
-        "id": "ja", "nome": "Japão", "pasta": "j", "prefixo": "ja-", "ancora": "j",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_japones",
-    },
-    {
-        "id": "it", "nome": "Itália", "pasta": "i", "prefixo": "it-", "ancora": "i",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_italiano",
-    },
-    {
-        "id": "le", "nome": "Leste Europeu", "pasta": "l", "prefixo": "le-", "ancora": "l",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_leste_europeu",
-    },
-    {
-        "id": "de", "nome": "Língua Alemã", "pasta": "a", "prefixo": "de-", "ancora": "a",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_alemao",
-    },
-    {
-        "id": "no", "nome": "Nórdico", "pasta": "n", "prefixo": "no-", "ancora": "n",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_nordico",
-    },
-    {
-        "id": "la", "nome": "América Latina", "pasta": "t", "prefixo": "la-", "ancora": "t",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_latam",
-    },
-    {
-        "id": "ib", "nome": "Ibérico & Mediterrâneo", "pasta": "b", "prefixo": "ib-", "ancora": "b",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_iberico",
-    },
-    {
-        "id": "as", "nome": "Ásia", "pasta": "s", "prefixo": "as-", "ancora": "s",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_asia",
-    },
-    {
-        "id": "us", "nome": "EUA & Canadá", "pasta": "u", "prefixo": "us-", "ancora": "u",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_eua",
-    },
-    {
-        "id": "uk", "nome": "Britânico & Antípodas", "pasta": "k", "prefixo": "uk-", "ancora": "k",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_britanico_antipodas",
-    },
-    {
-        "id": "oa", "nome": "Oriente Médio & África", "pasta": "o", "prefixo": "oa-", "ancora": "o",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_oriente_africa",
-    },
-    {
-        "id": "vg", "nome": "Vanguardas Europeias", "pasta": "v", "prefixo": "vg-", "ancora": "v",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_vanguarda_europeia",
-    },
-    {
-        "id": "mu", "nome": "Era Muda", "pasta": "m", "prefixo": "mu-", "ancora": "m",
-        "input": CATALOGO_FILMES,
-        "cache": CACHE_TMDB,
-        "frames": BASE_DIR / "frames_era_muda",
-    },
+        "id": cid, "nome": nome, "pasta": pasta, "prefixo": prefixo, "ancora": pasta,
+        "input": CATALOGO_FILMES, "cache": CACHE_TMDB, "frames": BASE_DIR / frames_dir,
+    }
+    for cid, nome, pasta, prefixo, frames_dir in [
+        ("fr", "França", "f", "", "frames"),
+        ("ja", "Japão", "j", "ja-", "frames_japones"),
+        ("it", "Itália", "i", "it-", "frames_italiano"),
+        ("le", "Leste Europeu", "l", "le-", "frames_leste_europeu"),
+        ("de", "Língua Alemã", "a", "de-", "frames_alemao"),
+        ("no", "Nórdico", "n", "no-", "frames_nordico"),
+        ("la", "América Latina", "t", "la-", "frames_latam"),
+        ("ib", "Ibérico & Mediterrâneo", "b", "ib-", "frames_iberico"),
+        ("as", "Ásia", "s", "as-", "frames_asia"),
+        ("us", "EUA & Canadá", "u", "us-", "frames_eua"),
+        ("uk", "Britânico & Antípodas", "k", "uk-", "frames_britanico_antipodas"),
+        ("oa", "Oriente Médio & África", "o", "oa-", "frames_oriente_africa"),
+        ("vg", "Vanguardas Europeias", "v", "vg-", "frames_vanguarda_europeia"),
+        ("mu", "Era Muda", "m", "mu-", "frames_era_muda"),
+    ]
 ]
 
 CJK_CIRILICO = re.compile(r"[Ѐ-ӿႠ-ჿ԰-֏぀-ヿ㐀-鿿가-힯]")
