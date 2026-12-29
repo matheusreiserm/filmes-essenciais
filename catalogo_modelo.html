@@ -875,20 +875,20 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
   const ANO_LIVRE = new Date().getFullYear() - 71;
   const assistivel = (f) => Boolean(f.video) && f.ano <= ANO_LIVRE;
-   const PROVEDORES_EMBED = {
+  const PROVEDORES_EMBED = {
     framextv: {
       nome: "frameXTV",
       origin: "https://framextv.app",
       url: (f) => f.tmdbTipo === "tv"
-        ? "https://framextv.app" + f.tmdb + "/1/1?autoplay=0&muted=0"
-        : "https://framextv.app" + f.tmdb + "?autoplay=0&muted=0",
+        ? ["https://framextv.app", "embed", "tv", f.tmdb, "1", "1?autoplay=0&muted=0"].join("/")
+        : ["https://framextv.app", "embed", `${f.tmdb}?autoplay=0&muted=0`].join("/"),
     },
     cinejoy: {
       nome: "Cinejoy",
       origin: "https://cinejoy.pk",
       url: (f) => f.tmdbTipo === "tv"
-        ? "https://cinejoy.pk" + f.tmdb + "/1/1"
-        : "https://cinejoy.pk" + f.tmdb,
+        ? ["https://cinejoy.pk", "embed", "tv", f.tmdb, "1", "1"].join("/")
+        : ["https://cinejoy.pk", "embed", "movie", f.tmdb].join("/"),
     },
   };
   let provedorEmbedAtual = "framextv";
