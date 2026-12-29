@@ -875,13 +875,28 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
   const ANO_LIVRE = new Date().getFullYear() - 71;
   const assistivel = (f) => Boolean(f.video) && f.ano <= ANO_LIVRE;
-     const FRAMEXTV_ORIGIN = "https://framextv.app";
+  const PROVEDORES_EMBED = {
+    framextv: {
+      nome: "frameXTV",
+      origin: "https://framextv.app",
+      url: (f) => f.tmdbTipo === "tv"
+        ? `https://framextv.app{f.tmdb}/1/1?autoplay=0&muted=0`
+        : `https://framextv.app{f.tmdb}?autoplay=0&muted=0`,
+    },
+    cinejoy: {
+      nome: "Cinejoy",
+      origin: "https://cinejoy.pk",
+      url: (f) => f.tmdbTipo === "tv"
+        ? `https://cinejoy.pk{f.tmdb}/1/1`
+        : `https://cinejoy.pk{f.tmdb}`,
+    },
+  };
+  let provedorEmbedAtual = "framextv";
   const temEmbed = (f) => Number.isInteger(f.tmdb);
-  const urlEmbed = (f) => {
+  const urlEmbed = (f, prov = provedorEmbedAtual) => {
     if (!temEmbed(f)) return null;
-    return f.tmdbTipo === "tv"
-      ? `${FRAMEXTV_ORIGIN}/embed/tv/${f.tmdb}/1/1?autoplay=0&muted=0`
-      : `${FRAMEXTV_ORIGIN}/embed/${f.tmdb}?autoplay=0&muted=0`;
+    const p = PROVEDORES_EMBED[prov] || PROVEDORES_EMBED.framextv;
+    return p.url(f);
   };
   const duracaoTexto = (s) => {
     const m = Math.round(s / 60);
@@ -1508,7 +1523,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         `${legendas.length ? ` · legendas: ${esc(legendas.join(", "))}` : ""}</span>`;
     }
     if (fonte === "embed") {
-      return `<span class="fonte-info">Player externo (frameXTV · TMDB ${f.tmdb})</span>`;
+      const p = PROVEDORES_EMBED[provedorEmbedAtual] || PROVEDORES_EMBED.framextv;
+      return `<span class="fonte-info">Player externo (${esc(p.nome)} · TMDB ${f.tmdb})</span>`;
     }
     const partes = f.video.partes ? ` em ${f.video.partes.length} partes` : "";
     return `<span class="fonte-info">Domínio público no Brasil · ${duracaoTexto(f.video.duracao)}${partes} · cópia do ` +
@@ -1865,7 +1881,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   }
 
   function tocarEmbed(c, f, doInicio = false) {
-    const url = urlEmbed(f);
+    const provInfo = PROVEDORES_EMBED[provedorEmbedAtual] || PROVEDORES_EMBED.framextv;
+    const url = urlEmbed(f, provedorEmbedAtual);
     if (!url) return null;
 
     const legenda = $("#fichaVideo");
@@ -1903,11 +1920,11 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     let ultimaDuracao = 0;
 
     const enviar = (payload) => {
-      iframe.contentWindow?.postMessage(payload, FRAMEXTV_ORIGIN);
+      iframe.contentWindow?.postMessage(payload, provInfo.origin);
     };
 
     const aoMensagem = (event) => {
-      if (parado || event.origin !== FRAMEXTV_ORIGIN) return;
+      if (parado || event.origin !== provInfo.origin) return;
       const data = event.data;
       if (!data?.event?.startsWith("frameXTV:")) return;
 
@@ -1936,6 +1953,20 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     };
 
     window.addEventListener("message", aoMensagem);
+
+    // Seletor para trocar entre frameXTV e Cinejoy caso um dê 404
+    const seletorProv = document.createElement("select");
+    seletorProv.setAttribute("aria-label", "Servidor externo");
+    for (const [chaveProv, info] of Object.entries(PROVEDORES_EMBED)) {
+      seletorProv.append(new Option(info.nome, chaveProv));
+    }
+    seletorProv.value = provedorEmbedAtual;
+    seletorProv.addEventListener("change", () => {
+      provedorEmbedAtual = seletorProv.value;
+      pararVideo();
+      reproducao = tocarEmbed(c, f, false);
+    });
+    legenda.append(seletorProv);
 
     const btnZerar = document.createElement("button");
     btnZerar.type = "button";
