@@ -52,7 +52,9 @@ from typing import Any
 
 from gerar_livro_cinema_frances import (
     BASE_DIR,
+    CACHE_TMDB,
     CATALOGO_FILMES,
+    carregar_cache_tmdb,
     carregar_dados_acervo,
     clean_overview,
     collect_local_frames,
@@ -86,92 +88,92 @@ FIREBASE_CONFIG = {
 ENTRADA_LOCAL = ('<script>iniciarCatalogo(JSON.parse(document.getElementById("dados").textContent), '
                  "(u) => Promise.resolve(u));</script>\n")
 
-# Um acervo por livro (todos unificados em catalogo_filmes.json).
+# Um acervo por livro (todos unificados em catalogo_filmes.json e cache_tmdb.json).
 # `prefixo` entra na chave das marcações; `ancora`, no link direto (#f055, #j055).
 # O acervo francês usa prefixo vazio para manter as marcações já feitas.
 COLECOES = [
     {
         "id": "fr", "nome": "França", "pasta": "f", "prefixo": "", "ancora": "f",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames",
     },
     {
         "id": "ja", "nome": "Japão", "pasta": "j", "prefixo": "ja-", "ancora": "j",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_japones.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_japones",
     },
     {
         "id": "it", "nome": "Itália", "pasta": "i", "prefixo": "it-", "ancora": "i",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_italiano.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_italiano",
     },
     {
         "id": "le", "nome": "Leste Europeu", "pasta": "l", "prefixo": "le-", "ancora": "l",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_leste_europeu.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_leste_europeu",
     },
     {
         "id": "de", "nome": "Língua Alemã", "pasta": "a", "prefixo": "de-", "ancora": "a",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_alemao.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_alemao",
     },
     {
         "id": "no", "nome": "Nórdico", "pasta": "n", "prefixo": "no-", "ancora": "n",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_nordico.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_nordico",
     },
     {
         "id": "la", "nome": "América Latina", "pasta": "t", "prefixo": "la-", "ancora": "t",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_latam.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_latam",
     },
     {
         "id": "ib", "nome": "Ibérico & Mediterrâneo", "pasta": "b", "prefixo": "ib-", "ancora": "b",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_iberico.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_iberico",
     },
     {
         "id": "as", "nome": "Ásia", "pasta": "s", "prefixo": "as-", "ancora": "s",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_asia.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_asia",
     },
     {
         "id": "us", "nome": "EUA & Canadá", "pasta": "u", "prefixo": "us-", "ancora": "u",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_eua.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_eua",
     },
     {
         "id": "uk", "nome": "Britânico & Antípodas", "pasta": "k", "prefixo": "uk-", "ancora": "k",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_britanico_antipodas.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_britanico_antipodas",
     },
     {
         "id": "oa", "nome": "Oriente Médio & África", "pasta": "o", "prefixo": "oa-", "ancora": "o",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_oriente_africa.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_oriente_africa",
     },
     {
         "id": "vg", "nome": "Vanguardas Europeias", "pasta": "v", "prefixo": "vg-", "ancora": "v",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_vanguarda_europeia.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_vanguarda_europeia",
     },
     {
         "id": "mu", "nome": "Era Muda", "pasta": "m", "prefixo": "mu-", "ancora": "m",
         "input": CATALOGO_FILMES,
-        "cache": BASE_DIR / "cache_tmdb_era_muda.json",
+        "cache": CACHE_TMDB,
         "frames": BASE_DIR / "frames_era_muda",
     },
 ]
@@ -266,7 +268,7 @@ def json_para_script(obj: Any) -> str:
 
 def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> dict[str, Any]:
     data = carregar_dados_acervo(conf["input"], conf["id"])
-    cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+    cache = carregar_cache_tmdb(conf["cache"], conf["id"])
     livro = data["livro"]
     pasta_img = pasta_saida / conf["pasta"]
     pasta_img.mkdir(parents=True, exist_ok=True)

@@ -54,6 +54,7 @@ from typing import Any
 
 from gerar_livro_cinema_frances import (
     BASE_DIR,
+    CACHE_TMDB,
     CATALOGO_FILMES,
     carregar_dados_acervo,
     TMDBClient as TMDBClientBase,
@@ -1134,7 +1135,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", type=Path, default=CATALOGO_FILMES, help="Arquivo JSON dos filmes.")
     parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "dist_iberico", help="Pasta de saída para HTML, PDF e relatórios.")
     parser.add_argument("--frames-dir", type=Path, default=BASE_DIR / "frames_iberico", help="Pasta local para armazenar os frames.")
-    parser.add_argument("--cache", type=Path, default=BASE_DIR / "cache_tmdb_iberico.json", help="Arquivo de cache de metadados TMDB.")
+    parser.add_argument("--cache", type=Path, default=CACHE_TMDB, help="Arquivo de cache de metadados TMDB.")
     parser.add_argument(
         "--image-size",
         default="w1280",
@@ -1184,6 +1185,7 @@ def main() -> None:
         filmes=filmes,
         frames_dir=args.frames_dir,
         cache_path=args.cache,
+        acervo_id="ib",
         image_size=args.image_size,
         skip_download=args.skip_download,
         force_download=args.force_download,

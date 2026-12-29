@@ -42,7 +42,7 @@ from urllib.parse import quote, unquote
 
 from buscar_frames_extras import conf_por_id, latino, normalizar
 from gerar_catalogo import COLECOES
-from gerar_livro_cinema_frances import BASE_DIR, carregar_dados_acervo, collect_local_frames
+from gerar_livro_cinema_frances import BASE_DIR, carregar_cache_tmdb, carregar_dados_acervo, collect_local_frames
 
 REGISTRO = BASE_DIR / "dominio_publico.json"
 PASTA_FOLHAS = BASE_DIR / "revisao_dominio_publico"
@@ -445,7 +445,7 @@ def escolhida(entrada: dict[str, Any] | None) -> dict[str, Any] | None:
 def buscar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], refazer: bool, sem_copia: bool = False,
                   filmes: set[str] | None = None) -> None:
     data = carregar_dados_acervo(conf["input"], conf["id"])
-    cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+    cache = carregar_cache_tmdb(conf["cache"], conf["id"])
     limite = ultimo_ano_buscado()
 
     def buscar(f: dict[str, Any]) -> bool:
@@ -527,7 +527,7 @@ def revalidar(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
     for acervo in acervos:
         conf = conf_por_id(acervo)
         data = carregar_dados_acervo(conf["input"], conf["id"])
-        cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+        cache = carregar_cache_tmdb(conf["cache"], conf["id"])
         mudaram = 0
         for f in data["filmes"]:
             chave = f"{acervo}/{f['slug']}"
@@ -585,7 +585,7 @@ def folhas(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
     for acervo in acervos:
         conf = conf_por_id(acervo)
         data = carregar_dados_acervo(conf["input"], conf["id"])
-        cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+        cache = carregar_cache_tmdb(conf["cache"], conf["id"])
         linhas = []
         for f in data["filmes"]:
             e = escolhida(reg.get(f"{acervo}/{f['slug']}"))
@@ -654,7 +654,7 @@ def igualar(reg: dict[str, Any]) -> None:
         if not conf["input"].exists():
             continue
         data = carregar_dados_acervo(conf["input"], conf["id"])
-        cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+        cache = carregar_cache_tmdb(conf["cache"], conf["id"])
         for f in data["filmes"]:
             chave = f"{conf['id']}/{f['slug']}"
             tid = (cache.get(f["slug"]) or {}).get("tmdb_id")

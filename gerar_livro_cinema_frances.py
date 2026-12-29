@@ -53,7 +53,9 @@ VALID_IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 # Arquivos de entrada e saída ficam ao lado do script, de onde quer que ele seja chamado
 BASE_DIR = Path(__file__).resolve().parent
 CATALOGO_FILMES = BASE_DIR / "catalogo_filmes.json"
+CACHE_TMDB = BASE_DIR / "cache_tmdb.json"
 _CATALOGO_CACHE: dict[tuple[Path, int], dict[str, Any]] = {}
+_CACHE_TMDB_MEM: dict[tuple[Path, int], dict[str, Any]] = {}
 
 
 def carregar_dados_acervo(caminho: Path, acervo_id: str | None = None) -> dict[str, Any]:
@@ -74,6 +76,52 @@ def carregar_dados_acervo(caminho: Path, acervo_id: str | None = None) -> dict[s
             raise SystemExit(f"Acervo '{acervo_id}' não encontrado em {caminho.name}.")
         return acervos[acervo_id]
     return bruto
+
+
+def carregar_cache_tmdb(caminho: Path, acervo_id: str | None = None) -> dict[str, Any]:
+    """Lê o cache TMDB de um acervo a partir do `cache_tmdb.json` unificado (`acervos[acervo_id]`)
+    ou de um arquivo de cache avulso de acervo único."""
+    if not caminho.exists():
+        return {}
+    caminho_res = caminho.resolve()
+    chave = (caminho_res, caminho_res.stat().st_mtime_ns)
+    bruto = _CACHE_TMDB_MEM.get(chave)
+    if bruto is None:
+        bruto = json.loads(caminho_res.read_text(encoding="utf-8"))
+        _CACHE_TMDB_MEM.clear()
+        _CACHE_TMDB_MEM[chave] = bruto
+    if isinstance(bruto, dict) and "acervos" in bruto:
+        if not acervo_id:
+            raise SystemExit(f"{caminho.name} é um cache TMDB unificado; informe o id do acervo.")
+        return dict(bruto["acervos"].get(acervo_id) or {})
+    return dict(bruto) if isinstance(bruto, dict) else {}
+
+
+def salvar_cache_tmdb(caminho: Path, cache: dict[str, Any], acervo_id: str | None = None) -> None:
+    """Grava o cache TMDB de forma atômica, preservando os demais acervos no `cache_tmdb.json` unificado."""
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    existente: dict[str, Any] | None = None
+    if caminho.exists():
+        try:
+            existente = json.loads(caminho.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            existente = None
+    eh_unificado = bool(
+        acervo_id and (
+            (isinstance(existente, dict) and "acervos" in existente)
+            or (existente is None and caminho.name == CACHE_TMDB.name)
+        )
+    )
+    if eh_unificado:
+        bruto = existente if isinstance(existente, dict) and "acervos" in existente else {"versao": 1, "acervos": {}}
+        bruto["acervos"][acervo_id] = cache
+        payload = bruto
+    else:
+        payload = cache
+    tmp = caminho.with_name(caminho.name + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(caminho)
+    _CACHE_TMDB_MEM.clear()
 
 
 def load_dotenv_file(dotenv_path: Path = BASE_DIR / ".env") -> None:
@@ -451,6 +499,7 @@ def sync_movie_assets(
     strict_textless: bool,
     resolver=None,
     client_class=None,
+    acervo_id: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, list[Path]], list[dict[str, Any]]]:
     """Sincroniza metadados do TMDB e baixa até 3 frames por filme.
 
@@ -460,7 +509,7 @@ def sync_movie_assets(
     client_class = client_class or TMDBClient
     cache: dict[str, Any] = {}
     if cache_path.exists() and not refresh_cache:
-        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        cache = carregar_cache_tmdb(cache_path, acervo_id)
 
     client: TMDBClient | None = None
     if not skip_download:
@@ -485,7 +534,7 @@ def sync_movie_assets(
             if filme.get("sem_tmdb") and (cached_entry is None or cached_entry.get("tmdb_id")):
                 cached_entry = {"tmdb_id": None, "imdb_id": filme.get("imdb_id"), "backdrops": []}
                 cache[slug] = cached_entry
-                cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                salvar_cache_tmdb(cache_path, cache, acervo_id)
             # Um tmdb_id fixado à mão no JSON corrige um casamento errado já gravado no cache
             pinned_id = filme.get("tmdb_id")
             id_changed = bool(
@@ -542,7 +591,7 @@ def sync_movie_assets(
                     cached_entry = {"tmdb_id": None, "backdrops": []}
 
                 cache[slug] = cached_entry
-                cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                salvar_cache_tmdb(cache_path, cache, acervo_id)
 
             elif cached_entry.get("tmdb_id") and "sinopse" not in cached_entry:
                 # Cache gravado antes das sinopses: completa só a sinopse, sem refazer a busca
@@ -553,7 +602,7 @@ def sync_movie_assets(
                     print(f"  ! Falha ao buscar a sinopse ({exc}); fica para a próxima execução.", file=sys.stderr)
                 else:
                     cached_entry["sinopse"], cached_entry["sinopse_idioma"] = pick_overview(details)
-                    cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    salvar_cache_tmdb(cache_path, cache, acervo_id)
 
             if need_frames and cached_entry and cached_entry.get("backdrops"):
                 slug_dir = frames_dir / slug
@@ -579,7 +628,7 @@ def sync_movie_assets(
         if cached_entry is not None and filme.get("duracao_min") and cached_entry.get("runtime") != int(filme["duracao_min"]):
             cached_entry["runtime"] = int(filme["duracao_min"])
             cache[slug] = cached_entry
-            cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            salvar_cache_tmdb(cache_path, cache, acervo_id)
 
         frames_by_slug[slug] = local_frames
 
@@ -1417,7 +1466,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", type=Path, default=CATALOGO_FILMES, help="Arquivo JSON do catálogo unificado ou de um acervo.")
     parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "dist", help="Pasta de saída para HTML, PDF e relatórios.")
     parser.add_argument("--frames-dir", type=Path, default=BASE_DIR / "frames", help="Pasta local para armazenar os frames.")
-    parser.add_argument("--cache", type=Path, default=BASE_DIR / "cache_tmdb.json", help="Arquivo de cache de metadados TMDB.")
+    parser.add_argument("--cache", type=Path, default=CACHE_TMDB, help="Arquivo de cache de metadados TMDB.")
     parser.add_argument(
         "--image-size",
         default="w1280",
@@ -1472,6 +1521,7 @@ def main() -> None:
         force_download=args.force_download,
         refresh_cache=args.refresh_cache,
         strict_textless=args.strict_textless,
+        acervo_id="fr",
     )
 
     nome_saida = f"filmes_franceses_{len(data['filmes'])}" if args.input.name == CATALOGO_FILMES.name else args.input.stem

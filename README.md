@@ -16,7 +16,8 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
 - `gerar_livro_cinema_<acervo>.py`: busca cada filme no TMDB (dados, sinopse e até 3 frames) e
   monta o livro do acervo. O motor comum é `gerar_livro_cinema_frances.py`; cada acervo guarda só
   a busca adaptada a ele e o projeto gráfico do livro.
-- `cache_tmdb_<acervo>.json`: o que veio do TMDB, para não buscar tudo de novo.
+- `cache_tmdb.json`: cache unificado do que veio do TMDB para os 14 acervos (em `acervos.<id>`),
+  para não buscar tudo de novo.
 - `buscar_frames_extras.py`: completa os frames que o TMDB não tem, com o próprio TMDB sem filtro
   de idioma, o Wikimedia Commons, a MUBI (pelo Wikidata) e, se pedido, a busca de imagens do
   Tavily. O registro do que foi aceito ou recusado fica em `frames_extras.json`.

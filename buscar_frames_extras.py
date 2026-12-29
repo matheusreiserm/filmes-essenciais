@@ -41,7 +41,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from gerar_catalogo import COLECOES, grupo_foto
-from gerar_livro_cinema_frances import BASE_DIR, carregar_dados_acervo, collect_local_frames, load_dotenv_file
+from gerar_livro_cinema_frances import BASE_DIR, carregar_cache_tmdb, carregar_dados_acervo, collect_local_frames, load_dotenv_file
 
 REGISTRO = BASE_DIR / "frames_extras.json"
 PASTA_FOLHAS = BASE_DIR / "revisao_frames"
@@ -347,7 +347,7 @@ def conf_por_id(acervo: str) -> dict[str, Any]:
 def completar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], usar_tavily: bool,
                      limite_tavily: list[int], ate: int = 2) -> None:
     data = carregar_dados_acervo(conf["input"], conf["id"])
-    cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
+    cache = carregar_cache_tmdb(conf["cache"], conf["id"])
     pendentes = [f for f in data["filmes"] if len(collect_local_frames(f, conf["frames"])) <= min(ate, 2)]
     print(f"\n{conf['nome']}: {len(pendentes)} filmes com até {min(ate, 2)} frame(s)")
     if not pendentes:
