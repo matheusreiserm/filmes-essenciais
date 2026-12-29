@@ -319,6 +319,10 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
             idioma = "" if idioma == "pt" else idioma
         nativo = (c.get("tmdb_original_title") or "").strip()
         foto = filme.get("fotografia") or ""
+        tmdb_raw = filme.get("tmdb_id") if filme.get("tmdb_id") is not None else c.get("tmdb_id")
+        if filme.get("sem_tmdb") and filme.get("tmdb_id") is None:
+            tmdb_raw = None
+        tmdb_id = int(tmdb_raw) if tmdb_raw not in (None, "") else None
         filmes.append({
             "id": int(filme["id"]),
             "titulo": filme["titulo_pt"],
@@ -336,9 +340,10 @@ def montar_colecao(conf: dict[str, Any], pasta_saida: Path, refazer: bool) -> di
             "sinopse": sinopse,
             "sinopseIdioma": idioma,
             "duracao": c.get("runtime") or None,
-            "tmdb": c.get("tmdb_id"),
+            "tmdb": tmdb_id,
+            "tmdb_id": tmdb_id,
             # Minisséries de TV (Welt am Draht) ficam em /tv/ no TMDB
-            "tmdbTipo": c.get("tmdb_tipo") or "",
+            "tmdbTipo": filme.get("tmdb_tipo") or c.get("tmdb_tipo") or "",
             "imdb": c.get("imdb_id"),
             "frames": min(len(frames), VAGAS),
             "mini": i if frames else -1,
