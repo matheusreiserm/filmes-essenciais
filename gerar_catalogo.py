@@ -50,16 +50,96 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from gerar_livro_cinema_frances import (
-    BASE_DIR,
-    CACHE_TMDB,
-    CATALOGO_FILMES,
-    carregar_cache_tmdb,
-    carregar_dados_acervo,
-    clean_overview,
-    collect_local_frames,
-    load_dotenv_file,
-)
+BASE_DIR = Path(__file__).resolve().parent
+VALID_IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+CATALOGO_FILMES = BASE_DIR / "catalogo_filmes.json"
+CACHE_TMDB = BASE_DIR / "cache_tmdb.json"
+_CATALOGO_CACHE: dict[tuple[Path, int], dict[str, Any]] = {}
+_CACHE_TMDB_MEM: dict[tuple[Path, int], dict[str, Any]] = {}
+
+
+def carregar_dados_acervo(caminho: Path, acervo_id: str | None = None) -> dict[str, Any]:
+    """Lê os dados de um acervo (`livro` e `filmes`) do catálogo unificado
+    (`catalogo_filmes.json`, via `acervos[acervo_id]`) ou de um JSON avulso de um único acervo."""
+    caminho_res = caminho.resolve()
+    chave = (caminho_res, caminho_res.stat().st_mtime_ns)
+    bruto = _CATALOGO_CACHE.get(chave)
+    if bruto is None:
+        bruto = json.loads(caminho_res.read_text(encoding="utf-8"))
+        _CATALOGO_CACHE.clear()
+        _CATALOGO_CACHE[chave] = bruto
+    if isinstance(bruto, dict) and "acervos" in bruto:
+        if not acervo_id:
+            raise SystemExit(f"{caminho.name} é um catálogo unificado; informe o id do acervo.")
+        acervos = bruto["acervos"]
+        if acervo_id not in acervos:
+            raise SystemExit(f"Acervo '{acervo_id}' não encontrado em {caminho.name}.")
+        return acervos[acervo_id]
+    return bruto
+
+
+def carregar_cache_tmdb(caminho: Path, acervo_id: str | None = None) -> dict[str, Any]:
+    """Lê o cache TMDB de um acervo a partir do `cache_tmdb.json` unificado (`acervos[acervo_id]`)
+    ou de um arquivo de cache avulso de acervo único."""
+    if not caminho.exists():
+        return {}
+    caminho_res = caminho.resolve()
+    chave = (caminho_res, caminho_res.stat().st_mtime_ns)
+    bruto = _CACHE_TMDB_MEM.get(chave)
+    if bruto is None:
+        bruto = json.loads(caminho_res.read_text(encoding="utf-8"))
+        _CACHE_TMDB_MEM.clear()
+        _CACHE_TMDB_MEM[chave] = bruto
+    if isinstance(bruto, dict) and "acervos" in bruto:
+        if not acervo_id:
+            raise SystemExit(f"{caminho.name} é um cache TMDB unificado; informe o id do acervo.")
+        return dict(bruto["acervos"].get(acervo_id) or {})
+    return dict(bruto) if isinstance(bruto, dict) else {}
+
+
+def load_dotenv_file(dotenv_path: Path = BASE_DIR / ".env") -> None:
+    """Carrega variáveis simples de um arquivo .env sem dependências externas."""
+    if not dotenv_path.exists():
+        return
+    # utf-8-sig: o Bloco de Notas pode gravar o .env com BOM
+    for raw_line in dotenv_path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = val
+
+
+def clean_overview(text: str) -> str:
+    """Tira resíduos comuns das sinopses do TMDB, como a classificação etária "(e 16 - Estimado 16 Anos)"
+    ou "(e Livre - Estimado Livre)"."""
+    text = re.sub(r"\s*\(\s*e\s+[^()]*?-\s*Estimado\b[^()]*\)\.?\s*$", "", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def collect_local_frames(filme: dict[str, Any], frames_dir: Path) -> list[Path]:
+    """Recolhe frames manuais declarados no JSON ou presentes em frames/<slug>/."""
+    found: list[Path] = []
+
+    for manual_path in filme.get("frames_manuais") or []:
+        p = Path(manual_path)
+        if p.exists() and p.is_file():
+            found.append(p)
+
+    slug_dir = frames_dir / filme["slug"]
+    if slug_dir.exists() and slug_dir.is_dir():
+        disk_imgs = sorted(
+            [p for p in slug_dir.iterdir() if p.is_file() and p.suffix.lower() in VALID_IMG_EXTS],
+            key=lambda p: p.name.lower(),
+        )
+        for p in disk_imgs:
+            if p not in found:
+                found.append(p)
+
+    return found[:3]
 
 FRAME = (960, 540)
 MINIATURA = (320, 180)

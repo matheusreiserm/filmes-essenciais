@@ -41,8 +41,13 @@ from typing import Any
 from urllib.parse import quote, unquote
 
 from buscar_frames_extras import conf_por_id, latino, normalizar
-from gerar_catalogo import COLECOES
-from gerar_livro_cinema_frances import BASE_DIR, carregar_cache_tmdb, carregar_dados_acervo, collect_local_frames
+from gerar_catalogo import (
+    BASE_DIR,
+    COLECOES,
+    carregar_cache_tmdb,
+    carregar_dados_acervo,
+    collect_local_frames,
+)
 
 REGISTRO = BASE_DIR / "dominio_publico.json"
 PASTA_FOLHAS = BASE_DIR / "revisao_dominio_publico"

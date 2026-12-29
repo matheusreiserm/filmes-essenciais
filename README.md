@@ -13,9 +13,6 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
   seções, resenhas e as sinopses traduzidas quando o TMDB não tinha versão em português. Campos
   postos à mão: `tmdb_id` fixa o casamento com o TMDB; `sem_tmdb`, com o `imdb_id`, marca filme que
   não existe lá; `duracao_min` corrige a duração do TMDB.
-- `gerar_livro_cinema_<acervo>.py`: busca cada filme no TMDB (dados, sinopse e até 3 frames) e
-  monta o livro do acervo. O motor comum é `gerar_livro_cinema_frances.py`; cada acervo guarda só
-  a busca adaptada a ele e o projeto gráfico do livro.
 - `cache_tmdb.json`: cache unificado do que veio do TMDB para os 14 acervos (em `acervos.<id>`),
   para não buscar tudo de novo.
 - `buscar_frames_extras.py`: completa os frames que o TMDB não tem, com o próprio TMDB sem filtro
@@ -29,12 +26,11 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
 - `catalogo_acesso.html`: a entrada do site publicado (login Google e decifração no navegador).
 - `firebase.json`, `.firebaserc`, `firestore.rules` e `gravar_chave_firestore.js`: o projeto
   Firebase `filmes-essenciais` (Hosting, Firestore e login Google).
-- `gerar_catalogo_mestre.py`: índice único de todos os volumes, para uso no computador.
 - `vod/`: o servidor próprio de vídeo (Docker: FFmpeg, nginx com cache e tokens de mídia). Os filmes que
   passam por ele tocam na ficha antes da cópia em domínio público; veja `vod/README.md`.
 
-As pastas `frames*/` (imagens originais, perto de 1 GB), `dist*/` (livros), `catalogo_local/` e
-`site/` ficam só no computador.
+As pastas `frames*/` (imagens originais, perto de 1 GB), `catalogo_local/` e `site/` ficam só no
+computador.
 
 ## Atualizar o site
 

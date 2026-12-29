@@ -40,8 +40,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from gerar_catalogo import COLECOES, grupo_foto
-from gerar_livro_cinema_frances import BASE_DIR, carregar_cache_tmdb, carregar_dados_acervo, collect_local_frames, load_dotenv_file
+from gerar_catalogo import (
+    BASE_DIR,
+    COLECOES,
+    carregar_cache_tmdb,
+    carregar_dados_acervo,
+    collect_local_frames,
+    grupo_foto,
+    load_dotenv_file,
+)
 
 REGISTRO = BASE_DIR / "frames_extras.json"
 PASTA_FOLHAS = BASE_DIR / "revisao_frames"
