@@ -9,10 +9,10 @@ Site: <https://filmes-essenciais.firebaseapp.com> (só abre com a conta Google d
 
 ## O que há aqui
 
-- `filmes_<acervo>_250.json`: a lista de cada acervo, com seções, resenhas e as sinopses traduzidas
-  quando o TMDB não tinha versão em português. Campos postos à mão: `tmdb_id` fixa o casamento com o
-  TMDB; `sem_tmdb`, com o `imdb_id`, marca filme que não existe lá; `duracao_min` corrige a duração
-  do TMDB.
+- `catalogo_filmes.json`: catálogo unificado dos 14 acervos (3.500 filmes, em `acervos.<id>`), com
+  seções, resenhas e as sinopses traduzidas quando o TMDB não tinha versão em português. Campos
+  postos à mão: `tmdb_id` fixa o casamento com o TMDB; `sem_tmdb`, com o `imdb_id`, marca filme que
+  não existe lá; `duracao_min` corrige a duração do TMDB.
 - `gerar_livro_cinema_<acervo>.py`: busca cada filme no TMDB (dados, sinopse e até 3 frames) e
   monta o livro do acervo. O motor comum é `gerar_livro_cinema_frances.py`; cada acervo guarda só
   a busca adaptada a ele e o projeto gráfico do livro.

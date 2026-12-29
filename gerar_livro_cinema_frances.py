@@ -52,6 +52,28 @@ TMDB_IMG_BASE = "https://image.tmdb.org/t/p"
 VALID_IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 # Arquivos de entrada e saída ficam ao lado do script, de onde quer que ele seja chamado
 BASE_DIR = Path(__file__).resolve().parent
+CATALOGO_FILMES = BASE_DIR / "catalogo_filmes.json"
+_CATALOGO_CACHE: dict[tuple[Path, int], dict[str, Any]] = {}
+
+
+def carregar_dados_acervo(caminho: Path, acervo_id: str | None = None) -> dict[str, Any]:
+    """Lê os dados de um acervo (`livro` e `filmes`) do catálogo unificado
+    (`catalogo_filmes.json`, via `acervos[acervo_id]`) ou de um JSON avulso de um único acervo."""
+    caminho_res = caminho.resolve()
+    chave = (caminho_res, caminho_res.stat().st_mtime_ns)
+    bruto = _CATALOGO_CACHE.get(chave)
+    if bruto is None:
+        bruto = json.loads(caminho_res.read_text(encoding="utf-8"))
+        _CATALOGO_CACHE.clear()
+        _CATALOGO_CACHE[chave] = bruto
+    if isinstance(bruto, dict) and "acervos" in bruto:
+        if not acervo_id:
+            raise SystemExit(f"{caminho.name} é um catálogo unificado; informe o id do acervo.")
+        acervos = bruto["acervos"]
+        if acervo_id not in acervos:
+            raise SystemExit(f"Acervo '{acervo_id}' não encontrado em {caminho.name}.")
+        return acervos[acervo_id]
+    return bruto
 
 
 def load_dotenv_file(dotenv_path: Path = BASE_DIR / ".env") -> None:
@@ -1392,7 +1414,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Baixa 3 frames por filme via TMDB e monta o livro dos filmes franceses em HTML e PDF."
     )
-    parser.add_argument("--input", type=Path, default=BASE_DIR / "filmes_franceses_250.json", help="Arquivo JSON dos filmes.")
+    parser.add_argument("--input", type=Path, default=CATALOGO_FILMES, help="Arquivo JSON do catálogo unificado ou de um acervo.")
     parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "dist", help="Pasta de saída para HTML, PDF e relatórios.")
     parser.add_argument("--frames-dir", type=Path, default=BASE_DIR / "frames", help="Pasta local para armazenar os frames.")
     parser.add_argument("--cache", type=Path, default=BASE_DIR / "cache_tmdb.json", help="Arquivo de cache de metadados TMDB.")
@@ -1433,7 +1455,7 @@ def main() -> None:
     if not args.input.exists():
         raise SystemExit(f"Arquivo não encontrado: {args.input}")
 
-    data = json.loads(args.input.read_text(encoding="utf-8"))
+    data = carregar_dados_acervo(args.input, "fr")
     filmes = data["filmes"]
     if args.limit is not None:
         filmes = filmes[: args.limit]
@@ -1452,8 +1474,9 @@ def main() -> None:
         strict_textless=args.strict_textless,
     )
 
-    html_path = args.output_dir / f"livro_{args.input.stem}.html"
-    pdf_path = args.output_dir / f"livro_{args.input.stem}.pdf"
+    nome_saida = f"filmes_franceses_{len(data['filmes'])}" if args.input.name == CATALOGO_FILMES.name else args.input.stem
+    html_path = args.output_dir / f"livro_{nome_saida}.html"
+    pdf_path = args.output_dir / f"livro_{nome_saida}.pdf"
 
     html_content = build_book_html(
         data=data,

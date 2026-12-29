@@ -177,6 +177,9 @@ def find_volume_html_link(base_dir: Path, vol_key: str, total_in_vol: int, out_h
 def discover_volume_jsons(base_dir: Path, explicit_inputs: list[Path] | None) -> list[Path]:
     if explicit_inputs:
         return [p for p in explicit_inputs if p.exists()]
+    unificado = base_dir / "catalogo_filmes.json"
+    if unificado.is_file():
+        return [unificado]
     candidates = sorted(base_dir.glob("filmes_*.json"))
     candidates = [
         p for p in candidates
@@ -207,26 +210,35 @@ def load_catalog(json_paths: list[Path], base_dir: Path, out_html_dir: Path) -> 
         "era_muda",
     ]
 
-    def sort_key(p: Path) -> tuple[int, str]:
-        k = infer_volume_key(p)
-        idx = order_priority.index(k) if k in order_priority else 999
-        return (idx, p.name)
+    # Expande tanto o catálogo unificado (catalogo_filmes.json) quanto JSONs avulsos
+    entries: list[tuple[str, str, str, dict[str, Any]]] = []
+    for jp in json_paths:
+        raw = json.loads(jp.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and "acervos" in raw:
+            for aid, acervo in raw["acervos"].items():
+                vol_key = acervo.get("volume_key") or aid
+                entries.append((vol_key, f"{jp.name}#{aid}", aid, acervo))
+        else:
+            entries.append((infer_volume_key(jp), jp.name, jp.stem, raw))
 
-    for vol_idx, jp in enumerate(sorted(json_paths, key=sort_key), start=1):
-        data = json.loads(jp.read_text(encoding="utf-8"))
+    def sort_key(item: tuple[str, str, str, dict[str, Any]]) -> tuple[int, str]:
+        k, fname, _, _ = item
+        idx = order_priority.index(k) if k in order_priority else 999
+        return (idx, fname)
+
+    for vol_idx, (vol_key, file_label, fallback_stem, data) in enumerate(sorted(entries, key=sort_key), start=1):
         livro = data.get("livro") or {}
         filmes = data.get("filmes") or []
-        vol_key = infer_volume_key(jp)
         hint = VOLUME_HINTS.get(vol_key, {})
 
-        vol_title = livro.get("titulo") or hint.get("label") or jp.stem
+        vol_title = livro.get("titulo") or hint.get("label") or fallback_stem
         vol_short = hint.get("label") or vol_title
         vol_html = find_volume_html_link(base_dir, vol_key, len(filmes), out_html_dir)
 
         volumes_meta.append({
             "key": vol_key,
             "order": vol_idx,
-            "file": jp.name,
+            "file": file_label,
             "titulo": vol_title,
             "label": vol_short,
             "total": len(filmes),

@@ -42,7 +42,7 @@ from urllib.parse import quote, unquote
 
 from buscar_frames_extras import conf_por_id, latino, normalizar
 from gerar_catalogo import COLECOES
-from gerar_livro_cinema_frances import BASE_DIR, collect_local_frames
+from gerar_livro_cinema_frances import BASE_DIR, carregar_dados_acervo, collect_local_frames
 
 REGISTRO = BASE_DIR / "dominio_publico.json"
 PASTA_FOLHAS = BASE_DIR / "revisao_dominio_publico"
@@ -444,7 +444,7 @@ def escolhida(entrada: dict[str, Any] | None) -> dict[str, Any] | None:
 
 def buscar_acervo(conf: dict[str, Any], fontes: Fontes, reg: dict[str, Any], refazer: bool, sem_copia: bool = False,
                   filmes: set[str] | None = None) -> None:
-    data = json.loads(conf["input"].read_text(encoding="utf-8"))
+    data = carregar_dados_acervo(conf["input"], conf["id"])
     cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
     limite = ultimo_ano_buscado()
 
@@ -526,7 +526,7 @@ def revalidar(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
     escolhidas ou de reserva (sem nova busca). A conferência vale enquanto a escolhida não muda."""
     for acervo in acervos:
         conf = conf_por_id(acervo)
-        data = json.loads(conf["input"].read_text(encoding="utf-8"))
+        data = carregar_dados_acervo(conf["input"], conf["id"])
         cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
         mudaram = 0
         for f in data["filmes"]:
@@ -584,7 +584,7 @@ def folhas(acervos: list[str], reg: dict[str, Any], fontes: Fontes) -> None:
     cel_w, cel_h, rot_w, rot_h, por_folha = 330, 186, 300, 18, 10
     for acervo in acervos:
         conf = conf_por_id(acervo)
-        data = json.loads(conf["input"].read_text(encoding="utf-8"))
+        data = carregar_dados_acervo(conf["input"], conf["id"])
         cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
         linhas = []
         for f in data["filmes"]:
@@ -653,7 +653,7 @@ def igualar(reg: dict[str, Any]) -> None:
     for conf in COLECOES:
         if not conf["input"].exists():
             continue
-        data = json.loads(conf["input"].read_text(encoding="utf-8"))
+        data = carregar_dados_acervo(conf["input"], conf["id"])
         cache = json.loads(conf["cache"].read_text(encoding="utf-8")) if conf["cache"].exists() else {}
         for f in data["filmes"]:
             chave = f"{conf['id']}/{f['slug']}"

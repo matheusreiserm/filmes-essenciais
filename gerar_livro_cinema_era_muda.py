@@ -56,6 +56,8 @@ from typing import Any
 
 from gerar_livro_cinema_frances import (
     BASE_DIR,
+    CATALOGO_FILMES,
+    carregar_dados_acervo,
     TMDBClient as TMDBClientBase,
     clean_overview,
     director_latin_names,
@@ -1133,7 +1135,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Baixa 3 frames por filme via TMDB e monta o livro dos 250 Filmes da Era Muda Sombria & Surreal (1896–1931) em HTML e PDF."
     )
-    parser.add_argument("--input", type=Path, default=BASE_DIR / "filmes_era_muda_250.json", help="Arquivo JSON dos filmes.")
+    parser.add_argument("--input", type=Path, default=CATALOGO_FILMES, help="Arquivo JSON dos filmes.")
     parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "dist_era_muda", help="Pasta de saída para HTML, PDF e relatórios.")
     parser.add_argument("--frames-dir", type=Path, default=BASE_DIR / "frames_era_muda", help="Pasta local para armazenar os frames.")
     parser.add_argument("--cache", type=Path, default=BASE_DIR / "cache_tmdb_era_muda.json", help="Arquivo de cache de metadados TMDB.")
@@ -1174,7 +1176,7 @@ def main() -> None:
     if not args.input.exists():
         raise SystemExit(f"Arquivo não encontrado: {args.input}")
 
-    data = json.loads(args.input.read_text(encoding="utf-8"))
+    data = carregar_dados_acervo(args.input, "mu")
     filmes = data["filmes"]
     if args.limit is not None:
         filmes = filmes[: args.limit]
