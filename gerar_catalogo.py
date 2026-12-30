@@ -17,7 +17,8 @@ Duas saídas:
   A cifra é determinística: imagem que não mudou sai igual e o deploy não a envia de novo.
 
 As marcações "visto" e "quero ver" ficam guardadas no navegador; os botões Exportar e Importar
-levam as marcações de um aparelho para outro.
+levam as marcações de um aparelho para outro. A aba Procurar consulta o TMDB do navegador, com a
+chave do .env, que vai nos dados (cifrada, no site).
 
 Só as imagens de filmes cujos frames mudaram são refeitas (manifestos em .catalogo_manifestos/).
 Filme novo no catalogo_filmes.json: rode antes buscar_tmdb.py (dados e frames do TMDB) e, se quiser
@@ -124,6 +125,20 @@ def id_imdb(valor: Any) -> str | None:
     """O ID do IMDb (tt0012345) posto à mão no JSON, que pode vir também como o link da página do filme."""
     achado = re.search(r"tt\d{7,}", str(valor or ""))
     return achado.group(0) if achado else None
+
+
+def credencial_tmdb() -> dict[str, str] | None:
+    """A chave do TMDB do .env, para a aba Procurar consultar o TMDB do navegador. Vai só nos dados: no
+    site, cifrada em dados.bin; na cópia local, no index.html deste computador."""
+    load_dotenv_file()
+    chave = (os.environ.get("TMDB_API_KEY") or "").strip()
+    token = (os.environ.get("TMDB_BEARER_TOKEN") or "").strip()
+    # O Read Access Token (começa com "eyJ") vai no cabeçalho; a API Key, na URL
+    if chave.startswith("eyJ") and not token:
+        chave, token = "", chave
+    if token:
+        return {"token": token}
+    return {"chave": chave} if chave else None
 
 
 def collect_local_frames(filme: dict[str, Any], frames_dir: Path) -> list[Path]:
@@ -440,7 +455,7 @@ def montar(pasta_saida: Path, refazer: bool) -> list[dict[str, Any]]:
         raise SystemExit("Nenhum JSON de filmes encontrado.")
 
     pagina = pasta_saida / "index.html"
-    dados = f'<script type="application/json" id="dados">{json_para_script({"colecoes": colecoes})}</script>'
+    dados = f'<script type="application/json" id="dados">{json_para_script({"colecoes": colecoes, "tmdb": credencial_tmdb()})}</script>'
     escrever_pagina(pagina, colecoes[0], dados, ENTRADA_LOCAL)
 
     total, volume = 0, 0
@@ -530,7 +545,7 @@ def cifrar_site(colecoes: list[dict[str, Any]], origem: Path, destino: Path, cha
             if velho.is_file() and velho.name not in nomes:
                 velho.unlink()
 
-    json_publico = json.dumps({"colecoes": publicas}, ensure_ascii=False, separators=(",", ":"))
+    json_publico = json.dumps({"colecoes": publicas, "tmdb": credencial_tmdb()}, ensure_ascii=False, separators=(",", ":"))
     cifrar("dados.bin", gzip.compress(json_publico.encode("utf-8"), compresslevel=9, mtime=0))
     entrada = (
         ACESSO.read_text(encoding="utf-8")

@@ -77,6 +77,19 @@ para instalar o catálogo como aplicativo (PWA) depois de rodar `python gerar_ca
 As marcações ficam no navegador de cada aparelho. Para levá-las a outro, use "Exportar marcações"
 num e "Importar" no outro.
 
+## Procurar qualquer filme
+
+A aba **Procurar**, depois dos acervos, procura qualquer filme no TMDB (o título, ou o título e o ano:
+`Persona 1966`) e mostra cartão e ficha como os dos acervos: direção, ano, país, duração, gêneros,
+sinopse e até 3 frames. O filme que já está num acervo abre a ficha de lá. Para assistir, a ficha
+oferece a cópia do servidor próprio, quando há, e, para filme em domínio público no Brasil, a cópia
+que o Wikidata indica no Wikimedia Commons ou no Internet Archive. Essas cópias não passam pela
+conferência das dos acervos: só a duração precisa bater com a do TMDB. Visto e Quero ver também valem
+ali (guardados como `tm-<id do TMDB>`) e vão junto no Exportar e Importar.
+
+A consulta sai do navegador com a chave do TMDB do `.env`, que vai cifrada nos dados do site. Na cópia
+local, ela fica em texto puro no `index.html`, que só existe neste computador.
+
 ## Filmes em domínio público
 
 No Brasil, a obra audiovisual fica protegida por 70 anos contados de 1º de janeiro do ano seguinte

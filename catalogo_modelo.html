@@ -239,7 +239,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .busca { flex: 1 1 240px; min-width: 0; position: relative; display: flex; align-items: center; }
 .busca svg { position: absolute; left: 11px; width: 16px; height: 16px; color: var(--cinza); pointer-events: none; }
-#busca {
+#busca, #procuraTexto {
   width: 100%;
   min-width: 0;
   font: 500 16px/1.2 var(--f-rotulo);
@@ -386,7 +386,7 @@ button, input, select { font: inherit; color: inherit; }
   display: none;
 }
 .card.visto .carimbo { display: block; }
-.card.visto .mini { filter: grayscale(0.75) brightness(0.9); }
+.card.visto .mini, .card.visto .quadro > img { filter: grayscale(0.75) brightness(0.9); }
 .card.quero .fita { display: block; }
 .card-txt { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
 .card-num {
@@ -434,6 +434,18 @@ button, input, select { font: inherit; color: inherit; }
   letter-spacing: 0.02em;
   color: var(--cinza);
 }
+
+/* Aba Procurar: qualquer filme do TMDB, no lugar da lista do acervo */
+body[data-modo="procura"] .placar,
+body[data-modo="procura"] .ferramentas,
+body[data-modo="procura"] #continuarSec,
+body[data-modo="procura"] #contagem,
+body[data-modo="procura"] #lista,
+body[data-modo="procura"] #vazio { display: none !important; }
+body:not([data-modo="procura"]) #procuraSec { display: none; }
+.procura-sec { display: grid; gap: 16px; }
+.procura-sec .busca { max-width: 640px; }
+.colecao .lupa, .marca .lupa { width: 13px; height: 13px; }
 
 /* Ficha */
 dialog#ficha {
@@ -822,6 +834,14 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
   <p class="contagem" id="contagem" aria-live="polite"></p>
   <div class="lista" id="lista"></div>
   <p class="vazio" id="vazio" hidden>Nenhum filme com esses filtros. <button type="button" class="botao claro" id="limpar">Limpar filtros</button></p>
+  <section class="procura-sec" id="procuraSec" aria-label="Procurar qualquer filme">
+    <label class="busca" for="procuraTexto">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="procuraTexto" type="search" placeholder="Título do filme, ou título e ano (Persona 1966)" autocomplete="off" aria-label="Procurar qualquer filme no TMDB">
+    </label>
+    <p class="contagem" id="procuraStatus" aria-live="polite"></p>
+    <div class="grade" id="procuraGrade"></div>
+  </section>
   <p class="creditos">Sinopses, frames e dados técnicos: The Movie Database (TMDB); os frames que faltavam lá vêm do Wikimedia Commons, da MUBI e de busca de imagens na web. Este catálogo usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
 </main>
 
@@ -871,6 +891,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   const ICONE_VISTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICONE_QUERO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const ICONE_TOCAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>';
+  const ICONE_LUPA = '<svg class="lupa" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const ICONE_AIRPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>';
   // Domínio público no Brasil: 70 anos contados de 1º de janeiro do ano seguinte ao lançamento (Lei 9.610/98,
   // art. 44). Os dados já trazem a cópia dos filmes que ficam livres no próximo 1º de janeiro; o vídeo aparece nesse dia.
@@ -965,6 +986,18 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   const porAncora = Object.fromEntries(colecoes.map((c) => [c.ancora, c]));
   let col = colecoes[0];
   const chave = (c, id) => c.prefixo + num(id);
+
+  // Aba Procurar: os filmes achados no TMDB formam um acervo à parte, com marcações e progresso em
+  // "tm-<id do TMDB>"; o filme que já está num acervo abre a ficha de lá
+  const PROCURA = {
+    id: "procura", nome: "Fora dos acervos", prefixo: "tm-", ancora: "procura", vagas: 3, secoes: [], secaoPorId: {},
+    filmes: [], porId: new Map(), cards: new Map(), estado: novoEstado(), miniaturas: { colunas: 1, linhas: 1 },
+  };
+  const noAcervo = new Map();
+  for (const c of colecoes) {
+    for (const f of c.filmes) if (Number.isInteger(f.tmdb) && f.tmdbTipo !== "tv" && !noAcervo.has(f.tmdb)) noAcervo.set(f.tmdb, { c, f });
+  }
+  let procurando = false;
 
   // Marcações e progresso de vídeo: ficam no navegador; Exportar e Importar levam a outro aparelho
   const CHAVE_MARCAS = "catalogo-filmes-marcas-v1";
@@ -1129,14 +1162,17 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
           title: f.titulo,
           artist: [f.diretor, f.ano].filter(Boolean).join(" · "),
           album: c.nome || "Filmes Essenciais",
-          artwork: capa ? [{ src: capa, sizes: "640x360", type: "image/jpeg" }]
+          artwork: capa ? [{ src: capa, sizes: capa.startsWith("blob:") ? "640x360" : "1280x720", type: "image/jpeg" }]
             : [{ src: new URL("icon-512.png", location.href).href, sizes: "512x512", type: "image/png" }],
         });
       };
       informar();
-      // Capa: o primeiro frame, recortado da imagem com os frames empilhados (a cópia local, aberta do
-      // disco, não deixa ler os pixels: fica o ícone)
-      if (f.frames > 0) {
+      // Capa: o primeiro frame. O filme da procura já o traz do TMDB; nos acervos, ele sai recortado da
+      // imagem com os frames empilhados (a cópia local, aberta do disco, não deixa ler os pixels: fica o ícone)
+      if (f.fotos && f.fotos.length) {
+        capa = f.fotos[0];
+        informar();
+      } else if (f.frames > 0) {
         imagem(srcFrames(c, f)).then((u) => new Promise((ok, falha) => {
           const img = new Image();
           img.onload = () => ok(img);
@@ -1187,7 +1223,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         }
         ms.metadata = null;
         ms.playbackState = "none";
-        if (capa) URL.revokeObjectURL(capa);
+        if (capa && capa.startsWith("blob:")) URL.revokeObjectURL(capa);
       });
     }
     return {
@@ -1567,7 +1603,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       const m = { ...marcas };
       let n = 0;
       for (const [k, v] of Object.entries(vindas || {})) {
-        if ((v === "visto" || v === "quero") && /^([a-z]{2}-)?\d{3}$/.test(k)) { m[k] = v; n++; }
+        if ((v === "visto" || v === "quero") && /^(([a-z]{2}-)?\d{3}|tm-\d+)$/.test(k)) { m[k] = v; n++; }
       }
       marcas = m;
       local.gravar(CHAVE_MARCAS, marcas);
@@ -1575,7 +1611,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       if (dados && dados.progresso && typeof dados.progresso === "object") {
         const p = { ...progresso };
         for (const [k, v] of Object.entries(dados.progresso)) {
-          if (/^([a-z]{2}-)?\d{3}$/.test(k) && v && typeof v === "object" && Number.isFinite(v.tempo)) {
+          if (/^(([a-z]{2}-)?\d{3}|tm-\d+)$/.test(k) && v && typeof v === "object" && Number.isFinite(v.tempo)) {
             if (!p[k] || (v.atualizado || 0) >= (p[k].atualizado || 0)) { p[k] = v; np++; }
           }
         }
@@ -1688,8 +1724,11 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     pararVideo();
     const n = f.frames;
     const vagas = col.vagas;
-    // Os botões de assistir (sobre o frame e ao lado de Visto) e a linha do vídeo vêm do pintarAssistir
-    const quadro = (k) => `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}"></div>`;
+    // Os botões de assistir (sobre o frame e ao lado de Visto) e a linha do vídeo vêm do pintarAssistir.
+    // O filme da procura traz os frames do TMDB um a um (fotos); os dos acervos vêm empilhados numa imagem.
+    const quadro = (k) => (f.fotos
+      ? `<div class="quadro"><img alt="${esc(f.titulo)}, frame ${k + 1}" src="${esc(f.fotos[k])}"></div>`
+      : `<div class="quadro"><img class="sprite" alt="${esc(f.titulo)}, frame ${k + 1}" style="--k:${k};--n:${vagas}"></div>`);
     let html = n > 0 ? quadro(0) : `<div class="quadro sem-frame"><span>Sem frames</span></div>`;
     if (n > 1) html += `<div class="linha">` + Array.from({ length: n - 1 }, (_, i) => quadro(i + 1)).join("") + `</div>`;
     html += `<p class="ficha-video" id="fichaVideo" hidden></p>`;
@@ -1698,7 +1737,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     videoProprio(f).then((docv) => {
       if (docv && fichaId === f.id && dlg.open) pintarAssistir(f, docv);
     });
-    if (n > 0) {
+    if (n > 0 && !f.fotos) {
       imagem(srcFrames(col, f)).then((u) => {
         if (fichaId !== f.id) return;
         for (const img of $("#fichaFrames").querySelectorAll("img.sprite")) img.src = u;
@@ -1706,7 +1745,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     }
 
     const s = col.secaoPorId[f.secao];
-    $("#fichaSecao").textContent = s ? s.titulo : "";
+    $("#fichaSecao").textContent = s ? s.titulo : f.procura ? "Fora dos acervos · TMDB" : "";
     $("#fichaTitulo").textContent = f.titulo;
     const vistos = new Set([norm(f.titulo)]);
     const outros = [];
@@ -1716,21 +1755,25 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     $("#fichaOrig").textContent = outros.join(" · ");
     $("#fichaOrig").hidden = outros.length === 0;
 
-    const linhas = [["Nº", num(f.id)], ["Ano", f.ano], ["Direção", f.diretor]];
+    const linhas = f.procura ? [["Ano", f.ano || "—"], ["Direção", f.diretor || "—"]]
+      : [["Nº", num(f.id)], ["Ano", f.ano], ["Direção", f.diretor]];
     if (f.pais) linhas.push(["País", f.pais]);
     if (f.duracao) linhas.push(["Duração", `${f.duracao} min`]);
+    if (f.generos) linhas.push(["Gêneros", f.generos]);
     if (f.foto) linhas.push(["Fotografia", f.foto === "P&B" ? "Preto e branco" : f.foto]);
     if (s) linhas.push(["Parte", s.parte]);
     $("#fichaTecnica").innerHTML = linhas.map(([dt, dd]) => `<dt>${esc(dt)}</dt><dd>${esc(dd)}</dd>`).join("");
 
     $("#fichaResenha").textContent = f.resenha;
+    $("#fichaResenha").hidden = !f.resenha;
     $("#fichaSinopse").hidden = !f.sinopse;
     $("#fichaSinopseTexto").textContent = f.sinopse || "";
     const idioma = { fr: " (em francês)", en: " (em inglês)" }[f.sinopseIdioma] || "";
     $("#fichaSinopseRotulo").textContent = "Sinopse" + idioma;
 
     const links = [];
-    if (Number.isInteger(f.tmdb)) links.push(`<a href="https://www.themoviedb.org/${f.tmdbTipo === "tv" ? "tv" : "movie"}/${f.tmdb}" target="_blank" rel="noopener">TMDB</a>`);
+    const idTmdb = Number.isInteger(f.tmdb) ? f.tmdb : f.tmdbProcura;
+    if (Number.isInteger(idTmdb)) links.push(`<a href="https://www.themoviedb.org/${f.tmdbTipo === "tv" ? "tv" : "movie"}/${idTmdb}" target="_blank" rel="noopener">TMDB</a>`);
     if (/^tt\d+$/.test(f.imdb || "")) links.push(`<a href="https://www.imdb.com/title/${f.imdb}/" target="_blank" rel="noopener">IMDb</a>`);
     $("#fichaLinks").innerHTML = links.join("");
     $("#fichaLinks").hidden = links.length === 0;
@@ -1742,7 +1785,10 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     $("#fProximo").disabled = i >= nav.length - 1;
     pintarFicha();
     // Adianta as imagens do filme seguinte e do anterior (no site publicado, chegam já decifradas)
-    for (const v of [nav[i + 1], nav[i - 1]]) if (v && v.frames > 0) imagem(srcFrames(col, v)).catch(() => {});
+    for (const v of [nav[i + 1], nav[i - 1]]) {
+      if (v && v.procura) completar(v).catch(() => {});
+      else if (v && v.frames > 0) imagem(srcFrames(col, v)).catch(() => {});
+    }
   }
 
   // Vídeo na ficha: toma o lugar do frame principal. Cada cópia traz as fontes da melhor para a pior
@@ -2431,6 +2477,316 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     };
   }
 
+  // Procurar: qualquer filme do TMDB, consultado do navegador com a chave do .env, que vem nos dados
+  // (no site, cifrada em dados.bin)
+  const TMDB_API = "https://api.themoviedb.org/3";
+  const TMDB_IMG = "https://image.tmdb.org/t/p";
+  const credTmdb = D.tmdb || null;
+  const nomePais = (() => {
+    try {
+      const nomes = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+      return (p) => nomes.of(p.iso_3166_1) || p.name;
+    } catch {
+      return (p) => p.name;
+    }
+  })();
+  const anoDe = (data) => Number(String(data || "").slice(0, 4)) || 0;
+
+  async function tmdb(caminho, params = {}) {
+    const url = new URL(TMDB_API + caminho);
+    for (const [k, v] of Object.entries(params)) if (v !== "" && v != null) url.searchParams.set(k, v);
+    const pedido = {};
+    if (credTmdb.token) pedido.headers = { Authorization: `Bearer ${credTmdb.token}` };
+    else url.searchParams.set("api_key", credTmdb.chave);
+    const r = await fetch(url, pedido);
+    if (!r.ok) throw new Error(`o TMDB respondeu ${r.status}`);
+    return r.json();
+  }
+
+  // O filme do TMDB no formato dos acervos, para a ficha e os players servirem igual. O id fica em
+  // tmdbProcura e `tmdb` fica vazio: na procura, assistir é pela cópia em domínio público ou no servidor
+  // próprio, e o player externo não entra.
+  function filmeDoTmdb(r) {
+    const guardado = PROCURA.porId.get(r.id);
+    if (guardado) return guardado;
+    const f = {
+      id: r.id, procura: true, tmdbProcura: r.id, tmdb: null, imdb: null,
+      titulo: r.title || r.original_title || "", original: r.original_title || "", ingles: "", nativo: "",
+      ano: anoDe(r.release_date), diretor: "", pais: "", duracao: null, generos: "", foto: "", fotoGrupo: "",
+      resenha: "", sinopse: r.overview || "", sinopseIdioma: "", frames: 0, fotos: [], mini: -1,
+      capa: r.backdrop_path ? `${TMDB_IMG}/w300${r.backdrop_path}` : r.poster_path ? `${TMDB_IMG}/w185${r.poster_path}` : "",
+    };
+    PROCURA.porId.set(f.id, f);
+    return f;
+  }
+
+  // Os frames como no buscar_tmdb.py: sem texto primeiro, com 600 px ou mais e proporção de cinema, e
+  // então pelos votos e pela largura
+  function escolherFrames(backdrops) {
+    const largos = backdrops.filter((b) => (b.width || 0) >= 600);
+    const nota = (b) => [b.iso_639_1 == null, (b.aspect_ratio || 0) >= 1.3 && (b.aspect_ratio || 0) <= 2.7,
+      (b.vote_average || 0) * (1 + Math.min(b.vote_count || 0, 15) * 0.05) + (b.width || 0) / 1000];
+    const ordem = (a, b) => {
+      const x = nota(a);
+      const y = nota(b);
+      return (y[0] - x[0]) || (y[1] - x[1]) || (y[2] - x[2]);
+    };
+    const vistos = new Set();
+    return (largos.length ? largos : backdrops).slice().sort(ordem)
+      .filter((b) => b.file_path && !vistos.has(b.file_path) && vistos.add(b.file_path)).slice(0, 3);
+  }
+
+  // Direção, país, duração, gêneros, sinopse e frames: um pedido por filme, guardado
+  const detalhesTmdb = new Map();
+  function completar(f) {
+    let pedido = detalhesTmdb.get(f.id);
+    if (pedido) return pedido;
+    pedido = tmdb(`/movie/${f.id}`, { language: "pt-BR", append_to_response: "credits,translations,images", include_image_language: "null,en,pt" })
+      .then((d) => {
+        const traducoes = d.translations?.translations || [];
+        const em = (lingua) => traducoes.find((t) => t.iso_639_1 === lingua)?.data || {};
+        f.titulo = d.title || f.titulo;
+        f.original = d.original_title || f.original;
+        f.ingles = em("en").title || "";
+        f.ano = anoDe(d.release_date) || f.ano;
+        f.diretor = (d.credits?.crew || []).filter((x) => x.job === "Director").map((x) => x.name).join(" e ");
+        f.pais = (d.production_countries || []).map(nomePais).join(" / ");
+        f.duracao = d.runtime || null;
+        f.generos = (d.genres || []).map((g) => g.name).join(", ");
+        f.resenha = d.tagline || "";
+        f.imdb = d.imdb_id || null;
+        const emPortugues = d.overview || em("pt").overview || "";
+        f.sinopse = emPortugues || em("en").overview || "";
+        f.sinopseIdioma = !emPortugues && f.sinopse ? "en" : "";
+        f.fotos = escolherFrames(d.images?.backdrops || []).map((b, k) => `${TMDB_IMG}/${k ? "w780" : "w1280"}${b.file_path}`);
+        f.frames = f.fotos.length;
+        if (!f.capa && f.fotos.length) f.capa = f.fotos[0].replace("/w1280/", "/w300/");
+        return f;
+      });
+    pedido.catch(() => detalhesTmdb.delete(f.id));
+    detalhesTmdb.set(f.id, pedido);
+    return pedido;
+  }
+
+  // Cartão como os dos acervos; o do filme que já está num acervo leva o nome dele e as marcações de lá
+  function cartaoProcura(f, acervo) {
+    const el = document.createElement("article");
+    el.className = "card";
+    el.dataset.id = f.id;
+    if (acervo) {
+      const m = marcas[chave(acervo.c, acervo.f.id)];
+      el.dataset.acervo = acervo.c.id;
+      el.dataset.num = acervo.f.id;
+      el.classList.toggle("visto", m === "visto");
+      el.classList.toggle("quero", m === "quero");
+    }
+    const titulo = acervo ? acervo.f.titulo : f.titulo;
+    const original = acervo ? acervo.f.original : f.original;
+    const orig = original && norm(original) !== norm(titulo) ? `<span class="card-orig">${esc(original)}</span>` : "";
+    el.innerHTML =
+      `<button type="button" class="card-abrir" aria-label="${esc(titulo)}${f.ano ? `, ${f.ano}` : ""}: abrir ficha">` +
+        `<span class="quadro">${f.capa ? `<img src="${esc(f.capa)}" alt="" loading="lazy">` : ""}` +
+          (acervo ? `<span class="chip">${esc(acervo.c.nome)}</span>` : "") +
+          `<span class="carimbo">Visto</span><span class="fita"></span></span>` +
+        `<span class="card-txt">` +
+          `<span class="card-num">${acervo ? `Nº ${num(acervo.f.id)} · ${acervo.f.ano}` : f.ano || "Sem data"}</span>` +
+          `<span class="card-titulo">${esc(titulo)}</span>${orig}` +
+          `<span class="card-dir">${esc(acervo ? acervo.f.diretor : f.diretor)}</span>` +
+        `</span>` +
+      `</button>` +
+      (acervo ? "" : `<div class="card-acoes">` +
+        `<button type="button" class="ac ac-visto" data-marca="visto" aria-pressed="false">${ICONE_VISTO}Visto</button>` +
+        `<button type="button" class="ac ac-quero" data-marca="quero" aria-pressed="false">${ICONE_QUERO}Quero ver</button>` +
+      `</div>`);
+    return el;
+  }
+
+  let vezProcura = 0;
+  async function procurar(texto) {
+    const vez = ++vezProcura;
+    const status = $("#procuraStatus");
+    const t = texto.trim();
+    if (t.length < 2) {
+      $("#procuraGrade").replaceChildren();
+      status.textContent = "";
+      PROCURA.filmes = [];
+      if (col === PROCURA) atual = [];
+      return;
+    }
+    status.textContent = "Procurando no TMDB…";
+    // "Persona 1966" ou "Persona (1966)": o ano filtra a busca
+    const m = /^(.+?)\s+\(?((?:18|19|20)\d\d)\)?$/.exec(t);
+    let resposta;
+    try {
+      resposta = await tmdb("/search/movie", { query: m ? m[1] : t, year: m ? m[2] : "", language: "pt-BR", include_adult: "false" });
+    } catch {
+      if (vez === vezProcura) status.textContent = "Não deu para procurar no TMDB agora.";
+      return;
+    }
+    if (vez !== vezProcura) return;
+    const resultados = resposta.results || [];
+    const daBusca = [];
+    const frag = document.createDocumentFragment();
+    resultados.forEach((r, i) => {
+      const acervo = noAcervo.get(r.id);
+      const f = filmeDoTmdb(r);
+      f.ordem = i;
+      const card = cartaoProcura(f, acervo);
+      if (!acervo) {
+        daBusca.push(f);
+        PROCURA.cards.set(f.id, card);
+      }
+      frag.append(card);
+    });
+    PROCURA.filmes = daBusca;
+    $("#procuraGrade").replaceChildren(frag);
+    if (col === PROCURA) {
+      atual = daBusca;
+      for (const f of daBusca) pintarCard(f.id);
+    }
+    const total = resposta.total_results || resultados.length;
+    status.textContent = !resultados.length ? "Nenhum filme com esse nome no TMDB."
+      : total > resultados.length ? `${resultados.length} de ${total} filmes, os mais relevantes` : `${total} ${total === 1 ? "filme" : "filmes"}`;
+    // A direção (e a imagem, quando a busca não trouxe) de cada um, quatro pedidos por vez
+    const fila = daBusca.slice();
+    const trabalhar = async () => {
+      while (fila.length && vez === vezProcura) {
+        const f = fila.shift();
+        try { await completar(f); } catch { continue; }
+        const card = PROCURA.cards.get(f.id);
+        if (vez !== vezProcura || !card) continue;
+        card.querySelector(".card-dir").textContent = f.diretor;
+        if (f.capa && !card.querySelector(".quadro > img")) {
+          card.querySelector(".quadro").insertAdjacentHTML("afterbegin", `<img src="${esc(f.capa)}" alt="" loading="lazy">`);
+        }
+      }
+    };
+    await Promise.all([trabalhar(), trabalhar(), trabalhar(), trabalhar()]);
+  }
+
+  async function abrirFichaProcura(id) {
+    const f = PROCURA.porId.get(id);
+    if (!f) return;
+    try { await completar(f); } catch { /* abre com o que veio da busca */ }
+    if (!procurando) return;
+    col = PROCURA;
+    atual = PROCURA.filmes;
+    abrirFicha(id);
+    copiaLivre(f);
+  }
+
+  // Filme achado que está num acervo: a ficha de lá, com a navegação do acervo
+  function abrirDoAcervo(cid, id) {
+    const c = porColecao[cid];
+    if (!c || !c.porId.has(id)) return;
+    if (!c.cards.size) for (const f of c.filmes) c.cards.set(f.id, criarCard(c, f));
+    col = c;
+    atual = [];
+    abrirFicha(id);
+  }
+
+  // Filme fora dos acervos que já está em domínio público no Brasil: a cópia que o Wikidata indica, no
+  // Wikimedia Commons (P10) ou no Internet Archive (P724). É a regra dos acervos, sem a conferência feita
+  // neles: a duração só precisa bater com a do TMDB
+  const FORMATOS_IA = { "h.264 IA": 5, "h.264": 4, MPEG4: 3, WebM: 2, "512Kb MPEG4": 1 };
+  const duracaoBate = (seg, minutos, ano) => {
+    if (!minutos) return seg >= 60;
+    const alvo = minutos * 60;
+    // O mudo roda a 16-24 quadros por segundo, conforme a cópia: a mesma obra varia bastante
+    const [lo, hi] = ano <= 1929 ? [0.6, 1.6] : [0.8, 1.25];
+    const folga = Math.min(180, alvo * 0.5);
+    return seg >= lo * alvo - folga && seg <= hi * alvo + folga;
+  };
+  const segundosDe = (v) => {
+    const s = String(v ?? "").trim();
+    if (!s) return 0;
+    const n = s.includes(":") ? s.split(":").reduce((t, p) => t * 60 + Number(p), 0) : Number(s);
+    return Number.isFinite(n) ? n : 0;
+  };
+  async function copiaDoCommons(arquivo, f) {
+    const url = new URL("https://commons.wikimedia.org/w/api.php");
+    const params = { action: "query", format: "json", formatversion: "2", origin: "*", prop: "videoinfo",
+      viprop: "url|size|mime|derivatives", titles: arquivo };
+    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    const vi = (await (await fetch(url)).json()).query?.pages?.[0]?.videoinfo?.[0];
+    const seg = Number(vi?.duration) || 0;
+    if (!vi || !duracaoBate(seg, f.duracao, f.ano)) return null;
+    const vistos = new Set();
+    const fontes = [];
+    for (const d of vi.derivatives || []) {
+      const tipo = d.type || "";
+      const src = String(d.src || "").split("?")[0];
+      const k = `${tipo.split(";")[0]} ${d.height}`;
+      if (!src || !/^(video\/webm|video\/mp4|application\/vnd\.apple\.mpegurl)/.test(tipo) || vistos.has(k)) continue;
+      vistos.add(k);
+      fontes.push({ src, type: tipo, altura: Number(d.height) || 0 });
+    }
+    // HLS (o do Safari) primeiro; depois as alturas, da maior para a menor
+    const hls = (s) => (s.type.startsWith("application/vnd.apple.mpegurl") ? 0 : 1);
+    fontes.sort((a, b) => hls(a) - hls(b) || b.altura - a.altura);
+    return fontes.length ? { fonte: "Wikimedia Commons", pagina: vi.descriptionurl, duracao: Math.round(seg), fontes } : null;
+  }
+  async function copiaDoArchive(ident, f) {
+    const meta = await (await fetch(`https://archive.org/metadata/${encodeURIComponent(ident)}`)).json();
+    const md = meta?.metadata || {};
+    if (md.mediatype !== "movies" || String(md["access-restricted-item"]).toLowerCase() === "true") return null;
+    const arquivos = (meta.files || [])
+      .map((a) => ({ nome: a.name || "", rank: FORMATOS_IA[a.format] || 0, seg: segundosDe(a.length), altura: Number(a.height) || 0,
+        privado: String(a.private).toLowerCase() === "true" }))
+      .filter((a) => a.rank && !a.privado && a.seg && /\.(mp4|m4v|webm)$/i.test(a.nome) && duracaoBate(a.seg, f.duracao, f.ano));
+    // Mais de um vídeo com a duração do filme (coleção, outra versão): não dá para saber qual é
+    const radical = (nome) => nome.replace(/(\.ia|_512kb)?\.(mp4|m4v|webm)$/i, "");
+    if (!arquivos.length || new Set(arquivos.map((a) => radical(a.nome))).size > 1) return null;
+    const principal = arquivos.reduce((m, a) => (a.altura > m.altura || (a.altura === m.altura && a.rank > m.rank) ? a : m));
+    const porAltura = new Map();
+    for (const a of arquivos.slice().sort((x, y) => y.rank - x.rank)) {
+      if (Math.abs(a.seg - principal.seg) <= 5 && !porAltura.has(a.altura)) porAltura.set(a.altura, a);
+    }
+    const fontes = [...porAltura.values()].sort((x, y) => y.altura - x.altura).map((a) => ({
+      src: `https://archive.org/download/${encodeURIComponent(ident)}/${a.nome.split("/").map(encodeURIComponent).join("/")}`,
+      type: /\.webm$/i.test(a.nome) ? "video/webm" : "video/mp4", altura: a.altura,
+    }));
+    return { fonte: "Internet Archive", pagina: `https://archive.org/details/${encodeURIComponent(ident)}`, duracao: Math.round(principal.seg), fontes };
+  }
+  const copiasLivres = new Map();
+  function copiaLivre(f) {
+    if (!/^tt\d+$/.test(f.imdb || "") || !f.ano || f.ano > ANO_LIVRE || copiasLivres.has(f.id)) return;
+    const busca = (async () => {
+      const q = `SELECT ?ia ?video WHERE { ?item wdt:P345 "${f.imdb}". OPTIONAL { ?item wdt:P724 ?ia } OPTIONAL { ?item wdt:P10 ?video } }`;
+      const linhas = (await (await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`)).json()).results?.bindings || [];
+      for (const v of new Set(linhas.map((b) => b.video?.value).filter(Boolean))) {
+        const copia = await copiaDoCommons(`File:${decodeURIComponent(v.split("/").pop())}`, f).catch(() => null);
+        if (copia) return copia;
+      }
+      for (const ident of new Set(linhas.map((b) => b.ia?.value).filter(Boolean))) {
+        const copia = await copiaDoArchive(ident, f).catch(() => null);
+        if (copia) return copia;
+      }
+      return null;
+    })().catch(() => null);
+    copiasLivres.set(f.id, busca);
+    busca.then((video) => {
+      if (!video) return;
+      f.video = video;
+      if (col === PROCURA && fichaId === f.id && dlg.open) pintarAssistir(f, docProprioJaLido(f));
+    });
+  }
+
+  function mostrarProcura() {
+    if (dlg.open) dlg.close();
+    procurando = true;
+    col = PROCURA;
+    atual = PROCURA.filmes;
+    document.body.dataset.modo = "procura";
+    $("#emblema").innerHTML = ICONE_LUPA;
+    $("#titulo").textContent = "Procurar qualquer filme";
+    $("#subtitulo").textContent = "Dados, sinopse e frames do TMDB. O filme que já está num acervo abre a ficha de lá; " +
+      "em domínio público ou no seu servidor, dá para assistir.";
+    for (const b of document.querySelectorAll(".colecao")) b.setAttribute("aria-selected", String(b.dataset.colecao === "procura"));
+    for (const f of PROCURA.filmes) pintarCard(f.id);
+    $("#procuraTexto").focus();
+  }
+
   function abrirFicha(id) {
     if (!col.porId.has(id)) return;
     fichaId = id;
@@ -2444,11 +2800,13 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     const nav = listaNavegacao();
     const i = nav.findIndex((x) => x.id === fichaId);
     const prox = nav[i + delta];
-    if (prox) abrirFicha(prox.id);
+    if (prox) (col === PROCURA ? abrirFichaProcura : abrirFicha)(prox.id);
   }
 
   // Troca de acervo
   function mostrarColecao() {
+    procurando = false;
+    delete document.body.dataset.modo;
     document.body.dataset.colecao = col.id;
     $("#emblema").innerHTML = EMBLEMA[col.id] || EMBLEMA.fr;
     $("#titulo").textContent = col.titulo;
@@ -2473,7 +2831,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
 
   function trocarColecao(id) {
     const c = porColecao[id];
-    if (!c || c === col) return;
+    if (!c || (c === col && !procurando)) return;
     if (dlg.open) dlg.close();
     col = c;
     salvarFiltros();
@@ -2484,11 +2842,14 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   $("#colecoes").innerHTML = colecoes.map((c) =>
     `<button type="button" role="tab" class="colecao" data-colecao="${esc(c.id)}" aria-selected="false">` +
     `${EMBLEMA[c.id] || ""}${esc(c.nome)} <span class="qtd">${c.filmes.length}</span></button>`
-  ).join("");
-  $("#colecoes").hidden = colecoes.length < 2;
+  ).join("") + (credTmdb
+    ? `<button type="button" role="tab" class="colecao" data-colecao="procura" aria-selected="false">${ICONE_LUPA}Procurar</button>` : "");
+  $("#colecoes").hidden = colecoes.length < 2 && !credTmdb;
   $("#colecoes").addEventListener("click", (e) => {
     const b = e.target.closest(".colecao");
-    if (b) trocarColecao(b.dataset.colecao);
+    if (!b) return;
+    if (b.dataset.colecao === "procura") mostrarProcura();
+    else trocarColecao(b.dataset.colecao);
   });
   lista.addEventListener("click", (e) => {
     const card = e.target.closest(".card");
@@ -2584,6 +2945,16 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   dlg.addEventListener("close", () => {
     pararVideo();
     fichaId = null;
+    // Ficha aberta pela procura: volta ao acervo da procura, e os cartões dos acervos mostram as marcações
+    if (procurando) {
+      col = PROCURA;
+      atual = PROCURA.filmes;
+      for (const card of document.querySelectorAll("#procuraGrade .card[data-acervo]")) {
+        const m = marcas[chave(porColecao[card.dataset.acervo], Number(card.dataset.num))];
+        card.classList.toggle("visto", m === "visto");
+        card.classList.toggle("quero", m === "quero");
+      }
+    }
     try { history.replaceState(null, "", location.pathname + location.search); } catch { /* sem histórico */ }
   });
 
@@ -2613,6 +2984,23 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     const naoVistos = atual.filter((f) => marcas[chave(col, f.id)] !== "visto");
     const pool = naoVistos.length ? naoVistos : atual;
     if (pool.length) abrirFicha(pool[Math.floor(Math.random() * pool.length)].id);
+  });
+  let esperaProcura = null;
+  $("#procuraTexto").addEventListener("input", (e) => {
+    clearTimeout(esperaProcura);
+    esperaProcura = setTimeout(() => procurar(e.target.value), 400);
+  });
+  $("#procuraGrade").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    if (card.dataset.acervo) {
+      if (e.target.closest(".card-abrir")) abrirDoAcervo(card.dataset.acervo, Number(card.dataset.num));
+      return;
+    }
+    const id = Number(card.dataset.id);
+    const ac = e.target.closest(".ac");
+    if (ac) definirMarca(id, ac.dataset.marca);
+    else if (e.target.closest(".card-abrir")) abrirFichaProcura(id);
   });
 
   // Início
