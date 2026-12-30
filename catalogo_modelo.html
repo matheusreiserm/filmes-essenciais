@@ -2839,11 +2839,12 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   }
 
   // Eventos
-  $("#colecoes").innerHTML = colecoes.map((c) =>
-    `<button type="button" role="tab" class="colecao" data-colecao="${esc(c.id)}" aria-selected="false">` +
-    `${EMBLEMA[c.id] || ""}${esc(c.nome)} <span class="qtd">${c.filmes.length}</span></button>`
-  ).join("") + (credTmdb
-    ? `<button type="button" role="tab" class="colecao" data-colecao="procura" aria-selected="false">${ICONE_LUPA}Procurar</button>` : "");
+  $("#colecoes").innerHTML = (credTmdb
+    ? `<button type="button" role="tab" class="colecao" data-colecao="procura" aria-selected="false">${ICONE_LUPA}Procurar</button>` : "") +
+    colecoes.map((c) =>
+      `<button type="button" role="tab" class="colecao" data-colecao="${esc(c.id)}" aria-selected="false">` +
+      `${EMBLEMA[c.id] || ""}${esc(c.nome)} <span class="qtd">${c.filmes.length}</span></button>`
+    ).join("");
   $("#colecoes").hidden = colecoes.length < 2 && !credTmdb;
   $("#colecoes").addEventListener("click", (e) => {
     const b = e.target.closest(".colecao");
@@ -3037,7 +3038,12 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     e.target.value = "";
   });
 
-  if (alvo && porAncora[alvo[1]]) abrirFicha(Number(alvo[2]));
+  // A procura é a página de entrada; o link direto para um filme dos acervos abre a ficha dele por cima
+  if (credTmdb) mostrarProcura();
+  if (alvo && porAncora[alvo[1]]) {
+    if (procurando) abrirDoAcervo(porAncora[alvo[1]].id, Number(alvo[2]));
+    else abrirFicha(Number(alvo[2]));
+  }
 };
 </script>
 __ENTRADA__
