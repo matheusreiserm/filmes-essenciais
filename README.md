@@ -74,8 +74,10 @@ para instalar o catálogo como aplicativo (PWA) depois de rodar `python gerar_ca
 - **Navegador da Smart TV:** também abre o endereço, mas o login Google costuma ser mais prático
   feito pelo celular com espelhamento.
 
-As marcações ficam no navegador de cada aparelho. Para levá-las a outro, use "Exportar marcações"
-num e "Importar" no outro.
+As marcações (*visto* / *quero ver*) e o progresso de vídeo (*Continuar assistindo*) ficam guardados no
+navegador e, no site publicado, **sincronizam automaticamente com a sua conta Google** no Firestore
+(`usuarios/<uid>`, protegido em `firestore.rules` apenas para a conta do dono). Os botões "Exportar
+marcações" e "Importar" continuam disponíveis como backup manual ou para uso na cópia local.
 
 ## Procurar qualquer filme
 

@@ -1017,15 +1017,61 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   }
   let procurando = false;
 
-  // Marcações e progresso de vídeo: ficam no navegador; Exportar e Importar levam a outro aparelho
+  // Marcações e progresso de vídeo: ficam no navegador e, no site publicado, sincronizam com a conta Google (Firestore)
+  const nuvem = (opcoes && opcoes.nuvem) || null;
   const CHAVE_MARCAS = "catalogo-filmes-marcas-v1";
   const CHAVE_PROGRESSO = "catalogo-filmes-progresso-v1";
   const CHAVE_FILTROS = "catalogo-filmes-filtros-v2";
-  const local = {
+  const CHAVE_SYNC_TS = "catalogo-filmes-sync-ts-v1";
+  const localBruto = {
     ler(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
     gravar(k, valor) { try { localStorage.setItem(k, JSON.stringify(valor)); } catch { /* sem armazenamento */ } },
     apagar(k) { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } },
   };
+  let aplicandoNuvem = false;
+  let syncTs = { marcas: {}, dp: {}, local: {}, embed: {} };
+  const lerSyncTs = () => {
+    const s = localBruto.ler(CHAVE_SYNC_TS);
+    syncTs = {
+      marcas: s && typeof s.marcas === "object" && s.marcas ? { ...s.marcas } : {},
+      dp: s && typeof s.dp === "object" && s.dp ? { ...s.dp } : {},
+      local: s && typeof s.local === "object" && s.local ? { ...s.local } : {},
+      embed: s && typeof s.embed === "object" && s.embed ? { ...s.embed } : {},
+    };
+  };
+  const salvarSyncTs = () => localBruto.gravar(CHAVE_SYNC_TS, syncTs);
+  let agendarSync = () => {};
+  const registrarTs = (grupo, k, ts = Date.now()) => {
+    if (aplicandoNuvem || !syncTs[grupo]) return;
+    syncTs[grupo][k] = ts;
+    salvarSyncTs();
+  };
+  const local = {
+    ler: (k) => localBruto.ler(k),
+    gravar(k, valor) {
+      localBruto.gravar(k, valor);
+      if (aplicandoNuvem) return;
+      if (k.startsWith("progress:local:")) {
+        registrarTs("local", k.slice("progress:local:".length), (valor && valor.savedAt) || Date.now());
+        agendarSync(4000);
+      } else if (k.startsWith("progress:embed:")) {
+        registrarTs("embed", k.slice("progress:embed:".length), (valor && valor.savedAt) || Date.now());
+        agendarSync(4000);
+      }
+    },
+    apagar(k) {
+      localBruto.apagar(k);
+      if (aplicandoNuvem) return;
+      if (k.startsWith("progress:local:")) {
+        registrarTs("local", k.slice("progress:local:".length));
+        agendarSync(1200);
+      } else if (k.startsWith("progress:embed:")) {
+        registrarTs("embed", k.slice("progress:embed:".length));
+        agendarSync(1200);
+      }
+    },
+  };
+  lerSyncTs();
   let marcas = {};
   let progresso = {};
   let legendaUrlAtual = null;
@@ -1060,16 +1106,21 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         delete novo[k];
         progresso = novo;
         local.gravar(CHAVE_PROGRESSO, progresso);
+        registrarTs("dp", k);
+        agendarSync(1200);
         pintarCard(id);
         renderContinuar();
       }
       return;
     }
+    const agora = Date.now();
     progresso = {
       ...progresso,
-      [k]: { parte: Number(parte) || 0, tempo: Math.floor(t), duracao: Math.floor(d), atualizado: Date.now() },
+      [k]: { parte: Number(parte) || 0, tempo: Math.floor(t), duracao: Math.floor(d), atualizado: agora },
     };
     local.gravar(CHAVE_PROGRESSO, progresso);
+    registrarTs("dp", k, agora);
+    agendarSync(4000);
     pintarCard(id);
     renderContinuar();
   }
@@ -1081,6 +1132,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     delete novo[k];
     progresso = novo;
     local.gravar(CHAVE_PROGRESSO, progresso);
+    registrarTs("dp", k);
+    agendarSync(1200);
     pintarCard(id);
     renderContinuar();
   }
@@ -1587,6 +1640,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     if (m[k] === pedida) delete m[k]; else m[k] = pedida;
     marcas = m;
     local.gravar(CHAVE_MARCAS, marcas);
+    registrarTs("marcas", k);
+    agendarSync(1000);
     atualizarMarcas();
   }
 
@@ -1596,6 +1651,8 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
     if (marcas[k] === "visto") return false;
     marcas = { ...marcas, [k]: "visto" };
     local.gravar(CHAVE_MARCAS, marcas);
+    registrarTs("marcas", k);
+    agendarSync(1000);
     atualizarMarcas();
     return true;
   }
@@ -1619,9 +1676,14 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       const dados = JSON.parse(await arquivo.text());
       const vindas = dados && typeof dados.marcas === "object" ? dados.marcas : dados;
       const m = { ...marcas };
+      const agora = Date.now();
       let n = 0;
       for (const [k, v] of Object.entries(vindas || {})) {
-        if ((v === "visto" || v === "quero") && /^(([a-z]{2}-)?\d{3}|tm-\d+)$/.test(k)) { m[k] = v; n++; }
+        if ((v === "visto" || v === "quero") && /^(([a-z]{2}-)?\d{3}|tm-\d+)$/.test(k)) {
+          m[k] = v;
+          registrarTs("marcas", k, agora);
+          n++;
+        }
       }
       marcas = m;
       local.gravar(CHAVE_MARCAS, marcas);
@@ -1630,7 +1692,11 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         const p = { ...progresso };
         for (const [k, v] of Object.entries(dados.progresso)) {
           if (/^(([a-z]{2}-)?\d{3}|tm-\d+)$/.test(k) && v && typeof v === "object" && Number.isFinite(v.tempo)) {
-            if (!p[k] || (v.atualizado || 0) >= (p[k].atualizado || 0)) { p[k] = v; np++; }
+            if (!p[k] || (v.atualizado || 0) >= (p[k].atualizado || 0)) {
+              p[k] = v;
+              registrarTs("dp", k, Math.max(agora, Number(v.atualizado) || 0));
+              np++;
+            }
           }
         }
         progresso = p;
@@ -1638,6 +1704,7 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
         renderContinuar();
       }
       atualizarMarcas();
+      if (n || np) agendarSync(500);
       const extra = np ? ` e ${np} progressos` : "";
       setStatus(n || np ? `${n} marcações${extra} importadas e somadas às deste navegador.` : "O arquivo não tinha marcações.", n || np ? "" : "aviso");
     } catch {
@@ -3178,20 +3245,220 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   }
   lerMarcas();
   lerProgresso();
-  setStatus("Marcações guardadas neste navegador.");
+
+  // Sincronização na conta Google (Firestore): mescla por chave usando o carimbo mais recente
+  const RE_CHAVE_MARCA = /^(([a-z]{2}-)?\d{3}|tm-\d+)$/;
+  const coletarProgressoPrefixo = (prefixo) => {
+    const out = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(prefixo)) continue;
+        const v = localBruto.ler(k);
+        if (v && typeof v === "object" && Number.isFinite(v.currentTime) && Number.isFinite(v.duration)) {
+          out[k.slice(prefixo.length)] = {
+            currentTime: Number(v.currentTime),
+            duration: Number(v.duration),
+            savedAt: Number(v.savedAt) || 0,
+          };
+        }
+      }
+    } catch { /* sem armazenamento */ }
+    return out;
+  };
+  const podarTs = (tsMap, valMap, limite = 250) => {
+    const limpo = { ...tsMap };
+    const mortos = Object.keys(limpo).filter((k) => !(k in valMap));
+    if (mortos.length <= limite) return limpo;
+    const corte = Date.now() - 90 * 86400 * 1000;
+    for (const k of mortos) if ((Number(limpo[k]) || 0) < corte) delete limpo[k];
+    const restantes = Object.keys(limpo).filter((k) => !(k in valMap)).sort((a, b) => (limpo[a] || 0) - (limpo[b] || 0));
+    while (restantes.length > limite) delete limpo[restantes.shift()];
+    return limpo;
+  };
+  const mesclarMapa = (localVal, localTs, remotoVal, remotoTs, validarVal, validarChave = () => true) => {
+    const valor = {};
+    const ts = {};
+    let mudouLocal = false;
+    let mudouNuvem = false;
+    const chaves = new Set([
+      ...Object.keys(localVal || {}),
+      ...Object.keys(localTs || {}),
+      ...Object.keys(remotoVal || {}),
+      ...Object.keys(remotoTs || {}),
+    ]);
+    for (const k of chaves) {
+      if (!validarChave(k)) continue;
+      const lv = k in (localVal || {}) && validarVal(localVal[k]) ? localVal[k] : undefined;
+      const rv = k in (remotoVal || {}) && validarVal(remotoVal[k]) ? remotoVal[k] : undefined;
+      const lt = Number((localTs || {})[k]) || (lv !== undefined ? 1 : 0);
+      const rt = Number((remotoTs || {})[k]) || (rv !== undefined ? 1 : 0);
+      if (rt > lt) {
+        if (rv !== undefined) valor[k] = rv;
+        ts[k] = rt;
+        if (JSON.stringify(lv) !== JSON.stringify(rv)) mudouLocal = true;
+      } else if (lt > rt) {
+        if (lv !== undefined) valor[k] = lv;
+        ts[k] = lt;
+        if (JSON.stringify(lv) !== JSON.stringify(rv)) mudouNuvem = true;
+      } else {
+        const escolhido = lv !== undefined ? lv : rv;
+        if (escolhido !== undefined) valor[k] = escolhido;
+        if (lt || rt) ts[k] = lt || rt;
+        if (lv === undefined && rv !== undefined) mudouLocal = true;
+        else if (lv !== undefined && rv === undefined) mudouNuvem = true;
+      }
+    }
+    return { valor, ts: podarTs(ts, valor), mudouLocal, mudouNuvem };
+  };
+  const ehMarcaValida = (v) => v === "visto" || v === "quero";
+  const ehDpValido = (v) => v && typeof v === "object" && Number.isFinite(v.tempo);
+  const ehMidiaValida = (v) => v && typeof v === "object" && Number.isFinite(v.currentTime) && Number.isFinite(v.duration);
+
+  let timerSync = null;
+  let enviandoNuvem = false;
+  let pendenteSync = false;
+  let semPermissaoNuvem = false;
+  let ultimaLeituraNuvem = 0;
+
+  async function enviarNuvem({ keepalive = false } = {}) {
+    if (!nuvem || semPermissaoNuvem) return;
+    if (timerSync) { clearTimeout(timerSync); timerSync = null; }
+    if (enviandoNuvem && !keepalive) { pendenteSync = true; return; }
+    enviandoNuvem = true;
+    pendenteSync = false;
+    try {
+      const localProg = coletarProgressoPrefixo("progress:local:");
+      const embedProg = coletarProgressoPrefixo("progress:embed:");
+      const marcasTs = podarTs(syncTs.marcas, marcas);
+      const dpTs = podarTs(syncTs.dp, progresso);
+      const localTs = podarTs(syncTs.local, localProg);
+      const embedTs = podarTs(syncTs.embed, embedProg);
+      syncTs = { marcas: marcasTs, dp: dpTs, local: localTs, embed: embedTs };
+      salvarSyncTs();
+      let marcasJson = JSON.stringify({ marcas, ts: marcasTs });
+      let progressoJson = JSON.stringify({ dp: progresso, dpTs, local: localProg, localTs, embed: embedProg, embedTs });
+      if (marcasJson.length > 245000) marcasJson = JSON.stringify({ marcas, ts: {} });
+      if (progressoJson.length > 245000) progressoJson = JSON.stringify({ dp: progresso, dpTs: {}, local: localProg, localTs: {}, embed: embedProg, embedTs: {} });
+      await nuvem.salvar({ marcasJson, progressoJson, updatedAt: Date.now() }, { keepalive });
+      if (!keepalive) setStatus("Sincronizado com sua conta Google.");
+    } catch (e) {
+      if (e && e.semPermissao) {
+        semPermissaoNuvem = true;
+        if (!keepalive) setStatus("Sincronização pendente: publique as regras do Firestore.", "aviso");
+      } else {
+        pendenteSync = true;
+        if (!keepalive) setStatus("Salvo neste navegador (sincroniza ao voltar a conexão).", "aviso");
+      }
+    } finally {
+      enviandoNuvem = false;
+      if (pendenteSync && !keepalive && !semPermissaoNuvem) agendarSync(2500);
+    }
+  }
+
+  agendarSync = (atraso = 1200) => {
+    if (!nuvem || semPermissaoNuvem) return;
+    pendenteSync = true;
+    if (timerSync) clearTimeout(timerSync);
+    timerSync = setTimeout(() => { timerSync = null; enviarNuvem(); }, atraso);
+  };
+
+  async function sincronizarNuvem({ silencioso = false } = {}) {
+    if (!nuvem || semPermissaoNuvem) return;
+    ultimaLeituraNuvem = Date.now();
+    if (!silencioso) setStatus("Sincronizando com sua conta Google…");
+    let doc;
+    try {
+      doc = await nuvem.carregar();
+    } catch (e) {
+      if (e && e.semPermissao) {
+        semPermissaoNuvem = true;
+        setStatus("Sincronização pendente: publique as regras do Firestore.", "aviso");
+      } else if (!silencioso) {
+        setStatus("Marcações guardadas neste navegador (sem conexão com a nuvem).", "aviso");
+      }
+      return;
+    }
+    const lerJson = (txt) => { try { return txt ? JSON.parse(txt) : {}; } catch { return {}; } };
+    const rM = lerJson(doc && doc.marcasJson);
+    const rP = lerJson(doc && doc.progressoJson);
+    const localProg = coletarProgressoPrefixo("progress:local:");
+    const embedProg = coletarProgressoPrefixo("progress:embed:");
+
+    const mRes = mesclarMapa(marcas, syncTs.marcas, rM.marcas || {}, rM.ts || {}, ehMarcaValida, (k) => RE_CHAVE_MARCA.test(k));
+    const dpRes = mesclarMapa(progresso, syncTs.dp, rP.dp || {}, rP.dpTs || {}, ehDpValido, (k) => RE_CHAVE_MARCA.test(k));
+    const locRes = mesclarMapa(localProg, syncTs.local, rP.local || {}, rP.localTs || {}, ehMidiaValida, (k) => k.length > 0 && k.length <= 120);
+    const embRes = mesclarMapa(embedProg, syncTs.embed, rP.embed || {}, rP.embedTs || {}, ehMidiaValida, (k) => RE_CHAVE_MARCA.test(k));
+
+    aplicandoNuvem = true;
+    try {
+      syncTs = { marcas: mRes.ts, dp: dpRes.ts, local: locRes.ts, embed: embRes.ts };
+      salvarSyncTs();
+      if (mRes.mudouLocal) {
+        marcas = mRes.valor;
+        localBruto.gravar(CHAVE_MARCAS, marcas);
+      }
+      if (dpRes.mudouLocal) {
+        progresso = dpRes.valor;
+        localBruto.gravar(CHAVE_PROGRESSO, progresso);
+      }
+      if (locRes.mudouLocal) {
+        for (const k of Object.keys(localProg)) if (!(k in locRes.valor)) localBruto.apagar(`progress:local:${k}`);
+        for (const [k, v] of Object.entries(locRes.valor)) localBruto.gravar(`progress:local:${k}`, v);
+      }
+      if (embRes.mudouLocal) {
+        for (const k of Object.keys(embedProg)) if (!(k in embRes.valor)) localBruto.apagar(`progress:embed:${k}`);
+        for (const [k, v] of Object.entries(embRes.valor)) localBruto.gravar(`progress:embed:${k}`, v);
+      }
+    } finally {
+      aplicandoNuvem = false;
+    }
+
+    if (mRes.mudouLocal) atualizarMarcas();
+    if (dpRes.mudouLocal || locRes.mudouLocal || embRes.mudouLocal) {
+      for (const f of col.filmes) pintarCard(f.id);
+      renderContinuar();
+      if (dlg.open) pintarFicha();
+    }
+
+    const temAlgoLocal = Object.keys(marcas).length || Object.keys(progresso).length || Object.keys(locRes.valor).length || Object.keys(embRes.valor).length;
+    if (mRes.mudouNuvem || dpRes.mudouNuvem || locRes.mudouNuvem || embRes.mudouNuvem || (!doc && temAlgoLocal) || pendenteSync) {
+      await enviarNuvem();
+    } else if (!silencioso) {
+      setStatus("Sincronizado com sua conta Google.");
+    }
+  }
+
+  if (nuvem) {
+    sincronizarNuvem();
+  } else {
+    setStatus("Marcações guardadas neste navegador.");
+  }
+
   // Outra aba do catálogo mudou as marcações ou o progresso
   window.addEventListener("storage", (e) => {
+    if (e.key === CHAVE_SYNC_TS) lerSyncTs();
     if (e.key === CHAVE_MARCAS) lerMarcas();
     if (e.key === CHAVE_PROGRESSO || (e.key || "").startsWith("progress:local:") || (e.key || "").startsWith("progress:embed:")) lerProgresso();
   });
-  // Aba fechada, recarregada ou trocada no celular no meio do filme: o ponto fica salvo
+  // Aba fechada, recarregada ou trocada no celular no meio do filme: o ponto fica salvo (local + nuvem)
   const gravarAoSair = () => {
     const v = $("#fichaFrames video");
     if (v && typeof v._gravarProgresso === "function") v._gravarProgresso();
+    if (nuvem && (pendenteSync || timerSync)) enviarNuvem({ keepalive: true });
   };
   window.addEventListener("beforeunload", gravarAoSair);
   window.addEventListener("pagehide", gravarAoSair);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) gravarAoSair(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      gravarAoSair();
+    } else if (nuvem && Date.now() - ultimaLeituraNuvem > 15000) {
+      sincronizarNuvem({ silencioso: true });
+    }
+  });
+  window.addEventListener("online", () => {
+    if (nuvem && pendenteSync) enviarNuvem();
+  });
   $("#btnExportar").addEventListener("click", exportarMarcas);
   $("#arqImportar").addEventListener("change", (e) => {
     const arq = e.target.files && e.target.files[0];

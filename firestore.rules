@@ -1,7 +1,65 @@
 rules_version = '2';
+
+// Assumed Data Model:
+// - Collection acceso (doc ID: chave) -> read-only for owner email; written by Firebase CLI/Admin.
+// - Collection videos (doc ID: {slug}) -> read-only for owner email; written by vod/worker Admin SDK.
+// - Collection usuarios (doc ID: {userId} == request.auth.uid) -> fields:
+//     uid: string (required, immutable, == userId && == request.auth.uid)
+//     versao: int (required, == 1)
+//     updatedAt: int (required, >= 0)
+//     marcasJson: string (required, size <= 250000)
+//     progressoJson: string (required, size <= 250000)
+//
+// Access Matrix:
+// - /acesso/chave -> get: owner email (verified); list/create/update/delete: none (Admin/CLI only)
+// - /videos/{slug} -> get/list: owner email (verified); create/update/delete: none (Admin SDK only)
+// - /usuarios/{userId} -> get/create/update/delete: owner email (verified) with uid == userId; list: none
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Tudo fechado
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwnerEmail() {
+      return isAuthenticated()
+        && request.auth.token.email == "matheusreiserm@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isOwnerEmail() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUsuarioEstado(data, userId) {
+      return hasRequiredFields(['uid', 'versao', 'updatedAt', 'marcasJson', 'progressoJson'])
+        && hasOnlyAllowedFields(['uid', 'versao', 'updatedAt', 'marcasJson', 'progressoJson'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.versao is int
+        && data.versao == 1
+        && data.updatedAt is int
+        && data.updatedAt >= 0
+        && data.marcasJson is string
+        && data.marcasJson.size() <= 250000
+        && data.progressoJson is string
+        && data.progressoJson.size() <= 250000;
+    }
+
+    // Tudo fechado por padrão
     match /{document=**} {
       allow read, write: if false;
     }
@@ -9,17 +67,26 @@ service cloud.firestore {
     // A chave que abre o catálogo publicado (dados e imagens vão cifrados ao Hosting).
     // Só a conta Google do dono lê; quem grava é o gerar_catalogo.py, pelo login do Firebase CLI.
     match /acesso/chave {
-      allow read: if request.auth != null
-        && request.auth.token.email == "matheusreiserm@gmail.com"
-        && request.auth.token.email_verified == true;
+      allow get: if isOwnerEmail();
+      allow list, write: if false;
     }
 
     // Vídeos do servidor próprio (vod/): endereço HLS, legendas e faixas de áudio de cada filme.
     // Só a conta do dono lê; quem grava é o media-worker, com a conta de serviço (que não passa pelas regras).
     match /videos/{slug} {
-      allow read: if request.auth != null
-        && request.auth.token.email == "matheusreiserm@gmail.com"
-        && request.auth.token.email_verified == true;
+      allow get, list: if isOwnerEmail();
+      allow write: if false;
+    }
+
+    // Marcações ("visto"/"quero ver") e progresso ("Continuar assistindo") sincronizados na conta Google do dono.
+    match /usuarios/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUsuarioEstado(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUsuarioEstado(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['uid']);
+      allow delete: if isOwner(userId);
     }
   }
 }
