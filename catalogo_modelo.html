@@ -445,6 +445,23 @@ body[data-modo="procura"] #vazio { display: none !important; }
 body:not([data-modo="procura"]) #procuraSec { display: none; }
 .procura-sec { display: grid; gap: 16px; }
 .procura-sec .busca { max-width: 640px; }
+.procura-pessoas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.procura-pessoa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--fio);
+  border-radius: 999px;
+  background: var(--folha);
+  color: var(--tinta);
+  font: 600 13px/1.2 var(--f-rotulo);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.procura-pessoa:hover { border-color: var(--tinta); }
+.procura-pessoa[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.procura-pessoa .papel { font-weight: 500; opacity: 0.72; text-transform: uppercase; font-size: 11px; letter-spacing: 0.07em; }
 .colecao .lupa, .marca .lupa { width: 13px; height: 13px; }
 
 /* Ficha */
@@ -837,8 +854,9 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
   <section class="procura-sec" id="procuraSec" aria-label="Procurar qualquer filme">
     <label class="busca" for="procuraTexto">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="procuraTexto" type="search" placeholder="Título do filme, ou título e ano (Persona 1966)" autocomplete="off" aria-label="Procurar qualquer filme no TMDB">
+      <input id="procuraTexto" type="search" placeholder="Título, diretor ou ator (ex.: Persona 1966, Bergman, Liv Ullmann)" autocomplete="off" aria-label="Procurar por filme, diretor ou ator no TMDB">
     </label>
+    <div class="procura-pessoas" id="procuraPessoas" hidden aria-label="Diretores e atores encontrados"></div>
     <p class="contagem" id="procuraStatus" aria-live="polite"></p>
     <div class="grade" id="procuraGrade"></div>
   </section>
@@ -2602,34 +2620,55 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
   }
 
   let vezProcura = 0;
-  async function procurar(texto) {
-    const vez = ++vezProcura;
+  const creditosPessoa = new Map();
+  const PAPEL_PESSOA = { Directing: "Direção", Acting: "Atuação", Writing: "Roteiro" };
+  const notaFilmeTmdb = (r) => Math.log10((r.vote_count || 0) + 1) * 12 + (r.popularity || 0);
+
+  function buscarCreditosPessoa(id) {
+    let pedido = creditosPessoa.get(id);
+    if (pedido) return pedido;
+    pedido = tmdb(`/person/${id}/movie_credits`, { language: "pt-BR" });
+    pedido.catch(() => creditosPessoa.delete(id));
+    creditosPessoa.set(id, pedido);
+    return pedido;
+  }
+
+  function filmesDaPessoa(pessoa, creditos, anoFiltro) {
+    const dirigidos = (creditos.crew || []).filter((r) => r.job === "Director");
+    const atuados = creditos.cast || [];
+    const querDirecao = pessoa.known_for_department === "Directing" && dirigidos.length > 0;
+    const base = querDirecao ? dirigidos : (atuados.length ? atuados : dirigidos.length ? dirigidos : (creditos.crew || []));
+    const porId = new Map();
+    for (const r of base) {
+      if (!r || !r.id || r.adult) continue;
+      if (!porId.has(r.id)) porId.set(r.id, r);
+    }
+    let lista = [...porId.values()].sort((a, b) => notaFilmeTmdb(b) - notaFilmeTmdb(a));
+    let filtradoPorAno = false;
+    if (anoFiltro) {
+      const noAno = lista.filter((r) => anoDe(r.release_date) === Number(anoFiltro));
+      if (noAno.length) {
+        lista = noAno;
+        filtradoPorAno = true;
+      }
+    }
+    return {
+      filmes: lista.slice(0, 60),
+      total: lista.length,
+      papel: querDirecao ? "direção" : (atuados.length ? "atuação" : "filmografia"),
+      filtradoPorAno,
+    };
+  }
+
+  async function renderResultadosProcura(vez, resultados, textoStatus, diretorPadrao = "") {
     const status = $("#procuraStatus");
-    const t = texto.trim();
-    if (t.length < 2) {
-      $("#procuraGrade").replaceChildren();
-      status.textContent = "";
-      PROCURA.filmes = [];
-      if (col === PROCURA) atual = [];
-      return;
-    }
-    status.textContent = "Procurando no TMDB…";
-    // "Persona 1966" ou "Persona (1966)": o ano filtra a busca
-    const m = /^(.+?)\s+\(?((?:18|19|20)\d\d)\)?$/.exec(t);
-    let resposta;
-    try {
-      resposta = await tmdb("/search/movie", { query: m ? m[1] : t, year: m ? m[2] : "", language: "pt-BR", include_adult: "false" });
-    } catch {
-      if (vez === vezProcura) status.textContent = "Não deu para procurar no TMDB agora.";
-      return;
-    }
-    if (vez !== vezProcura) return;
-    const resultados = resposta.results || [];
     const daBusca = [];
     const frag = document.createDocumentFragment();
+    PROCURA.cards.clear();
     resultados.forEach((r, i) => {
       const acervo = noAcervo.get(r.id);
       const f = filmeDoTmdb(r);
+      if (diretorPadrao && !f.diretor) f.diretor = diretorPadrao;
       f.ordem = i;
       const card = cartaoProcura(f, acervo);
       if (!acervo) {
@@ -2644,11 +2683,9 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       atual = daBusca;
       for (const f of daBusca) pintarCard(f.id);
     }
-    const total = resposta.total_results || resultados.length;
-    status.textContent = !resultados.length ? "Nenhum filme com esse nome no TMDB."
-      : total > resultados.length ? `${resultados.length} de ${total} filmes, os mais relevantes` : `${total} ${total === 1 ? "filme" : "filmes"}`;
-    // A direção (e a imagem, quando a busca não trouxe) de cada um, quatro pedidos por vez
-    const fila = daBusca.slice();
+    status.textContent = textoStatus;
+    // A direção (e a imagem, quando a busca não trouxe) dos primeiros resultados, quatro pedidos por vez
+    const fila = daBusca.slice(0, 24);
     const trabalhar = async () => {
       while (fila.length && vez === vezProcura) {
         const f = fila.shift();
@@ -2662,6 +2699,130 @@ window.iniciarCatalogo = (D, imagem, opcoes) => {
       }
     };
     await Promise.all([trabalhar(), trabalhar(), trabalhar(), trabalhar()]);
+  }
+
+  function pessoaCombinaForte(pessoa, termoNorm, resultadosFilme) {
+    if (!pessoa) return false;
+    const nomeNorm = norm(pessoa.name);
+    if (nomeNorm === termoNorm) return true;
+    const tokensBusca = termoNorm.split(/\s+/).filter((w) => w.length >= 2);
+    const tokensNome = nomeNorm.split(/\s+/);
+    const todosNoNome = tokensBusca.length > 0 && tokensBusca.every((tk) => tokensNome.includes(tk));
+    if (!todosNoNome) return false;
+    const tituloExato = resultadosFilme.some((r) => norm(r.title) === termoNorm || norm(r.original_title) === termoNorm);
+    return !tituloExato;
+  }
+
+  async function procurar(texto) {
+    const vez = ++vezProcura;
+    const status = $("#procuraStatus");
+    const barraPessoas = $("#procuraPessoas");
+    const t = texto.trim();
+    if (t.length < 2) {
+      $("#procuraGrade").replaceChildren();
+      barraPessoas.replaceChildren();
+      barraPessoas.hidden = true;
+      status.textContent = "";
+      PROCURA.filmes = [];
+      if (col === PROCURA) atual = [];
+      return;
+    }
+    status.textContent = "Procurando no TMDB…";
+    // "Persona 1966" ou "Bergman (1966)": o ano filtra a busca
+    const m = /^(.+?)\s+\(?((?:18|19|20)\d\d)\)?$/.exec(t);
+    const termoBase = m ? m[1] : t;
+    const anoFiltro = m ? m[2] : "";
+    const [resFilme, resPessoa] = await Promise.allSettled([
+      tmdb("/search/movie", { query: termoBase, year: anoFiltro, language: "pt-BR", include_adult: "false" }),
+      tmdb("/search/person", { query: termoBase, language: "pt-BR", include_adult: "false" }),
+    ]);
+    if (vez !== vezProcura) return;
+    if (resFilme.status === "rejected" && resPessoa.status === "rejected") {
+      barraPessoas.replaceChildren();
+      barraPessoas.hidden = true;
+      status.textContent = "Não deu para procurar no TMDB agora.";
+      return;
+    }
+    const respostaFilme = resFilme.status === "fulfilled" ? resFilme.value : { results: [], total_results: 0 };
+    const resultadosFilme = respostaFilme.results || [];
+    const totalFilme = respostaFilme.total_results || resultadosFilme.length;
+    const pessoas = (resPessoa.status === "fulfilled" ? (resPessoa.value.results || []) : [])
+      .filter((p) => p && p.id && p.name && (PAPEL_PESSOA[p.known_for_department] || (p.known_for || []).some((k) => k.media_type === "movie")))
+      .slice(0, 6);
+
+    const mostrarPorTitulo = async (vezAtiva) => {
+      const txt = !resultadosFilme.length ? "Nenhum filme encontrado no TMDB."
+        : totalFilme > resultadosFilme.length ? `${resultadosFilme.length} de ${totalFilme} filmes, os mais relevantes`
+        : `${totalFilme} ${totalFilme === 1 ? "filme" : "filmes"}`;
+      await renderResultadosProcura(vezAtiva, resultadosFilme, txt);
+    };
+
+    const mostrarPessoa = async (pessoa, vezAtiva) => {
+      status.textContent = `Carregando filmografia de ${pessoa.name}…`;
+      let creditos;
+      try {
+        creditos = await buscarCreditosPessoa(pessoa.id);
+      } catch {
+        if (vezAtiva === vezProcura) status.textContent = `Não deu para carregar os filmes de ${pessoa.name}.`;
+        return;
+      }
+      if (vezAtiva !== vezProcura) return;
+      const { filmes, total, papel, filtradoPorAno } = filmesDaPessoa(pessoa, creditos, anoFiltro);
+      const sufixoAno = filtradoPorAno ? ` em ${anoFiltro}` : "";
+      const txt = !filmes.length ? `Nenhum filme encontrado para ${pessoa.name}.`
+        : total > filmes.length ? `${pessoa.name} (${papel}${sufixoAno}) — ${filmes.length} de ${total} filmes, os mais relevantes`
+        : `${pessoa.name} (${papel}${sufixoAno}) — ${total} ${total === 1 ? "filme" : "filmes"}`;
+      await renderResultadosProcura(vezAtiva, filmes, txt, papel === "direção" ? pessoa.name : "");
+    };
+
+    const termoNorm = norm(termoBase);
+    const pessoaAuto = pessoas.length && (!resultadosFilme.length || pessoaCombinaForte(pessoas[0], termoNorm, resultadosFilme))
+      ? pessoas[0] : null;
+
+    if (pessoas.length) {
+      const botoes = [];
+      const btnTitulo = document.createElement("button");
+      btnTitulo.type = "button";
+      btnTitulo.className = "procura-pessoa";
+      btnTitulo.setAttribute("aria-pressed", String(!pessoaAuto));
+      btnTitulo.innerHTML = `Por título <span class="papel">${totalFilme}</span>`;
+      botoes.push(btnTitulo);
+
+      const marcarAtivo = (alvo) => {
+        for (const b of botoes) b.setAttribute("aria-pressed", String(b === alvo));
+      };
+      btnTitulo.addEventListener("click", () => {
+        const novaVez = ++vezProcura;
+        marcarAtivo(btnTitulo);
+        mostrarPorTitulo(novaVez);
+      });
+
+      for (const p of pessoas) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "procura-pessoa";
+        btn.setAttribute("aria-pressed", String(pessoaAuto === p));
+        const rotulo = PAPEL_PESSOA[p.known_for_department] || "Cinema";
+        btn.innerHTML = `${esc(p.name)} <span class="papel">${esc(rotulo)}</span>`;
+        btn.addEventListener("click", () => {
+          const novaVez = ++vezProcura;
+          marcarAtivo(btn);
+          mostrarPessoa(p, novaVez);
+        });
+        botoes.push(btn);
+      }
+      barraPessoas.replaceChildren(...botoes);
+      barraPessoas.hidden = false;
+    } else {
+      barraPessoas.replaceChildren();
+      barraPessoas.hidden = true;
+    }
+
+    if (pessoaAuto) {
+      await mostrarPessoa(pessoaAuto, vez);
+    } else {
+      await mostrarPorTitulo(vez);
+    }
   }
 
   async function abrirFichaProcura(id) {
