@@ -1,7 +1,7 @@
 // Service worker mínimo do PWA Filmes Essenciais.
 // Não intercepta Firebase Auth (/__/auth/*), APIs externas, dados.bin nem vídeos em domínio público,
 // preservando o login no Safari do iPhone e evitando estourar a cota de armazenamento com .bin.
-const CACHE = "filmes-essenciais-shell-v1";
+const CACHE = "filmes-essenciais-shell-v2";
 const SHELL = [
   "/",
   "/index.html",

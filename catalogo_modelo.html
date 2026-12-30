@@ -68,6 +68,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--f-texto);
@@ -82,6 +83,7 @@ body::before {
   height: env(safe-area-inset-top, 0px);
   z-index: 10;
   background: var(--papel);
+  pointer-events: none;
 }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
@@ -131,7 +133,7 @@ button, input, select { font: inherit; color: inherit; }
 .colecao .hinomaru { width: 11px; height: 11px; }
 
 /* Topo */
-.topo { padding-block: 24px 18px; }
+.topo { padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: 18px; }
 .colecoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .colecao {
   display: inline-flex;
@@ -781,9 +783,13 @@ dialog#ficha::backdrop { background: rgba(8, 10, 18, 0.66); }
   .filtros select { flex: 1 1 calc(50% - 4px); }
   .placar { grid-template-columns: 1fr 1fr; }
   .placar .barra { grid-column: 1 / -1; grid-row: 2; }
-  dialog#ficha { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
-  .ficha-barra { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
-  .ficha-conteudo { padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+  dialog#ficha { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .ficha-barra {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+  .ficha-conteudo { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

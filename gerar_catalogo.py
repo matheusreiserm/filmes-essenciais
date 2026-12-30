@@ -423,13 +423,13 @@ def escrever_pagina(
     if pwa:
         meta_pwa = (
             '<link rel="manifest" href="/manifest.webmanifest">\n'
-            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
-            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">\n'
+            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
             '<meta name="theme-color" content="#f1f2f5" media="(prefers-color-scheme: light)">\n'
             '<meta name="theme-color" content="#0c101b" media="(prefers-color-scheme: dark)">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n'
             '<meta name="mobile-web-app-capable" content="yes">\n'
-            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
             '<meta name="apple-mobile-web-app-title" content="Filmes">\n'
         )
     cabeca, corpo = texto.split("<!--CORPO-->", 1)
